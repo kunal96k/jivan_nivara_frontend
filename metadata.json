@@ -1,0 +1,6 @@
+{
+  "name": "Asha Kiran — Indian Child Welfare & Education Foundation",
+  "description": "Supporting underprivileged children across India through nutrition, quality education, healthcare, safe shelter, and community-led child protection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

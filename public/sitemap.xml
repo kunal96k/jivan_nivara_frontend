@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="/hi" />
+    <xhtml:link rel="alternate" hreflang="mr" href="/mr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="/" />
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="/hi/about" />
+    <xhtml:link rel="alternate" hreflang="mr" href="/mr/about" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>/programs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/programs" />
+    <xhtml:link rel="alternate" hreflang="hi" href="/hi/programs" />
+    <xhtml:link rel="alternate" hreflang="mr" href="/mr/programs" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>/donate-now</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/donate-now" />
+    <xhtml:link rel="alternate" hreflang="hi" href="/hi/donate-now" />
+    <xhtml:link rel="alternate" hreflang="mr" href="/mr/donate-now" />
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>/get-involved</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/get-involved" />
+    <xhtml:link rel="alternate" hreflang="hi" href="/hi/get-involved" />
+    <xhtml:link rel="alternate" hreflang="mr" href="/mr/get-involved" />
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>/impact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/impact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="/hi/impact" />
+    <xhtml:link rel="alternate" hreflang="mr" href="/mr/impact" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>/stories</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/stories" />
+    <xhtml:link rel="alternate" hreflang="hi" href="/hi/stories" />
+    <xhtml:link rel="alternate" hreflang="mr" href="/mr/stories" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/blog" />
+    <xhtml:link rel="alternate" hreflang="hi" href="/hi/blog" />
+    <xhtml:link rel="alternate" hreflang="mr" href="/mr/blog" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="mr" href="/mr/contact" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>/faq</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="/faq" />
+    <xhtml:link rel="alternate" hreflang="hi" href="/hi/faq" />
+    <xhtml:link rel="alternate" hreflang="mr" href="/mr/faq" />
+    <priority>0.7</priority>
+  </url>
+</urlset>
