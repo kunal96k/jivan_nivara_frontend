@@ -20,8 +20,9 @@ export function StoriesCarousel() {
       {
         id: 'privacy',
         icon: ShieldCheck,
-        image: MEDIA_LIBRARY.safeShelter.src,
-        imageAlt: MEDIA_LIBRARY.safeShelter.alt[lang],
+        image: MEDIA_LIBRARY.elderlyOutreach.src,
+        imageAlt: MEDIA_LIBRARY.elderlyOutreach.alt[lang],
+        imagePosition: MEDIA_LIBRARY.elderlyOutreach.objectPosition || 'object-top',
         badge:
           lang === 'hi'
             ? 'गरिमा और गोपनीयता'
@@ -46,6 +47,7 @@ export function StoriesCarousel() {
         icon: HeartHandshake,
         image: MEDIA_LIBRARY.heroShelter.src,
         imageAlt: MEDIA_LIBRARY.heroShelter.alt[lang],
+        imagePosition: MEDIA_LIBRARY.heroShelter.objectPosition || 'object-center',
         badge:
           lang === 'hi'
             ? 'संकट से नई शुरुआत'
@@ -70,6 +72,7 @@ export function StoriesCarousel() {
         icon: FileText,
         image: MEDIA_LIBRARY.womenRehab.src,
         imageAlt: MEDIA_LIBRARY.womenRehab.alt[lang],
+        imagePosition: MEDIA_LIBRARY.womenRehab.objectPosition || 'object-center',
         badge:
           lang === 'hi'
             ? 'सामुदायिक गतिविधियाँ'
@@ -122,7 +125,7 @@ export function StoriesCarousel() {
                   src={item.image}
                   alt={item.imageAlt}
                   referrerPolicy="no-referrer"
-                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${item.imagePosition} ${
                     showPhoto ? 'opacity-100 scale-[1.03]' : 'opacity-0 scale-110'
                   }`}
                 />

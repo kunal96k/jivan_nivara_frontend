@@ -740,10 +740,10 @@ export function DonatePage() {
                           </p>
                           <p className="mt-1.5 text-[12px] leading-[1.45] text-[#666666]">
                             {lang === 'hi'
-                              ? 'यूपीआई भुगतान विवरण के लिए कृपया 093229 63607 पर संपर्क करें या दाईं ओर यूपीआई आईडी देखें।'
+                              ? `यूपीआई भुगतान विवरण के लिए कृपया ${VERIFIED_ORG.phonesDisplayJoined} पर संपर्क करें या दाईं ओर यूपीआई आईडी देखें।`
                               : lang === 'mr'
-                                ? 'यूपीआय पेमेंट तपशीलासाठी कृपया 093229 63607 वर संपर्क साधा किंवा उजवीकडील यूपीआय आयडी पहा.'
-                                : 'Call 093229 63607 for immediate UPI assistance or use the Official UPI ID beside this box.'}
+                                ? `यूपीआय पेमेंट तपशीलासाठी कृपया ${VERIFIED_ORG.phonesDisplayJoined} वर संपर्क साधा किंवा उजवीकडील यूपीआय आयडी पहा.`
+                                : `Call ${VERIFIED_ORG.phonesDisplayJoined} for immediate UPI assistance or use the Official UPI ID beside this box.`}
                           </p>
                         </div>
                       )}
@@ -781,10 +781,10 @@ export function DonatePage() {
                         ) : (
                           <p className="mt-1.5 text-[13px] text-[#666666]">
                             {lang === 'hi'
-                              ? 'आधिकारिक यूपीआई आईडी अभी सेट नहीं है (एडमिन पैनल से अद्यतन करें या 093229 63607 पर पुष्टि करें)।'
+                              ? `आधिकारिक यूपीआई आईडी अभी सेट नहीं है (एडमिन पैनल से अद्यतन करें या ${VERIFIED_ORG.phonesDisplayJoined} पर पुष्टि करें)।`
                               : lang === 'mr'
-                                ? 'अधिकृत यूपीआय आयडी अद्याप सेट केलेला नाही (अॅडमिन पॅनलमधून अद्यतनित करा किंवा 093229 63607 वर संपर्क साधा).'
-                                : 'Official UPI ID pending configuration (editable in Admin Portal, or confirm on 093229 63607).'}
+                                ? `अधिकृत यूपीआय आयडी अद्याप सेट केलेला नाही (अॅडमिन पॅनलमधून अद्यतनित करा किंवा ${VERIFIED_ORG.phonesDisplayJoined} वर संपर्क साधा).`
+                                : `Official UPI ID pending configuration (editable in Admin Portal, or confirm on ${VERIFIED_ORG.phonesDisplayJoined}).`}
                           </p>
                         )}
                       </div>
@@ -1122,9 +1122,14 @@ export function DonatePage() {
                   </p>
                   <p>
                     <strong>{t(UI.footer.phoneHeading, lang)}</strong>{' '}
-                    <a href={VERIFIED_ORG.phoneTelHref} className="underline hover:text-[#f1c777]">
-                      {VERIFIED_ORG.phoneDisplay}
-                    </a>
+                    {VERIFIED_ORG.phoneContacts.map((phone, idx) => (
+                      <span key={phone.telHref}>
+                        {idx > 0 && ' / '}
+                        <a href={phone.telHref} className="underline hover:text-[#f1c777] tabular-nums">
+                          {phone.display}
+                        </a>
+                      </span>
+                    ))}
                   </p>
                 </div>
               </div>
@@ -1226,7 +1231,7 @@ export function DonatePage() {
                           {t(UI.brand.fullName, lang)}
                         </p>
                         <p className="text-[12px] text-[#555555]">
-                          {t(UI.brand.operatingOrg, lang)} · {VERIFIED_ORG.fullAddress} · {VERIFIED_ORG.phoneDisplay}
+                          {t(UI.brand.operatingOrg, lang)} · {VERIFIED_ORG.fullAddress} · {VERIFIED_ORG.phonesDisplayJoined}
                         </p>
                         <div className="pt-2 grid grid-cols-2 gap-2 text-[13px]">
                           <div>
@@ -1267,10 +1272,10 @@ export function DonatePage() {
                       <p className="text-[#555555] leading-[1.55]">
                         {lookupResult.status === 'Rejected'
                           ? lang === 'hi'
-                            ? 'यह भुगतान संदर्भ सत्यापित नहीं हो सका। किसी भी सहायता हेतु कृपया 093229 63607 पर संपर्क करें।'
+                            ? `यह भुगतान संदर्भ सत्यापित नहीं हो सका। किसी भी सहायता हेतु कृपया ${VERIFIED_ORG.phonesDisplayJoined} पर संपर्क करें।`
                             : lang === 'mr'
-                              ? 'हा पेमेंट संदर्भ पडताळता आला नाही. मदतीसाठी कृपया 093229 63607 वर संपर्क साधा.'
-                              : 'This payment reference could not be verified. Please contact 093229 63607 for assistance.'
+                              ? `हा पेमेंट संदर्भ पडताळता आला नाही. मदतीसाठी कृपया ${VERIFIED_ORG.phonesDisplayJoined} वर संपर्क साधा.`
+                              : `This payment reference could not be verified. Please contact ${VERIFIED_ORG.phonesDisplayJoined} for assistance.`
                           : lang === 'hi'
                             ? 'आपका दान अभी सत्यापन की प्रतीक्षा में है। सत्यापन पूर्ण होते ही आधिकारिक रसीद यहाँ उपलब्ध हो जाएगी।'
                             : lang === 'mr'

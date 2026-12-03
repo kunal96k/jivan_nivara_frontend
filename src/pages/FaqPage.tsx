@@ -113,22 +113,25 @@ export function FaqPage() {
               <p className="mt-1.5 text-[15px] text-[#555555]">
                 {t(
                   {
-                    en: `Call our centre directly on ${VERIFIED_ORG.phoneDisplay} or send us a message.`,
-                    hi: `हमारे केंद्र पर ${VERIFIED_ORG.phoneDisplay} पर सीधे कॉल करें या संदेश भेजें।`,
-                    mr: `आमच्या केंद्रावर ${VERIFIED_ORG.phoneDisplay} वर थेट फोन करा किंवा संदेश पाठवा.`,
+                    en: `Call our centre directly on ${VERIFIED_ORG.phonesDisplayJoined} or send us a message.`,
+                    hi: `हमारे केंद्र पर ${VERIFIED_ORG.phonesDisplayJoined} पर सीधे कॉल करें या संदेश भेजें।`,
+                    mr: `आमच्या केंद्रावर ${VERIFIED_ORG.phonesDisplayJoined} वर थेट फोन करा किंवा संदेश पाठवा.`,
                   },
                   lang,
                 )}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href={VERIFIED_ORG.phoneTelHref}
-                className="inline-flex items-center gap-2 bg-white border border-black/15 hover:bg-[#fafafa] text-[#1f1f1f] text-[14px] font-medium px-5 py-3 rounded-[4px] transition-colors"
-              >
-                <Phone className="w-4 h-4 text-[#c85a38]" />
-                {VERIFIED_ORG.phoneDisplay}
-              </a>
+              {VERIFIED_ORG.phoneContacts.map((phone) => (
+                <a
+                  key={phone.telHref}
+                  href={phone.telHref}
+                  className="inline-flex items-center gap-2 bg-white border border-black/15 hover:bg-[#fafafa] text-[#1f1f1f] text-[14px] font-medium px-5 py-3 rounded-[4px] transition-colors tabular-nums"
+                >
+                  <Phone className="w-4 h-4 text-[#c85a38]" />
+                  {phone.display}
+                </a>
+              ))}
               <Link
                 to="/contact"
                 className="inline-flex items-center justify-center bg-[#f1c777] hover:bg-[#e5b65f] text-[#1f1f1f] text-[14px] font-semibold px-6 py-3 rounded-[4px] transition-colors"

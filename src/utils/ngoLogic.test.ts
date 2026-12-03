@@ -25,9 +25,9 @@ import {
 } from './ngoLogic';
 
 test('Indian mobile validation supports +91, 0 prefix, spaces, and rejects invalid numbers', () => {
-  assert.equal(normalizeIndianMobile('093229 63607'), '9322963607');
-  assert.equal(normalizeIndianMobile('+91 93229 63607'), '9322963607');
-  assert.equal(normalizeIndianMobile('9322963607'), '9322963607');
+  assert.equal(normalizeIndianMobile('094209 04335'), '9420904335');
+  assert.equal(normalizeIndianMobile('+91 9420904335'), '9420904335');
+  assert.equal(normalizeIndianMobile('+91 8421112489'), '8421112489');
   assert.equal(isValidIndianMobile('+91-9876543210'), true);
   assert.equal(isValidIndianMobile('1234567890'), false);
   assert.equal(isValidIndianMobile('98765'), false);
@@ -129,7 +129,7 @@ test('Donation Step 1 and Step 4 validations return localized errors and pass on
 
   const okStep1 = validateDonationStep1({
     fullName: 'Suresh Patil',
-    mobile: '+91 93229 63607',
+    mobile: '+91 9420904335',
     email: 'suresh@example.in',
     amount: 501,
     purpose: 'safe-shelter',
@@ -217,8 +217,8 @@ test('Contact, volunteer, newsletter validation, reference ID, and carousel help
 
   assert.equal(validateDonationLookupInput({ ref: 'JBNK-20261203-ABCDE' }).valid, true);
   assert.equal(validateDonationLookupInput({ ref: 'JBNK-20261203-ABCDE', mobile: '' }).valid, true);
-  assert.equal(validateDonationLookupInput({ ref: 'JBNK-20261203-ABCDE', mobile: '9322963607' }).valid, true);
-  assert.equal(validateDonationLookupInput({ ref: '', mobile: '9322963607' }).valid, false);
+  assert.equal(validateDonationLookupInput({ ref: 'JBNK-20261203-ABCDE', mobile: '9420904335' }).valid, true);
+  assert.equal(validateDonationLookupInput({ ref: '', mobile: '8421112489' }).valid, false);
   assert.equal(validateDonationLookupInput({ ref: 'JBNK-20261203-ABCDE', mobile: '123' }).valid, false);
 
   const ref = generateDonationReference(Date.UTC(2026, 10, 30), 'A1B2C');

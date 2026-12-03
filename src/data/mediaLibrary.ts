@@ -32,19 +32,20 @@ export const MEDIA_LIBRARY: Record<
   | 'foodNutrition'
   | 'clothingEssentials'
   | 'medicalCare'
-  | 'womenRehab',
+  | 'womenRehab'
+  | 'elderlyOutreach',
   MediaAsset
 > = {
   heroShelter: {
     id: 'hero-shelter',
-    src: assetUrl('src/assets/images/nashik_shelter_hero_1796102672234.jpg'),
-    sourceType: 'illustrative-temporary',
+    src: assetUrl('src/assets/images/org_shelter_hero.png'),
+    sourceType: 'official-ngo',
     aspectRatio: '16:9',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_58%]',
     alt: {
-      en: 'Illustrative scene of Indian women conversing warmly in a sunlit community shelter courtyard',
-      hi: 'एक सुरक्षित आश्रय केंद्र के आँगन में आपस में बातचीत करती भारतीय महिलाएँ (सांकेतिक चित्र)',
-      mr: 'सुरक्षित निवारा केंद्राच्या अंगणात आत्मीयतेने संवाद साधणाऱ्या भारतीय महिला (प्रातिनिधिक छायाचित्र)',
+      en: 'Women residents gathered warmly together inside Janiv Beghar Nivara Kendra shelter hall',
+      hi: 'जाणीव बेघर निवारा केंद्र के आश्रय कक्ष में एक साथ बैठी महिला निवासी',
+      mr: 'जाणीव बेघर निवारा केंद्राच्या निवारा कक्षात एकत्रित बसलेल्या महिला रहिवासी',
     },
   },
   safeShelter: {
@@ -97,14 +98,26 @@ export const MEDIA_LIBRARY: Record<
   },
   womenRehab: {
     id: 'women-rehab',
-    src: assetUrl('src/assets/images/shelter_women_rehab_1796102677311.jpg'),
-    sourceType: 'illustrative-temporary',
+    src: assetUrl('src/assets/images/org_coordinator_rehab.png'),
+    sourceType: 'official-ngo',
     aspectRatio: '3:4',
-    objectPosition: 'object-top',
+    objectPosition: 'object-[50%_28%]',
     alt: {
-      en: 'Illustrative scene of Indian women practicing tailoring and hand-stitching skills together in a sunlit courtyard',
-      hi: 'आत्मनिर्भरता की दिशा में सिलाई और हस्तशिल्प सीखती भारतीय महिलाएँ (सांकेतिक चित्र)',
-      mr: 'स्वावलंबनासाठी एकत्रितपणे शिवणकाम व हस्तकला शिकणाऱ्या भारतीय महिला (प्रातिनिधिक छायाचित्र)',
+      en: 'Janiv Beghar Nivara Kendra representative seated in front of the shelter awareness and beneficiary support photo wall',
+      hi: 'आश्रय केंद्र की सेवा व सहायता झलकियों के बोर्ड के समक्ष बैठी जाणीव बेघर निवारा केंद्र की प्रतिनिधि',
+      mr: 'निवारा केंद्रातील उपक्रम व आधाराच्या छायाचित्र फलकासमोर बसलेल्या जाणीव बेघर निवारा केंद्राच्या प्रतिनिधी',
+    },
+  },
+  elderlyOutreach: {
+    id: 'elderly-outreach',
+    src: assetUrl('src/assets/images/org_elderly_warmth.png'),
+    sourceType: 'official-ngo',
+    aspectRatio: '3:4',
+    objectPosition: 'object-[50%_20%]',
+    alt: {
+      en: 'Elderly vulnerable woman wrapped in a warm shawl receiving outreach and shelter support through Janiv Beghar Nivara Kendra',
+      hi: 'जाणीव बेघर निवारा केंद्र के माध्यम से आश्रय और देखभाल सहयोग पाती एक बुजुर्ग असहाय महिला',
+      mr: 'जाणीव बेघर निवारा केंद्राच्या माध्यमातून उबदार शाल व निवारा आधार मिळणाऱ्या ज्येष्ठ निराधार महिला',
     },
   },
 };

@@ -87,7 +87,7 @@ export function GetInvolvedPage() {
         subtitle={t(UI.home.volunteerBody, lang)}
         image={MEDIA_LIBRARY.womenRehab.src}
         imageAlt={t(MEDIA_LIBRARY.womenRehab.alt, lang)}
-        imagePosition="object-top"
+        imagePosition={MEDIA_LIBRARY.womenRehab.objectPosition || 'object-top'}
       />
 
       <section className="py-[88px] lg:py-[128px]">

@@ -87,11 +87,19 @@ export function ProgramDetailPage({ slug }: { slug: string }) {
                   <MapPin className="w-4 h-4 text-[#c85a38] shrink-0 mt-1" />
                   <span>{VERIFIED_ORG.fullAddress}</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-[14px] text-[#444444]">
-                  <Phone className="w-4 h-4 text-[#c85a38] shrink-0" />
-                  <a href={VERIFIED_ORG.phoneTelHref} className="font-semibold hover:text-[#c85a38]">
-                    {VERIFIED_ORG.phoneDisplay}
-                  </a>
+                <div className="flex items-start gap-2.5 text-[14px] text-[#444444]">
+                  <Phone className="w-4 h-4 text-[#c85a38] shrink-0 mt-1" />
+                  <div className="space-y-1">
+                    {VERIFIED_ORG.phoneContacts.map((phone) => (
+                      <a
+                        key={phone.telHref}
+                        href={phone.telHref}
+                        className="block font-semibold hover:text-[#c85a38] tabular-nums"
+                      >
+                        {phone.display}
+                      </a>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="pt-5 border-t border-black/10">
@@ -139,7 +147,9 @@ export function ProgramDetailPage({ slug }: { slug: string }) {
                       src={rel.media.src}
                       alt={t(rel.media.alt, lang)}
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${
+                        rel.media.objectPosition || 'object-center'
+                      }`}
                     />
                   </div>
                   <div className="p-5">

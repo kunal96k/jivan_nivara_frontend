@@ -141,20 +141,34 @@ export function ContactPage() {
                     <p className="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#666666]">
                       {t(UI.footer.phoneHeading, lang)}
                     </p>
-                    <a
-                      href={VERIFIED_ORG.phoneTelHref}
-                      className="mt-0.5 text-[18px] font-bold text-[#1f1f1f] hover:text-[#c85a38] block tabular-nums"
-                    >
-                      {VERIFIED_ORG.phoneDisplay}
-                    </a>
+                    <div className="mt-1 space-y-1">
+                      {VERIFIED_ORG.phoneContacts.map((phone) => (
+                        <a
+                          key={phone.telHref}
+                          href={phone.telHref}
+                          className="text-[17px] sm:text-[18px] font-bold text-[#1f1f1f] hover:text-[#c85a38] block tabular-nums"
+                        >
+                          {phone.display}
+                        </a>
+                      ))}
+                    </div>
                     <div className="mt-3 flex flex-wrap gap-2.5">
-                      <a
-                        href={VERIFIED_ORG.phoneTelHref}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] bg-[#1f1f1f] hover:bg-[#333333] text-white text-[13px] font-medium transition-colors"
-                      >
-                        <Phone className="w-3.5 h-3.5" />
-                        <span>{lang === 'hi' ? 'कॉल करें' : lang === 'mr' ? 'कॉल करा' : 'Call Now'}</span>
-                      </a>
+                      {VERIFIED_ORG.phoneContacts.map((phone, idx) => (
+                        <a
+                          key={phone.telHref}
+                          href={phone.telHref}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] bg-[#1f1f1f] hover:bg-[#333333] text-white text-[13px] font-medium transition-colors tabular-nums"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          <span>
+                            {lang === 'hi'
+                              ? `कॉल ${idx + 1}`
+                              : lang === 'mr'
+                                ? `कॉल ${idx + 1}`
+                                : `Call ${idx + 1}`}
+                          </span>
+                        </a>
+                      ))}
                       <a
                         href={VERIFIED_ORG.whatsappHref}
                         target="_blank"

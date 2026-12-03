@@ -15,7 +15,7 @@ export function PageHero({
   subtitle,
   image = MEDIA_LIBRARY.heroShelter.src,
   imageAlt = '',
-  imagePosition = 'object-center',
+  imagePosition = MEDIA_LIBRARY.heroShelter.objectPosition || 'object-center',
 }: PageHeroProps) {
   return (
     <section className="relative min-h-[420px] lg:min-h-[500px] flex items-end overflow-hidden bg-[#1f1f1f]">
@@ -26,11 +26,11 @@ export function PageHero({
         className={`absolute inset-0 w-full h-full object-cover ${imagePosition}`}
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/52 to-black/42"
+        className="absolute inset-0 bg-gradient-to-t from-black/86 via-black/56 to-black/48"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/58 via-black/26 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/66 via-black/32 to-transparent"
         aria-hidden="true"
       />
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-36 pb-16 lg:pb-20">

@@ -184,14 +184,18 @@ export function HomePage() {
             src={MEDIA_LIBRARY.heroShelter.src}
             alt={t(MEDIA_LIBRARY.heroShelter.alt, lang)}
             referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-[50%_30%] lg:object-center will-change-transform"
+            className="absolute inset-0 w-full h-full object-cover object-[50%_58%] will-change-transform"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/34 to-black/48"
+            className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/45 to-black/52"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/60 via-black/28 to-transparent"
+            className="pointer-events-none absolute inset-0 lg:bg-gradient-to-r lg:from-black/52 lg:via-black/18 lg:to-transparent"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/68 via-black/34 to-transparent"
             aria-hidden="true"
           />
 
@@ -378,10 +382,12 @@ export function HomePage() {
               className="group lg:col-span-5 relative rounded-[10px] overflow-hidden aspect-[4/4.2] lg:aspect-auto lg:min-h-[540px] bg-[#ece8e1]"
             >
               <img
-                src={MEDIA_LIBRARY.foodNutrition.src}
-                alt={t(MEDIA_LIBRARY.foodNutrition.alt, lang)}
+                src={MEDIA_LIBRARY.elderlyOutreach.src}
+                alt={t(MEDIA_LIBRARY.elderlyOutreach.alt, lang)}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                className={`w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
+                  MEDIA_LIBRARY.elderlyOutreach.objectPosition || 'object-top'
+                }`}
               />
               <svg
                 viewBox="0 0 64 64"
@@ -870,7 +876,9 @@ export function HomePage() {
                     src={MEDIA_LIBRARY.womenRehab.src}
                     alt={t(MEDIA_LIBRARY.womenRehab.alt, lang)}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                    className={`w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
+                      MEDIA_LIBRARY.womenRehab.objectPosition || 'object-top'
+                    }`}
                   />
                 </div>
                 <motion.div

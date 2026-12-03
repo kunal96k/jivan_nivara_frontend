@@ -61,7 +61,7 @@ export function isValidEmail(email: string): boolean {
 
 /**
  * Normalizes an Indian mobile number supporting formats such as:
- * "9322963607", "093229 63607", "+91 93229 63607", "91-9322963607"
+ * "9420904335", "094209 04335", "+91 9420904335", "91-8421112489"
  * Returns 10-digit canonical number if valid, otherwise null.
  */
 export function normalizeIndianMobile(raw: string): string | null {

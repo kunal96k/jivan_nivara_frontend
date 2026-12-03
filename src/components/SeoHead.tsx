@@ -253,9 +253,9 @@ export function SeoHead() {
       );
       description = t(
         {
-          en: `Reach ${brandName} at ${VERIFIED_ORG.fullAddress} or call ${VERIFIED_ORG.phoneDisplay}.`,
-          hi: `${brandName} से ${VERIFIED_ORG.fullAddress} पर या ${VERIFIED_ORG.phoneDisplay} पर संपर्क करें।`,
-          mr: `${brandName} शी ${VERIFIED_ORG.fullAddress} येथे किंवा ${VERIFIED_ORG.phoneDisplay} वर संपर्क साधा.`,
+          en: `Reach ${brandName} at ${VERIFIED_ORG.fullAddress} or call ${VERIFIED_ORG.phonesDisplayJoined}.`,
+          hi: `${brandName} से ${VERIFIED_ORG.fullAddress} पर या ${VERIFIED_ORG.phonesDisplayJoined} पर संपर्क करें।`,
+          mr: `${brandName} शी ${VERIFIED_ORG.fullAddress} येथे किंवा ${VERIFIED_ORG.phonesDisplayJoined} वर संपर्क साधा.`,
         },
         lang,
       );
@@ -340,7 +340,7 @@ export function SeoHead() {
         VERIFIED_ORG.operatingOrgDevanagari,
       ],
       url: siteRootUrl,
-      telephone: '+91-9322963607',
+      telephone: ['+91-9420904335', '+91-8421112489'],
       sameAs: [VERIFIED_ORG.instagramUrl],
       address: {
         '@type': 'PostalAddress',

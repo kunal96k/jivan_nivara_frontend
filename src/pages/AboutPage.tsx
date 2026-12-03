@@ -230,10 +230,12 @@ export function AboutPage() {
               </h2>
               <div className="mt-8 rounded-[8px] overflow-hidden aspect-[4/3] bg-[#2a2a2a]">
                 <img
-                  src={MEDIA_LIBRARY.medicalCare.src}
-                  alt={t(MEDIA_LIBRARY.medicalCare.alt, lang)}
+                  src={MEDIA_LIBRARY.elderlyOutreach.src}
+                  alt={t(MEDIA_LIBRARY.elderlyOutreach.alt, lang)}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top"
+                  className={`w-full h-full object-cover ${
+                    MEDIA_LIBRARY.elderlyOutreach.objectPosition || 'object-top'
+                  }`}
                 />
               </div>
             </div>

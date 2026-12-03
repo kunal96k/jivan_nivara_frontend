@@ -149,12 +149,8 @@ export function QuickConnectToggle() {
                 <ArrowUpRight className="w-4 h-4 text-[#777777] group-hover:text-[#c85a38] transition-colors shrink-0" />
               </Link>
 
-              <a
-                href={VERIFIED_ORG.phoneTelHref}
-                onClick={() => setOpen(false)}
-                className="group flex items-center gap-3 p-2.5 rounded-[8px] hover:bg-[#f4f4f2] transition-colors duration-150"
-              >
-                <span className="w-10 h-10 rounded-full bg-[#1f1f1f] text-[#f1c777] inline-flex items-center justify-center shrink-0 shadow-xs">
+              <div className="flex items-start gap-3 p-2.5 rounded-[8px] hover:bg-[#f4f4f2] transition-colors duration-150">
+                <span className="w-10 h-10 rounded-full bg-[#1f1f1f] text-[#f1c777] inline-flex items-center justify-center shrink-0 shadow-xs mt-0.5">
                   <Phone className="w-4.5 h-4.5" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -168,12 +164,21 @@ export function QuickConnectToggle() {
                       lang,
                     )}
                   </p>
-                  <p className="text-[12px] text-[#555555] tabular-nums">
-                    {VERIFIED_ORG.phoneDisplay}
-                  </p>
+                  <div className="mt-1 space-y-1">
+                    {VERIFIED_ORG.phoneContacts.map((phone) => (
+                      <a
+                        key={phone.telHref}
+                        href={phone.telHref}
+                        onClick={() => setOpen(false)}
+                        className="group flex items-center justify-between text-[12.5px] font-medium text-[#444444] hover:text-[#c85a38] tabular-nums transition-colors"
+                      >
+                        <span>{phone.display}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#777777] group-hover:text-[#c85a38] transition-colors shrink-0" />
+                      </a>
+                    ))}
+                  </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[#777777] group-hover:text-[#1f1f1f] transition-colors shrink-0" />
-              </a>
+              </div>
             </div>
           </motion.div>
         )}

@@ -10,10 +10,17 @@ export const VERIFIED_ORG = {
   addressLine1: 'Amardham Road, Multanpura,',
   addressLine2: 'Nashik, Maharashtra – 422001, India',
   fullAddress: 'Amardham Road, Multanpura, Nashik, Maharashtra – 422001, India',
-  phoneDisplay: '093229 63607',
-  phoneTelHref: 'tel:+919322963607',
+  phoneDisplay: '+91 9420904335',
+  phoneTelHref: 'tel:+919420904335',
+  secondaryPhoneDisplay: '+91 8421112489',
+  secondaryPhoneTelHref: 'tel:+918421112489',
+  phonesDisplayJoined: '+91 9420904335 / +91 8421112489',
+  phoneContacts: [
+    { display: '+91 9420904335', telHref: 'tel:+919420904335' },
+    { display: '+91 8421112489', telHref: 'tel:+918421112489' },
+  ],
   whatsappHref:
-    'https://wa.me/919322963607?text=Namaskar%2C%20I%20would%20like%20to%20connect%20with%20Janiv%20Beghar%20Nivara%20Kendra.',
+    'https://wa.me/919420904335?text=Namaskar%2C%20I%20would%20like%20to%20connect%20with%20Janiv%20Beghar%20Nivara%20Kendra.',
   googleMapsHref:
     'https://www.google.com/maps/search/?api=1&query=Amardham+Road,+Multanpura,+Nashik,+Maharashtra+422001,+India',
   instagramUrl: 'https://www.instagram.com/janiv_nivara_kendra/',
@@ -544,9 +551,9 @@ export const BLOG_POSTS: BlogPost[] = [
         mr: 'तुम्ही अन्न वितरण, वस्त्र संकलन, वैद्यकीय मदत समन्वय, निधी संकलन, जनजागृती मोहीम किंवा प्रशासकीय कामासाठी स्वयंसेवक होऊ शकता—किंवा आमच्या पडताळणीकृत यूपीआय प्रक्रियेद्वारे आर्थिक मदत करू शकता.',
       },
       {
-        en: 'When visiting or donating in person at our centre, we kindly request calling 093229 63607 in advance so shelter routines and resident privacy are respected at all times.',
-        hi: 'केंद्र में भेंट या सामग्री दान के लिए आने से पहले कृपया 093229 63607 पर संपर्क करें ताकि आश्रय की दिनचर्या और निवासियों की गोपनीयता बनी रहे।',
-        mr: 'केंद्रास भेट देताना किंवा साहित्य देण्यासाठी येण्यापूर्वी कृपया 093229 63607 वर संपर्क साधावा, जेणेकरून केंद्राची दिनचर्या आणि रहिवाशांची गोपनीयता जपली जाईल.',
+        en: 'When visiting or donating in person at our centre, we kindly request calling +91 9420904335 / +91 8421112489 in advance so shelter routines and resident privacy are respected at all times.',
+        hi: 'केंद्र में भेंट या सामग्री दान के लिए आने से पहले कृपया +91 9420904335 / +91 8421112489 पर संपर्क करें ताकि आश्रय की दिनचर्या और निवासियों की गोपनीयता बनी रहे।',
+        mr: 'केंद्रास भेट देताना किंवा साहित्य देण्यासाठी येण्यापूर्वी कृपया +91 9420904335 / +91 8421112489 वर संपर्क साधावा, जेणेकरून केंद्राची दिनचर्या आणि रहिवाशांची गोपनीयता जपली जाईल.',
       },
     ],
     media: MEDIA_LIBRARY.clothingEssentials,
@@ -696,9 +703,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       mr: 'देणगीची अधिकृत पावती कशी मिळते आणि कर सवलतीबाबत (80G) माहिती कोठे विचारावी?',
     },
     answer: {
-      en: 'Once our team verifies your UPI transfer, you can view and print your official donation receipt directly on the Donate page using your reference number. For specific trust registration or tax-exemption (80G) queries, please call 093229 63607 so we can guide you directly.',
-      hi: 'भुगतान सत्यापित होने के बाद आप "अभी दान करें" पृष्ठ पर अपनी संदर्भ संख्या डालकर तुरंत आधिकारिक रसीद देख व प्रिंट कर सकते हैं। पंजीकरण या कर छूट (80G) से जुड़े प्रश्नों के लिए कृपया 093229 63607 पर सीधे संपर्क करें।',
-      mr: 'पेमेंट पडताळणी पूर्ण झाल्यावर तुम्ही "आता देणगी द्या" पृष्ठावर संदर्भ क्रमांक टाकून अधिकृत पावती पाहू व प्रिंट करू शकता. संस्था नोंदणी किंवा कर सवलतीसंबंधी (80G) माहितीसाठी कृपया 093229 63607 वर थेट संपर्क साधा.',
+      en: 'Once our team verifies your UPI transfer, you can view and print your official donation receipt directly on the Donate page using your reference number. For specific trust registration or tax-exemption (80G) queries, please call +91 9420904335 / +91 8421112489 so we can guide you directly.',
+      hi: 'भुगतान सत्यापित होने के बाद आप "अभी दान करें" पृष्ठ पर अपनी संदर्भ संख्या डालकर तुरंत आधिकारिक रसीद देख व प्रिंट कर सकते हैं। पंजीकरण या कर छूट (80G) से जुड़े प्रश्नों के लिए कृपया +91 9420904335 / +91 8421112489 पर सीधे संपर्क करें।',
+      mr: 'पेमेंट पडताळणी पूर्ण झाल्यावर तुम्ही "आता देणगी द्या" पृष्ठावर संदर्भ क्रमांक टाकून अधिकृत पावती पाहू व प्रिंट करू शकता. संस्था नोंदणी किंवा कर सवलतीसंबंधी (80G) माहितीसाठी कृपया +91 9420904335 / +91 8421112489 वर थेट संपर्क साधा.',
     },
   },
   {
@@ -711,9 +718,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       mr: 'स्वयंसेवा किंवा अन्न व कपड्यांची मदत कशी करता येईल?',
     },
     answer: {
-      en: 'You can submit the Become a Volunteer form on our Get Involved page or call 093229 63607 to coordinate food grains, freshly cooked meals, clean clothing, or volunteer schedules with our team.',
-      hi: 'आप हमारे "जुड़ें" पृष्ठ पर स्वयंसेवक फ़ॉर्म भर सकते हैं या अनाज, भोजन, स्वच्छ वस्त्र या स्वयंसेवा समय समन्वय हेतु 093229 63607 पर कॉल कर सकते हैं।',
-      mr: 'तुम्ही आमच्या "सहभागी व्हा" पृष्ठावरील स्वयंसेवक अर्ज भरू शकता किंवा धान्य, जेवण, स्वच्छ कपडे अथवा स्वयंसेवेसाठी 093229 63607 वर फोन करून समन्वय साधू शकता.',
+      en: 'You can submit the Become a Volunteer form on our Get Involved page or call +91 9420904335 / +91 8421112489 to coordinate food grains, freshly cooked meals, clean clothing, or volunteer schedules with our team.',
+      hi: 'आप हमारे "जुड़ें" पृष्ठ पर स्वयंसेवक फ़ॉर्म भर सकते हैं या अनाज, भोजन, स्वच्छ वस्त्र या स्वयंसेवा समय समन्वय हेतु +91 9420904335 / +91 8421112489 पर कॉल कर सकते हैं।',
+      mr: 'तुम्ही आमच्या "सहभागी व्हा" पृष्ठावरील स्वयंसेवक अर्ज भरू शकता किंवा धान्य, जेवण, स्वच्छ कपडे अथवा स्वयंसेवेसाठी +91 9420904335 / +91 8421112489 वर फोन करून समन्वय साधू शकता.',
     },
   },
   {
@@ -826,9 +833,9 @@ export const LEGAL_DOCS: Record<
           mr: '३. कार्यक्षेत्र व संपर्क',
         },
         body: {
-          en: 'These terms are governed by the laws of India. For any clarification or assistance regarding a contribution, please call 093229 63607.',
-          hi: 'ये शर्तें भारत के कानूनों के अधीन हैं। किसी भी सहायता हेतु कृपया 093229 63607 पर संपर्क करें।',
-          mr: 'या अटी भारताच्या कायद्यांच्या अधीन आहेत. कोणत्याही मदतीसाठी कृपया 093229 63607 वर संपर्क साधावा.',
+          en: 'These terms are governed by the laws of India. For any clarification or assistance regarding a contribution, please call +91 9420904335 / +91 8421112489.',
+          hi: 'ये शर्तें भारत के कानूनों के अधीन हैं। किसी भी सहायता हेतु कृपया +91 9420904335 / +91 8421112489 पर संपर्क करें।',
+          mr: 'या अटी भारताच्या कायद्यांच्या अधीन आहेत. कोणत्याही मदतीसाठी कृपया +91 9420904335 / +91 8421112489 वर संपर्क साधावा.',
         },
       },
     ],

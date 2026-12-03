@@ -142,10 +142,10 @@ export function ImpactPage() {
                   <CheckCircle2 className="w-4 h-4 text-[#0f6d66] shrink-0 mt-1" />
                   <span>
                     {lang === 'hi'
-                      ? 'दान के उपयोग, आश्रय भेंट, स्वयंसेवा या पंजीकरण से जुड़े किसी भी प्रश्न के लिए आप 093229 63607 पर सीधे बात कर सकते हैं।'
+                      ? `दान के उपयोग, आश्रय भेंट, स्वयंसेवा या पंजीकरण से जुड़े किसी भी प्रश्न के लिए आप ${VERIFIED_ORG.phonesDisplayJoined} पर सीधे बात कर सकते हैं।`
                       : lang === 'mr'
-                        ? 'देणगीचा वापर, केंद्रास भेट, स्वयंसेवा किंवा नोंदणी तपशीलाबाबत माहितीसाठी तुम्ही 093229 63607 वर थेट संपर्क साधू शकता.'
-                        : 'For questions about how support is used, visiting the shelter, or registration documents, call us directly on 093229 63607 anytime.'}
+                        ? `देणगीचा वापर, केंद्रास भेट, स्वयंसेवा किंवा नोंदणी तपशीलाबाबत माहितीसाठी तुम्ही ${VERIFIED_ORG.phonesDisplayJoined} वर थेट संपर्क साधू शकता.`
+                        : `For questions about how support is used, visiting the shelter, or registration documents, call us directly on ${VERIFIED_ORG.phonesDisplayJoined} anytime.`}
                   </span>
                 </li>
               </ul>
@@ -157,12 +157,15 @@ export function ImpactPage() {
               >
                 {t(UI.nav.donateNow, lang)}
               </Link>
-              <a
-                href={VERIFIED_ORG.phoneTelHref}
-                className="px-7 py-3.5 rounded-[4px] bg-[#1f1f1f] hover:bg-[#333333] text-white text-[14px] font-medium text-center transition-colors"
-              >
-                {VERIFIED_ORG.phoneDisplay}
-              </a>
+              {VERIFIED_ORG.phoneContacts.map((phone) => (
+                <a
+                  key={phone.telHref}
+                  href={phone.telHref}
+                  className="px-7 py-3.5 rounded-[4px] bg-[#1f1f1f] hover:bg-[#333333] text-white text-[14px] font-medium text-center transition-colors tabular-nums"
+                >
+                  {phone.display}
+                </a>
+              ))}
             </div>
           </div>
         </div>

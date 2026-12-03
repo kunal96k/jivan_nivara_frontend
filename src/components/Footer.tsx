@@ -169,12 +169,17 @@ export function Footer() {
                 </span>
                 <div>
                   <p className="font-medium text-white">{t(UI.footer.phoneHeading, lang)}</p>
-                  <a
-                    href={VERIFIED_ORG.phoneTelHref}
-                    className="text-white/65 hover:text-white transition-colors mt-0.5 block tabular-nums"
-                  >
-                    {VERIFIED_ORG.phoneDisplay}
-                  </a>
+                  <div className="mt-0.5 space-y-1">
+                    {VERIFIED_ORG.phoneContacts.map((phone) => (
+                      <a
+                        key={phone.telHref}
+                        href={phone.telHref}
+                        className="text-white/65 hover:text-white transition-colors block tabular-nums"
+                      >
+                        {phone.display}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </li>
               {config.officialEmail && (
