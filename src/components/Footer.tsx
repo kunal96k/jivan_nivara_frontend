@@ -267,10 +267,29 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Copyright Bar (Strictly zero third-party / Framer / invented claims) */}
-        <div className="py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[13px] text-white/55">
-          <p>{t(UI.footer.copyright, lang)}</p>
-          <p>{VERIFIED_ORG.fullAddress}</p>
+        {/* Copyright & Developer Credit Bar */}
+        <div className="py-7 flex flex-col lg:flex-row lg:flex-wrap xl:flex-nowrap items-start lg:items-center justify-between gap-4 lg:gap-x-8 lg:gap-y-3 text-[13px] leading-[1.6] text-white/55">
+          <p>
+            {t(UI.footer.copyrightOrg, lang)}
+            <br />
+            {t(UI.footer.rightsReserved, lang)}
+          </p>
+          <p className="sm:whitespace-nowrap">
+            {VERIFIED_ORG.addressLine1}
+            <br />
+            {VERIFIED_ORG.addressLine2}
+          </p>
+          <p className="sm:whitespace-nowrap">
+            {t(UI.footer.developedBy, lang)}{' '}
+            <a
+              href="https://www.technokraftservices.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#f1c777]/90 hover:text-[#f1c777] underline-offset-4 hover:underline transition-colors"
+            >
+              TechnoKraft Services LLP.
+            </a>
+          </p>
         </div>
       </div>
 

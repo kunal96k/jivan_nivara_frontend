@@ -405,6 +405,21 @@ export const UI = {
       hi: '© जाणीव बेघर निवारा केंद्र (जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था)। सर्वाधिकार सुरक्षित।',
       mr: '© जाणीव बेघर निवारा केंद्र (जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था). सर्व हक्क राखीव.',
     },
+    copyrightOrg: {
+      en: '© Janiv Beghar Nivara Kendra (Janabandhilki Bahuuddeshiya Sevabhavi Sanstha).',
+      hi: '© जाणीव बेघर निवारा केंद्र (जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था)।',
+      mr: '© जाणीव बेघर निवारा केंद्र (जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था).',
+    },
+    rightsReserved: {
+      en: 'All Rights Reserved.',
+      hi: 'सर्वाधिकार सुरक्षित।',
+      mr: 'सर्व हक्क राखीव.',
+    },
+    developedBy: {
+      en: 'Developed by :',
+      hi: 'वेबसाइट विकास :',
+      mr: 'वेबसाइट विकसक :',
+    },
     marqueeText: {
       en: 'Safe Shelter. Dignity Today. Hope Tomorrow.',
       hi: 'सुरक्षित आश्रय। आज सम्मान। कल नई आशा।',
