@@ -180,9 +180,9 @@ export const UI = {
       },
     ],
     storiesKicker: {
-      en: 'PRIVACY-FIRST STORIES',
-      hi: 'गोपनीयता-प्रथम कहानियाँ',
-      mr: 'गोपनीयतेस प्राधान्य देणाऱ्या कथा',
+      en: 'STORIES OF CARE & RECOVERY',
+      hi: 'सेवा और नई शुरुआत की कहानियाँ',
+      mr: 'सेवा आणि नव्या सुरुवातीच्या कथा',
     },
     storiesHeading: {
       en: 'Stories of Hope & Dignity',
@@ -190,9 +190,9 @@ export const UI = {
       mr: 'आशा आणि सन्मानाच्या कथा',
     },
     storiesIntro: {
-      en: 'To protect the dignity and privacy of vulnerable individuals, we publish real stories only after obtaining explicit permission and verifying details.',
-      hi: 'असहाय व्यक्तियों की गरिमा और गोपनीयता की रक्षा के लिए हम केवल स्पष्ट अनुमति और विवरण सत्यापन के बाद ही वास्तविक कहानियाँ प्रकाशित करते हैं।',
-      mr: 'निराधार व असुरक्षित व्यक्तींची प्रतिष्ठा आणि गोपनीयता जपण्यासाठी आम्ही स्पष्ट संमती व तपशील पडताळणीनंतरच खऱ्या कथा प्रकाशित करतो.',
+      en: 'Read real journeys of safe shelter, healing, and renewed dignity at Janiv Beghar Nivara Kendra—shared respectfully only with each resident’s permission.',
+      hi: 'जाणीव बेघर निवारा केंद्र में सुरक्षित आश्रय, स्वास्थ्य लाभ और सम्मानजनक जीवन की सच्ची यात्राएँ पढ़ें—जो केवल निवासियों की सहमति से साझा की जाती हैं।',
+      mr: 'जाणीव बेघर निवारा केंद्रातील सुरक्षित निवारा, आरोग्य सुधारणा आणि सन्मानजनक जीवनाचे खरे प्रवास वाचा—केवळ रहिवाशांच्या संमतीने प्रसिद्ध.',
     },
     bannerHighlight: {
       en: 'Safe Shelter',

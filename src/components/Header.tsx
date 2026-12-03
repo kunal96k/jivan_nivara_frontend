@@ -171,7 +171,11 @@ export function Header() {
           <Link
             to="/"
             aria-label={t(UI.brand.operatingOrg, lang)}
-            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c85a38] rounded-sm min-w-0 shrink transition-opacity hover:opacity-90"
+            className={`w-fit max-w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c85a38] rounded-full min-w-0 shrink inline-flex items-center pl-1.5 pr-3.5 sm:pr-4 py-1 border transition-all duration-300 ${
+              isLightHeader
+                ? 'bg-transparent border-transparent hover:opacity-90'
+                : 'bg-[#111111]/45 backdrop-blur-md border-white/20 shadow-[0_8px_24px_rgba(0,0,0,0.22)] hover:bg-[#111111]/60 hover:border-white/35'
+            }`}
           >
             <BrandLogo inverted={!isLightHeader} />
           </Link>

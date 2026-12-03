@@ -14,7 +14,7 @@ export function StoriesCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredSlot, setHoveredSlot] = useState<number | null>(null);
 
-  // CMS-Ready Privacy-First Placeholder with exact Karuna hover-to-photo cross-fade cards & centered carousel arrows
+  // User-friendly Privacy-First Placeholder with exact Karuna hover-to-photo cross-fade cards & centered carousel arrows
   if (stories.length === 0) {
     const pillars = [
       {
@@ -24,46 +24,46 @@ export function StoriesCarousel() {
         imageAlt: MEDIA_LIBRARY.safeShelter.alt[lang],
         badge:
           lang === 'hi'
-            ? 'सहमति एवं गोपनीयता'
+            ? 'गरिमा और गोपनीयता'
             : lang === 'mr'
-              ? 'संमती व गोपनीयता'
-              : 'CONSENT & PRIVACY FIRST',
+              ? 'सन्मान आणि गोपनीयता'
+              : 'DIGNITY & PRIVACY',
         title:
           lang === 'hi'
-            ? 'असहाय व्यक्तियों की गरिमा सर्वोपरि'
+            ? 'हर निवासी की गोपनीयता का सम्मान'
             : lang === 'mr'
-              ? 'निराधार व्यक्तींचा सन्मान सर्वोच्च'
-              : 'Protecting Vulnerable Identities',
+              ? 'प्रत्येक रहिवाशाच्या गोपनीयतेचा आदर'
+              : 'Respecting Every Resident’s Privacy',
         body:
           lang === 'hi'
-            ? 'हम कभी भी काल्पनिक लाभार्थी या बिना अनुमति की कहानियाँ नहीं बनाते। प्रत्येक वास्तविक कहानी केवल सत्यापन और स्पष्ट अनुमति के बाद ही प्रकाशित होती है।'
+            ? 'हमारे आश्रय केंद्र में सुरक्षा और सम्मान सर्वोपरि है। देखभाल और पुनर्वास की वास्तविक यात्राएँ केवल संबंधित व्यक्ति की इच्छा और सहमति से ही साझा की जाती हैं।'
             : lang === 'mr'
-              ? 'आम्ही कधीही काल्पनिक लाभार्थी किंवा संमतीशिवाय कथा प्रकाशित करत नाही. प्रत्येक खरी कथा केवळ पडताळणी व स्पष्ट संमतीनंतरच प्रसिद्ध केली जाते.'
-              : 'We never invent beneficiaries or fabricate life stories. Every real story is shared only after informed permission and careful verification.',
+              ? 'आमच्या निवारा केंद्रात सुरक्षितता आणि सन्मान सर्वोच्च आहे. काळजी आणि पुनर्वसनाचे खरे प्रवास केवळ संबंधित व्यक्तीच्या संमतीनेच येथे मांडले जातात.'
+              : 'Our shelter puts personal safety and dignity first. Real journeys of care and recovery are shared here only when individuals wish to tell their story.',
       },
       {
-        id: 'cms-ready',
+        id: 'journeys',
         icon: HeartHandshake,
         image: MEDIA_LIBRARY.heroShelter.src,
         imageAlt: MEDIA_LIBRARY.heroShelter.alt[lang],
         badge:
           lang === 'hi'
-            ? 'सीएमएस-रेडी अनुभाग'
+            ? 'पुनर्वास की यात्राएँ'
             : lang === 'mr'
-              ? 'सीएमएस-सज्ज विभाग'
-              : 'CMS-READY STORIES',
+              ? 'पुनर्वसनाचे प्रवास'
+              : 'JOURNEYS OF RECOVERY',
         title:
           lang === 'hi'
-            ? 'सत्यापित सफलता की कहानियाँ शीघ्र जुड़ेंगी'
+            ? 'सच्ची कहानियाँ शीघ्र जुड़ेंगी'
             : lang === 'mr'
-              ? 'पडताळणी केलेल्या यशोगाथा लवकरच येतील'
-              : 'Verified Stories Coming Soon',
+              ? 'खऱ्या कथा लवकरच प्रसिद्ध होतील'
+              : 'Real Stories Coming Soon',
         body:
           lang === 'hi'
-            ? 'जब कोई निवासी या परिवार अपनी यात्रा साझा करने की सहमति देता है, तो हमारी टीम एडमिन पैनल के माध्यम से सीधे यहाँ सुरक्षित रूप से कहानी प्रकाशित कर सकती है।'
+            ? 'जैसे-जैसे महिलाएँ और असहाय निवासी स्वास्थ्य व आत्मविश्वास प्राप्त करते हैं, उनकी अनुमति से पुनर्वास और परिवार पुनर्मिलन की सच्ची कहानियाँ यहाँ साझा की जाती हैं।'
             : lang === 'mr'
-              ? 'जेव्हा एखादी व्यक्ती किंवा कुटुंब आपला प्रवास शेअर करण्याची संमती देते, तेव्हा आमची टीम अॅडमिन पॅनलद्वारे थेट येथे सुरक्षितपणे कथा प्रसिद्ध करू शकते.'
-              : 'When a resident or family gives informed consent to share their journey, our authorized team can publish verified stories directly through the CMS.',
+              ? 'महिला आणि निराधार व्यक्ती आरोग्य व आत्मविश्वास परत मिळवतात, तशा त्यांच्या संमतीने पुनर्वसन आणि कौटुंबिक पुनर्मिलनाच्या खऱ्या कथा येथे प्रसिद्ध केल्या जातात.'
+              : 'As women and vulnerable residents rebuild strength, health, and confidence, our team shares verified stories of healing and family reconnection with their permission.',
       },
       {
         id: 'nashik-updates',
@@ -72,9 +72,9 @@ export function StoriesCarousel() {
         imageAlt: MEDIA_LIBRARY.womenRehab.alt[lang],
         badge:
           lang === 'hi'
-            ? 'आधिकारिक इंस्टाग्राम'
+            ? 'सामुदायिक गतिविधियाँ'
             : lang === 'mr'
-              ? 'अधिकृत इन्स्टाग्राम'
+              ? 'सामुदायिक उपक्रम'
               : 'COMMUNITY UPDATES',
         title:
           lang === 'hi'
@@ -84,10 +84,10 @@ export function StoriesCarousel() {
               : 'Follow Official Updates',
         body:
           lang === 'hi'
-            ? 'आश्रय केंद्र की सार्वजनिक गतिविधियों और सामुदायिक अभियानों के लिए हमारे आधिकारिक इंस्टाग्राम @janiv_nivara_kendra या संपर्क पृष्ठ से जुड़ें।'
+            ? 'आश्रय केंद्र की सेवा गतिविधियों और सामुदायिक अभियानों के लिए हमारे आधिकारिक इंस्टाग्राम @janiv_nivara_kendra पर जुड़ें या कहानियाँ पृष्ठ देखें।'
             : lang === 'mr'
-              ? 'निवारा केंद्राच्या सार्वजनिक उपक्रमांसाठी आमच्या अधिकृत इन्स्टाग्राम @janiv_nivara_kendra वर किंवा संपर्क पृष्ठावर जोडून घ्या.'
-              : 'Explore public announcements and community support drives on our official Instagram @janiv_nivara_kendra or visit our Stories page.',
+              ? 'निवारा केंद्राचे सेवा उपक्रम आणि जनजागृती मोहिमांची माहिती आमच्या अधिकृत इन्स्टाग्राम @janiv_nivara_kendra वर किंवा कथा पृष्ठावर पहा.'
+              : 'Explore shelter announcements, meal drives, and community support initiatives on our official Instagram @janiv_nivara_kendra or visit our Stories page.',
       },
     ];
 

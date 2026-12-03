@@ -3,6 +3,7 @@ import { SiteConfigProvider } from './context/SiteConfigContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { SeoHead } from './components/SeoHead';
+import { QuickConnectToggle } from './components/QuickConnectToggle';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ProgramsPage } from './pages/ProgramsPage';
@@ -68,6 +69,7 @@ export default function App() {
             <PageView />
           </main>
           <Footer />
+          <QuickConnectToggle />
         </div>
       </SiteConfigProvider>
     </RouterProvider>

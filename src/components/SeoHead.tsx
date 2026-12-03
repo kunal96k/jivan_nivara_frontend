@@ -179,9 +179,9 @@ export function SeoHead() {
       breadcrumbName = t(UI.nav.stories, lang);
       title = t(
         {
-          en: 'Stories of Hope & Dignity | Janiv Beghar Nivara Kendra',
-          hi: 'आशा और सम्मान की कहानियाँ | जाणीव बेघर निवारा केंद्र',
-          mr: 'आशा आणि सन्मानाच्या कथा | जाणीव बेघर निवारा केंद्र',
+          en: 'Stories of Hope, Shelter & Recovery | Janiv Beghar Nivara Kendra',
+          hi: 'आशा, आश्रय और पुनर्वास की कहानियाँ | जाणीव बेघर निवारा केंद्र',
+          mr: 'आशा, निवारा आणि पुनर्वसनाच्या कथा | जाणीव बेघर निवारा केंद्र',
         },
         lang,
       );

@@ -32,17 +32,17 @@ export function StoriesPage() {
               </div>
               <h2 className="mt-5 text-[28px] sm:text-[32px] font-bold text-[#1f1f1f]">
                 {lang === 'hi'
-                  ? 'सहमति-आधारित सफलता की कहानियाँ (CMS तैयार)'
+                  ? 'सम्मान और नई उम्मीद की सच्ची कहानियाँ'
                   : lang === 'mr'
-                    ? 'संमतीवर आधारित यशोगाथा (CMS सज्ज)'
-                    : 'Consent-Verified Success Stories (CMS Ready)'}
+                    ? 'सन्मान आणि नव्या आशेच्या खऱ्या कथा'
+                    : 'Real Journeys of Hope, Shared With Care'}
               </h2>
               <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.75] text-[#555555]">
                 {lang === 'hi'
-                  ? 'बेघर और असहाय व्यक्तियों की गरिमा तथा गोपनीयता की रक्षा के लिए हम कोई भी काल्पनिक कहानी या नाम प्रकाशित नहीं करते। जब संबंधित व्यक्ति से स्पष्ट अनुमति और सत्यापन प्राप्त हो जाता है, तब संस्था के प्रशासक द्वारा यहाँ वास्तविक कहानियाँ जोड़ी जाती हैं।'
+                  ? 'जाणीव बेघर निवारा केंद्र में आने वाले प्रत्येक व्यक्ति की अपनी एक जीवन यात्रा और साहस की कहानी होती है। बेघर और असहाय महिलाओं की गोपनीयता व सम्मान की रक्षा के लिए हम आश्रय, स्वास्थ्य लाभ और परिवार से पुनर्मिलन की सच्ची कहानियाँ केवल उनकी सहमति से ही साझा करते हैं। हमारे सामुदायिक अपडेट के लिए इंस्टाग्राम से जुड़ें या आज ही किसी के नए जीवन में सहयोग करें।'
                   : lang === 'mr'
-                    ? 'बेघर व निराधार व्यक्तींची प्रतिष्ठा आणि गोपनीयता जपण्यासाठी आम्ही कोणतीही काल्पनिक कथा किंवा नाव प्रसिद्ध करत नाही. संबंधित व्यक्तीची स्पष्ट संमती व पडताळणी मिळाल्यानंतर संस्थेच्या प्रशासनाकडून येथे खऱ्या कथा प्रकाशित केल्या जातात.'
-                    : 'To protect the safety and dignity of vulnerable residents, we do not publish invented beneficiary stories or unconsented identities. Authorized staff can add consent-verified stories directly from the Admin Portal once permission is documented.'}
+                    ? 'जाणीव बेघर निवारा केंद्रात येणाऱ्या प्रत्येक व्यक्तीचा स्वतःचा संघर्ष आणि आशेचा प्रवास असतो. बेघर व निराधार महिलांची गोपनीयता आणि सन्मान जपण्यासाठी आम्ही सुरक्षित निवारा, आरोग्य सेवा आणि कौटुंबिक पुनर्मिलनाच्या खऱ्या कथा केवळ त्यांच्या स्पष्ट संमतीनंतरच येथे प्रसिद्ध करतो. आमच्या उपक्रमांच्या माहितीसाठी इन्स्टाग्रामवर जोडले जा किंवा आजच एका नव्या सुरुवातीला हातभार लावा.'
+                    : 'Every person who arrives at Janiv Beghar Nivara Kendra carries a personal journey of resilience. To honor the privacy and dignity of homeless and vulnerable women, we share real stories of safe shelter, healing, and family reconnection only when residents feel comfortable and give their permission. Follow our community updates on Instagram or support someone’s fresh start today.'}
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <a

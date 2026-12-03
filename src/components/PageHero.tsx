@@ -26,7 +26,11 @@ export function PageHero({
         className={`absolute inset-0 w-full h-full object-cover ${imagePosition}`}
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/52 to-black/38"
+        className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/52 to-black/42"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/58 via-black/26 to-transparent"
         aria-hidden="true"
       />
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-36 pb-16 lg:pb-20">

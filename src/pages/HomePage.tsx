@@ -45,14 +45,14 @@ function HeroHighlightBadges({
     <div
       className={
         isDark
-          ? 'flex flex-col items-start gap-2.5 mb-4 w-full'
+          ? 'flex flex-col items-start gap-2 xl:gap-2.5 mb-3 xl:mb-4 w-full'
           : 'flex flex-col items-start sm:flex-row sm:flex-wrap gap-2.5 mb-4'
       }
     >
       {UI.hero.highlightBadges.map((badge, idx) => (
         <span
           key={idx}
-          className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-full border text-[13px] ${
+          className={`inline-flex items-center gap-2.5 px-3.5 py-1.5 xl:px-4 xl:py-2 rounded-full border text-[12.5px] ${
             isDark
               ? 'xl:text-[13.5px] border-white/25 bg-black/30 backdrop-blur-md text-white shadow-sm'
               : 'border-black/10 bg-[#f6f6f4] text-[#1f1f1f]'
@@ -80,10 +80,10 @@ function HeroSupportCard({
 }) {
   return (
     <div
-      className={`w-full bg-white rounded-[8px] p-6 text-[#1f1f1f] ${
+      className={`w-full bg-white rounded-[8px] text-[#1f1f1f] ${
         floating
-          ? 'shadow-[0_24px_60px_rgba(0,0,0,0.32)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1'
-          : 'border border-black/10 shadow-sm'
+          ? 'p-5 xl:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.32)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1'
+          : 'p-6 border border-black/10 shadow-sm'
       }`}
     >
       <div className="flex items-center">
@@ -91,24 +91,32 @@ function HeroSupportCard({
       </div>
       <div
         className={`${
-          floating ? 'mt-5' : 'mt-4'
-        } w-11 h-11 rounded-full bg-[#fdf2ee] text-[#c85a38] inline-flex items-center justify-center`}
+          floating ? 'mt-3.5 xl:mt-5 w-10 h-10 xl:w-11 xl:h-11' : 'mt-4 w-11 h-11'
+        } rounded-full bg-[#fdf2ee] text-[#c85a38] inline-flex items-center justify-center`}
       >
         <HeartHandshake className="w-5 h-5" />
       </div>
       <h2
         className={`${
-          floating ? 'mt-4 tracking-[-0.02em]' : 'mt-3.5'
-        } text-[21px] font-bold leading-[1.22] text-[#1f1f1f]`}
+          floating
+            ? 'mt-3 xl:mt-4 text-[19px] xl:text-[21px] tracking-[-0.02em]'
+            : 'mt-3.5 text-[21px]'
+        } font-bold leading-[1.22] text-[#1f1f1f]`}
       >
         {t(UI.hero.cardTitle, lang)}
       </h2>
-      <p className={`${floating ? 'mt-2.5' : 'mt-2'} text-[14px] leading-[1.52] text-[#3a3a3a]/85`}>
+      <p
+        className={`${
+          floating ? 'mt-2 xl:mt-2.5 text-[13.5px] xl:text-[14px]' : 'mt-2 text-[14px]'
+        } leading-[1.5] text-[#3a3a3a]/85`}
+      >
         {t(UI.hero.cardBody, lang)}
       </p>
       <Link
         to="/donate-now"
-        className="group mt-5 w-full h-[46px] inline-flex items-center justify-center px-5 rounded-[4px] bg-[#c85a38] hover:bg-[#b04b2c] text-white text-[14px] font-medium transition-colors duration-200"
+        className={`group w-full inline-flex items-center justify-center px-5 rounded-[4px] bg-[#c85a38] hover:bg-[#b04b2c] text-white text-[14px] font-medium transition-colors duration-200 ${
+          floating ? 'mt-4 xl:mt-5 h-[42px] xl:h-[46px]' : 'mt-5 h-[46px]'
+        }`}
       >
         <KarunaRollLabel>{t(UI.nav.donateNow, lang)}</KarunaRollLabel>
       </Link>
@@ -166,9 +174,9 @@ export function HomePage() {
 
   return (
     <div className="bg-white text-[#1f1f1f]">
-      {/* SECTION 1 & 2: HERO SECTION (Exact Karuna full-bleed framing, slow background settle, split kinetic h1 & bottom-right white card) */}
+      {/* SECTION 1 & 2: HERO SECTION (Exact Karuna full-bleed framing fitted cleanly within 100vh) */}
       <section className="relative bg-white">
-        <div className="relative min-h-[660px] sm:min-h-[760px] lg:h-[900px] w-full overflow-hidden flex items-end bg-[#1a1816]">
+        <div className="relative min-h-[78svh] sm:min-h-[80svh] lg:h-[100dvh] lg:min-h-[560px] lg:max-h-[920px] w-full overflow-hidden flex items-end bg-[#1a1816]">
           <motion.img
             initial={{ scale: 1.08, opacity: 0.9 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -179,19 +187,23 @@ export function HomePage() {
             className="absolute inset-0 w-full h-full object-cover object-[50%_30%] lg:object-center will-change-transform"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/34 to-black/44"
+            className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/34 to-black/48"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/60 via-black/28 to-transparent"
             aria-hidden="true"
           />
 
           {/* Hero Inner Content */}
-          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-12 lg:pb-[74px] flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 pt-24 sm:pt-28 lg:pt-[96px] pb-9 sm:pb-11 lg:pb-9 xl:pb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-6 xl:gap-10">
             {/* Left Headline Block (Karuna clean layout: yellow pill -> staggered kinetic h1 -> subtitle) */}
-            <div className="max-w-[760px]">
+            <div className="max-w-[740px]">
               <motion.span
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: KARUNA_EASE }}
-                className="inline-block bg-[#f1c777] text-[#1f1f1f] text-[12px] font-semibold uppercase tracking-[0.06em] px-4 py-1.5 rounded-full"
+                className="inline-block bg-[#f1c777] text-[#1f1f1f] text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.06em] px-3.5 py-1.5 rounded-full"
               >
                 {t(UI.hero.badge, lang)}
               </motion.span>
@@ -201,8 +213,8 @@ export function HomePage() {
                 lang={lang}
                 className={
                   lang === 'en'
-                    ? 'mt-5 text-[42px] sm:text-[62px] lg:text-[84px] font-bold leading-[0.96] tracking-[-0.04em] text-white'
-                    : 'mt-5 text-[36px] sm:text-[52px] lg:text-[68px] font-bold leading-[1.1] tracking-[-0.025em] text-white'
+                    ? 'mt-3.5 lg:mt-4 text-[clamp(2.15rem,4.6vw,5.1rem)] lg:text-[clamp(2.5rem,min(4.8vw,7.4vh),5.1rem)] font-bold leading-[0.98] tracking-[-0.04em] text-white'
+                    : 'mt-3.5 lg:mt-4 text-[clamp(1.95rem,4vw,4.25rem)] lg:text-[clamp(2.2rem,min(4.1vw,6.4vh),4.25rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white'
                 }
               />
 
@@ -210,7 +222,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.32, ease: KARUNA_EASE }}
-                className="mt-5 text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.6] text-white/90 max-w-[600px]"
+                className="mt-3.5 lg:mt-4 text-[14.5px] sm:text-[16px] lg:text-[clamp(0.92rem,1.8vh,1.125rem)] leading-[1.55] text-white/90 max-w-[590px]"
               >
                 {t(UI.hero.subheadline, lang)}
               </motion.p>
@@ -221,7 +233,7 @@ export function HomePage() {
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.78, delay: 0.22, ease: KARUNA_EASE }}
-              className="hidden lg:flex flex-col items-start w-[312px] xl:w-[324px] shrink-0"
+              className="hidden lg:flex flex-col items-start w-[300px] xl:w-[324px] shrink-0"
             >
               <HeroHighlightBadges variant="dark" lang={lang} />
               <HeroSupportCard floating lang={lang} />
