@@ -33,6 +33,89 @@ function parseVerifiedCounter(raw: string): { target: number; prefix: string; su
   return { target: num, prefix: match[1] || '', suffix: match[3] || '' };
 }
 
+function HeroHighlightBadges({
+  variant,
+  lang,
+}: {
+  variant: 'dark' | 'light';
+  lang: 'en' | 'hi' | 'mr';
+}) {
+  const isDark = variant === 'dark';
+  return (
+    <div
+      className={
+        isDark
+          ? 'flex flex-col items-start gap-2.5 mb-4 w-full'
+          : 'flex flex-col items-start sm:flex-row sm:flex-wrap gap-2.5 mb-4'
+      }
+    >
+      {UI.hero.highlightBadges.map((badge, idx) => (
+        <span
+          key={idx}
+          className={`inline-flex items-center gap-2.5 px-4 py-2 rounded-full border text-[13px] ${
+            isDark
+              ? 'xl:text-[13.5px] border-white/25 bg-black/30 backdrop-blur-md text-white shadow-sm'
+              : 'border-black/10 bg-[#f6f6f4] text-[#1f1f1f]'
+          } font-medium`}
+        >
+          <span
+            className={`w-2 h-2 rounded-full bg-[#f1c777] shrink-0 ${
+              isDark ? '' : 'ring-1 ring-[#c85a38]/25'
+            }`}
+            aria-hidden="true"
+          />
+          <span>{t(badge, lang)}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function HeroSupportCard({
+  floating = false,
+  lang,
+}: {
+  floating?: boolean;
+  lang: 'en' | 'hi' | 'mr';
+}) {
+  return (
+    <div
+      className={`w-full bg-white rounded-[8px] p-6 text-[#1f1f1f] ${
+        floating
+          ? 'shadow-[0_24px_60px_rgba(0,0,0,0.32)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1'
+          : 'border border-black/10 shadow-sm'
+      }`}
+    >
+      <div className="flex items-center">
+        <BrandLogo size="sm" />
+      </div>
+      <div
+        className={`${
+          floating ? 'mt-5' : 'mt-4'
+        } w-11 h-11 rounded-full bg-[#fdf2ee] text-[#c85a38] inline-flex items-center justify-center`}
+      >
+        <HeartHandshake className="w-5 h-5" />
+      </div>
+      <h2
+        className={`${
+          floating ? 'mt-4 tracking-[-0.02em]' : 'mt-3.5'
+        } text-[21px] font-bold leading-[1.22] text-[#1f1f1f]`}
+      >
+        {t(UI.hero.cardTitle, lang)}
+      </h2>
+      <p className={`${floating ? 'mt-2.5' : 'mt-2'} text-[14px] leading-[1.52] text-[#3a3a3a]/85`}>
+        {t(UI.hero.cardBody, lang)}
+      </p>
+      <Link
+        to="/donate-now"
+        className="group mt-5 w-full h-[46px] inline-flex items-center justify-center px-5 rounded-[4px] bg-[#c85a38] hover:bg-[#b04b2c] text-white text-[14px] font-medium transition-colors duration-200"
+      >
+        <KarunaRollLabel>{t(UI.nav.donateNow, lang)}</KarunaRollLabel>
+      </Link>
+    </div>
+  );
+}
+
 const FEATURED_OCEAN_AMOUNTS = [
   {
     amount: 251,
@@ -133,65 +216,23 @@ export function HomePage() {
               </motion.p>
             </div>
 
-            {/* Right White Impact Card (Exact Karuna floating overlay) */}
+            {/* Right Hero Badges + White Impact Card */}
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.78, delay: 0.22, ease: KARUNA_EASE }}
-              className="hidden lg:flex flex-col items-end w-[308px] shrink-0"
+              className="hidden lg:flex flex-col items-start w-[312px] xl:w-[324px] shrink-0"
             >
-              <div className="w-full bg-white rounded-[8px] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.32)] text-[#1f1f1f] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <BrandLogo size="sm" />
-                  <span className="text-[12px] font-medium text-[#3a3a3a]">
-                    • {t(UI.home.bannerHighlight, lang)}
-                  </span>
-                </div>
-                <div className="mt-5 w-11 h-11 rounded-full bg-[#fdf2ee] text-[#c85a38] inline-flex items-center justify-center">
-                  <HeartHandshake className="w-5 h-5" />
-                </div>
-                <h2 className="mt-4 text-[21px] font-bold leading-[1.22] tracking-[-0.02em] text-[#1f1f1f]">
-                  {t(UI.hero.cardTitle, lang)}
-                </h2>
-                <p className="mt-2.5 text-[14px] leading-[1.52] text-[#3a3a3a]/85">
-                  {t(UI.hero.cardBody, lang)}
-                </p>
-                <Link
-                  to="/donate-now"
-                  className="group mt-5 w-full h-[46px] inline-flex items-center justify-center px-5 rounded-[4px] bg-[#c85a38] hover:bg-[#b04b2c] text-white text-[14px] font-medium transition-colors duration-200"
-                >
-                  <KarunaRollLabel>{t(UI.nav.donateNow, lang)}</KarunaRollLabel>
-                </Link>
-              </div>
+              <HeroHighlightBadges variant="dark" lang={lang} />
+              <HeroSupportCard floating lang={lang} />
             </motion.div>
           </div>
         </div>
 
-        {/* Mobile Card */}
+        {/* Mobile & Tablet Hero Badges + Card */}
         <div className="lg:hidden px-5 sm:px-8 pt-6 pb-4 bg-white">
-          <div className="w-full bg-white rounded-[8px] p-6 border border-black/10 shadow-sm text-[#1f1f1f]">
-            <div className="flex items-center justify-between gap-2">
-              <BrandLogo size="sm" />
-              <span className="text-[12px] font-medium text-[#3a3a3a]">
-                • {t(UI.home.bannerHighlight, lang)}
-              </span>
-            </div>
-            <div className="mt-4 w-11 h-11 rounded-full bg-[#fdf2ee] text-[#c85a38] inline-flex items-center justify-center">
-              <HeartHandshake className="w-5 h-5" />
-            </div>
-            <h2 className="mt-3.5 text-[21px] font-bold leading-[1.22] text-[#1f1f1f]">
-              {t(UI.hero.cardTitle, lang)}
-            </h2>
-            <p className="mt-2 text-[14px] leading-[1.52] text-[#3a3a3a]/85">
-              {t(UI.hero.cardBody, lang)}
-            </p>
-            <Link
-              to="/donate-now"
-              className="group mt-5 w-full h-[46px] inline-flex items-center justify-center px-5 rounded-[4px] bg-[#c85a38] hover:bg-[#b04b2c] text-white text-[14px] font-medium transition-colors"
-            >
-              <KarunaRollLabel>{t(UI.nav.donateNow, lang)}</KarunaRollLabel>
-            </Link>
-          </div>
+          <HeroHighlightBadges variant="light" lang={lang} />
+          <HeroSupportCard lang={lang} />
         </div>
       </section>
 
@@ -310,7 +351,7 @@ export function HomePage() {
                 className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
               />
               <div
-                className="absolute bottom-6 left-6 sm:bottom-8 sm:left-8 text-white drop-shadow-md transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:rotate-6"
+                className="absolute bottom-6 left-6 sm:bottom-8 sm:left-8 text-white drop-shadow-md"
                 aria-hidden="true"
               >
                 <BrandMark className="w-16 h-16 sm:w-20 sm:h-20" color="#FFFFFF" />
@@ -332,7 +373,7 @@ export function HomePage() {
               />
               <svg
                 viewBox="0 0 64 64"
-                className="absolute top-6 right-6 sm:top-7 sm:right-7 w-14 h-14 sm:w-16 sm:h-16 drop-shadow-sm transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-12"
+                className="absolute top-6 right-6 sm:top-7 sm:right-7 w-14 h-14 sm:w-16 sm:h-16 drop-shadow-sm"
                 aria-hidden="true"
               >
                 <path

@@ -27,7 +27,7 @@ export function ImpactPage() {
             ? 'हम कभी भी काल्पनिक आँकड़े नहीं दर्शाते। संस्था के सत्यापित अभिलेख उपलब्ध होने पर यहाँ पारदर्शी रूप से प्रकाशित किए जाते हैं।'
             : lang === 'mr'
               ? 'आम्ही कधीही काल्पनिक आकडेवारी दाखवत नाही. संस्थेच्या पडताळणी केलेल्या नोंदी उपलब्ध झाल्यावर येथे पारदर्शकपणे प्रसिद्ध केल्या जातात.'
-              : 'We never fabricate statistics. Official records for Janiv Beghar Nivara Kendra in Nashik are published here only when verified by the organization.'
+              : 'We never fabricate statistics. Official records for Janiv Beghar Nivara Kendra are published here only when verified by the organization.'
         }
         image={MEDIA_LIBRARY.medicalCare.src}
         imageAlt={t(MEDIA_LIBRARY.medicalCare.alt, lang)}

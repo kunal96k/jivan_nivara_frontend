@@ -778,25 +778,28 @@ export function AdminPage() {
                           <strong>Donor:</strong> {d.fullName}
                         </p>
                         <p>
-                          <strong>Mobile:</strong> {d.mobile}
+                          <strong>Mobile:</strong> {d.mobile || '—'}
                         </p>
                         <p>
-                          <strong>Email:</strong> {d.email}
+                          <strong>Email:</strong> {d.email || '—'}
                         </p>
                         <p>
                           <strong>UTR / Txn ID:</strong>{' '}
                           <span className="font-mono font-semibold text-[#1f1f1f]">
-                            {d.transactionId}
+                            {d.transactionId || '—'}
                           </span>
                         </p>
                         <p>
-                          <strong>Payment Date:</strong> {d.paymentDate}
+                          <strong>Payment Date:</strong> {d.paymentDate || '—'}
                         </p>
                         <p>
-                          <strong>Purpose:</strong> {d.purpose}
+                          <strong>Purpose:</strong> {d.purpose || '—'}
                         </p>
                         <p className="sm:col-span-2 lg:col-span-3">
-                          <strong>Address:</strong> {d.address}, {d.city}, {d.state} {d.pinCode}
+                          <strong>Address:</strong>{' '}
+                          {[d.address, d.city, [d.state, d.pinCode].filter(Boolean).join(' ')]
+                            .filter(Boolean)
+                            .join(', ') || '—'}
                           {d.pan ? ` · PAN: ${d.pan}` : ''}
                         </p>
                         {d.message && (
@@ -1168,12 +1171,18 @@ export function AdminPage() {
                         <strong className="text-[15px] text-[#1f1f1f]">{v.fullName}</strong>
                         <span className="text-[#777777]">{v.createdAt.slice(0, 10)}</span>
                       </div>
-                      <p className="mt-1 text-[#444444]">
-                        {v.mobile} · {v.email} · {v.city} {v.pinCode}
-                      </p>
-                      <p className="mt-1 text-[#c85a38] font-medium">
-                        {v.areaOfSupport} ({v.availability})
-                      </p>
+                      {(v.mobile || v.email || v.city || v.pinCode) && (
+                        <p className="mt-1 text-[#444444]">
+                          {[v.mobile, v.email, [v.city, v.pinCode].filter(Boolean).join(' ')]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </p>
+                      )}
+                      {v.areaOfSupport && (
+                        <p className="mt-1 text-[#c85a38] font-medium">
+                          {v.areaOfSupport} ({v.availability})
+                        </p>
+                      )}
                       {v.message && <p className="mt-1.5 text-[#555555]">{v.message}</p>}
                     </div>
                   ))}
@@ -1195,11 +1204,13 @@ export function AdminPage() {
                         <strong className="text-[15px] text-[#1f1f1f]">{c.name}</strong>
                         <span className="text-[#777777]">{c.createdAt.slice(0, 10)}</span>
                       </div>
-                      <p className="mt-1 text-[#444444]">
-                        {c.mobile} · {c.email}
-                      </p>
-                      <p className="mt-1 font-semibold text-[#1f1f1f]">{c.subject}</p>
-                      <p className="mt-1 text-[#555555]">{c.message}</p>
+                      {(c.mobile || c.email) && (
+                        <p className="mt-1 text-[#444444]">
+                          {[c.mobile, c.email].filter(Boolean).join(' · ')}
+                        </p>
+                      )}
+                      {c.subject && <p className="mt-1 font-semibold text-[#1f1f1f]">{c.subject}</p>}
+                      {c.message && <p className="mt-1 text-[#555555]">{c.message}</p>}
                     </div>
                   ))}
                 </div>

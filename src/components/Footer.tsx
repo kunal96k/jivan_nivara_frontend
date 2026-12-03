@@ -35,7 +35,14 @@ export function Footer() {
       });
       if (!response.ok) {
         const errData = (await response.json().catch(() => ({}))) as { error?: string };
-        setError(errData.error || 'Unable to subscribe right now.');
+        setError(
+          errData.error ||
+            (lang === 'hi'
+              ? 'इस समय सदस्यता दर्ज नहीं हो सकी।'
+              : lang === 'mr'
+                ? 'सध्या नोंदणी होऊ शकली नाही.'
+                : 'Unable to subscribe right now.'),
+        );
         setSubscribed(false);
       } else {
         setSubscribed(true);
@@ -60,9 +67,6 @@ export function Footer() {
             </Link>
             <p className="mt-3 text-[14px] font-medium text-[#f1c777]">
               {t(UI.brand.fullName, lang)}
-            </p>
-            <p className="mt-1.5 text-[13px] leading-[1.6] text-white/65">
-              {t(UI.brand.locationShort, lang)}
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
@@ -249,7 +253,6 @@ export function Footer() {
                 { label: t(UI.nav.cookiePolicy, lang), to: '/legal/cookie-policy' },
                 { label: t(UI.nav.faqs, lang), to: '/faq' },
                 { label: t(UI.nav.contact, lang), to: '/contact' },
-                { label: t(UI.nav.adminPortal, lang), to: '/admin' },
               ].map((item) => (
                 <li key={item.to}>
                   <Link

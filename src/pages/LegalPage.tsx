@@ -73,7 +73,7 @@ export function LegalPage({
             to="/contact"
             className="text-[14px] font-semibold text-[#c85a38] hover:underline"
           >
-            {t({ en: 'Contact our Nashik office →', hi: 'नाशिक कार्यालय से संपर्क करें →', mr: 'नाशिक कार्यालयाशी संपर्क साधा →' }, lang)}
+            {t({ en: 'Contact our office →', hi: 'हमारे कार्यालय से संपर्क करें →', mr: 'आमच्या कार्यालयाशी संपर्क साधा →' }, lang)}
           </Link>
         </div>
       </div>

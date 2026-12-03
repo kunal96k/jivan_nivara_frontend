@@ -34,10 +34,10 @@ export function ProgramsPage() {
         }
         subtitle={
           lang === 'hi'
-            ? 'नाशिक में बेघर, परित्यक्त और असहाय व्यक्तियों—विशेषकर महिलाओं—के लिए सुरक्षित आश्रय, भोजन, वस्त्र, चिकित्सा सहायता और पुनर्वास।'
+            ? 'सुरक्षित आश्रय, पौष्टिक भोजन, वस्त्र, चिकित्सा सहायता, पुनर्वास, परिवार पुनर्मिलन और आत्मनिर्भर जीवन मार्गदर्शन प्रदान करने वाली सात प्रमुख सहायता सेवाएँ।'
             : lang === 'mr'
-              ? 'नाशिकमध्ये बेघर, परित्यक्त व असुरक्षित व्यक्तींसाठी—विशेषतः महिलांसाठी—सुरक्षित निवारा, जेवण, कपडे, वैद्यकीय मदत आणि पुनर्वसन.'
-              : 'Seven core support services in Nashik offering safe shelter, nutritious meals, clothing, medical assistance, rehabilitation, family reconnection, and independent living guidance.'
+              ? 'सुरक्षित निवारा, पौष्टिक भोजन, कपडे, वैद्यकीय मदत, पुनर्वसन, कौटुंबिक पुनर्मिलन आणि स्वावलंबी जीवनाचे मार्गदर्शन देणाऱ्या सात प्रमुख आधार सेवा.'
+              : 'Seven core support services offering safe shelter, nutritious meals, clothing, medical assistance, rehabilitation, family reconnection, and independent living guidance.'
         }
         image={MEDIA_LIBRARY.foodNutrition.src}
         imageAlt={t(MEDIA_LIBRARY.foodNutrition.alt, lang)}
@@ -109,13 +109,10 @@ export function ProgramsPage() {
                   <p className="mt-2.5 text-[15px] leading-[1.65] text-[#555555] flex-1">
                     {t(program.shortDescription, lang)}
                   </p>
-                  <div className="mt-5 pt-4 border-t border-black/10 flex items-center justify-between text-[13px] font-semibold text-[#1f1f1f]">
+                  <div className="mt-5 pt-4 border-t border-black/10 flex items-center text-[13px] font-semibold text-[#1f1f1f]">
                     <span className="inline-flex items-center gap-1.5 text-[#c85a38]">
                       <ArrowUpRight className="w-4 h-4" />
                       {t(UI.nav.learnMore, lang)}
-                    </span>
-                    <span className="text-[#666666] text-[12px] font-medium">
-                      {t(UI.home.bannerHighlight, lang)}
                     </span>
                   </div>
                 </div>

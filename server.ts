@@ -9,6 +9,7 @@ import {
   isValidEmail,
   normalizeIndianMobile,
   validateContactForm,
+  validateDonationLookupInput,
   validateDonationStep1,
   validateNewsletterEmail,
   validatePaymentReferenceStep,
@@ -234,20 +235,20 @@ async function startServer() {
       const record: DonationRecord = {
         id: crypto.randomUUID(),
         referenceNumber,
-        fullName: String(body.fullName).trim().slice(0, 120),
+        fullName: String(body.fullName || '').trim().slice(0, 120),
         mobile: canonicalMobile,
-        email: String(body.email).trim().slice(0, 160),
+        email: String(body.email || '').trim().slice(0, 160),
         amount: Math.round(amount),
         frequency: body.frequency === 'monthly' && store.config.monthlyRecurringEnabled ? 'monthly' : 'once',
-        purpose: String(body.purpose).trim().slice(0, 120),
-        address: String(body.address).trim().slice(0, 300),
-        city: String(body.city).trim().slice(0, 80),
-        state: String(body.state).trim().slice(0, 80),
+        purpose: String(body.purpose || '').trim().slice(0, 120),
+        address: String(body.address || '').trim().slice(0, 300),
+        city: String(body.city || '').trim().slice(0, 80),
+        state: String(body.state || '').trim().slice(0, 80),
         pinCode: String(body.pinCode || '').trim().slice(0, 10),
         pan: String(body.pan || '').trim().toUpperCase().slice(0, 10),
         message: String(body.message || '').trim().slice(0, 500),
-        transactionId: String(body.transactionId).trim().slice(0, 40),
-        paymentDate: String(body.paymentDate).trim().slice(0, 20),
+        transactionId: String(body.transactionId || '').trim().slice(0, 40),
+        paymentDate: String(body.paymentDate || '').trim().slice(0, 20),
         paymentMethod: 'UPI',
         screenshotFilename,
         screenshotMime,
@@ -275,20 +276,29 @@ async function startServer() {
     }
   });
 
-  // Public Donation Verification Status & Official Receipt Lookup (requires Ref + Mobile match)
+  // Public Donation Verification Status & Official Receipt Lookup (Ref mandatory, Mobile optional)
   app.get('/api/donations/lookup', (req, res) => {
-    const ref = String(req.query.ref || '').trim().toUpperCase();
-    const mobile = normalizeIndianMobile(String(req.query.mobile || ''));
-    if (!ref || !mobile) {
-      res.status(400).json({ error: 'Please enter both your Donation Reference Number and 10-digit Mobile Number.' });
+    const rawRef = String(req.query.ref || '').trim();
+    const rawMobile = String(req.query.mobile || '').trim();
+    const check = validateDonationLookupInput({ ref: rawRef, mobile: rawMobile });
+    if (!check.valid) {
+      res.status(400).json({ error: check.errors.ref || check.errors.mobile });
       return;
     }
+    const ref = rawRef.toUpperCase();
+    const mobile = rawMobile ? normalizeIndianMobile(rawMobile) : null;
     const store = loadStore();
     const match = store.donations.find(
-      (d) => d.referenceNumber.toUpperCase() === ref && d.mobile === mobile,
+      (d) =>
+        d.referenceNumber.toUpperCase() === ref &&
+        (!mobile || d.mobile === mobile),
     );
     if (!match) {
-      res.status(404).json({ error: 'No matching donation record found for this reference and mobile number.' });
+      res.status(404).json({
+        error: mobile
+          ? 'No matching donation record found for this reference and mobile number.'
+          : 'No matching donation record found for this reference number.',
+      });
       return;
     }
 
@@ -328,12 +338,12 @@ async function startServer() {
     const store = loadStore();
     const entry = {
       id: crypto.randomUUID(),
-      fullName: String(body.fullName).trim().slice(0, 120),
-      mobile: normalizeIndianMobile(String(body.mobile)) || String(body.mobile).trim(),
-      email: String(body.email).trim().slice(0, 160),
-      city: String(body.city).trim().slice(0, 80),
+      fullName: String(body.fullName || '').trim().slice(0, 120),
+      mobile: normalizeIndianMobile(String(body.mobile || '')) || String(body.mobile || '').trim(),
+      email: String(body.email || '').trim().slice(0, 160),
+      city: String(body.city || '').trim().slice(0, 80),
       pinCode: String(body.pinCode || '').trim().slice(0, 10),
-      areaOfSupport: String(body.areaOfSupport).trim().slice(0, 120),
+      areaOfSupport: String(body.areaOfSupport || '').trim().slice(0, 120),
       availability: String(body.availability || 'Weekends').trim().slice(0, 60),
       message: String(body.message || '').trim().slice(0, 500),
       preferredLanguage: String(body.preferredLanguage || 'en').slice(0, 10),
@@ -360,11 +370,11 @@ async function startServer() {
     const store = loadStore();
     const entry = {
       id: crypto.randomUUID(),
-      name: String(body.name).trim().slice(0, 120),
-      mobile: normalizeIndianMobile(String(body.mobile)) || String(body.mobile).trim(),
-      email: String(body.email).trim().slice(0, 160),
-      subject: String(body.subject).trim().slice(0, 160),
-      message: String(body.message).trim().slice(0, 1000),
+      name: String(body.name || '').trim().slice(0, 120),
+      mobile: normalizeIndianMobile(String(body.mobile || '')) || String(body.mobile || '').trim(),
+      email: String(body.email || '').trim().slice(0, 160),
+      subject: String(body.subject || '').trim().slice(0, 160),
+      message: String(body.message || '').trim().slice(0, 1000),
       createdAt: new Date().toISOString(),
     };
     store.contacts.unshift(entry);

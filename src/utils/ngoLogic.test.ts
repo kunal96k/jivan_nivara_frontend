@@ -14,6 +14,7 @@ import {
   parseLocalizedPath,
   stepCarouselIndex,
   validateContactForm,
+  validateDonationLookupInput,
   validateDonationStep1,
   validateNewsletterEmail,
   validatePaymentReferenceStep,
@@ -102,6 +103,20 @@ test('Donation Step 1 and Step 4 validations return localized errors and pass on
   assert.ok(badStep1.errors.fullName?.includes('नाव'));
   assert.ok(badStep1.errors.mobile?.includes('मोबाईल'));
 
+  const okFullNameOnlyStep1 = validateDonationStep1({
+    fullName: 'Suresh Patil',
+    mobile: '',
+    email: '',
+    amount: 501,
+    purpose: '',
+    address: '',
+    city: '',
+    state: '',
+    pinCode: '',
+    pan: '',
+  });
+  assert.equal(okFullNameOnlyStep1.valid, true);
+
   const okStep1 = validateDonationStep1({
     fullName: 'Suresh Patil',
     mobile: '+91 93229 63607',
@@ -117,12 +132,19 @@ test('Donation Step 1 and Step 4 validations return localized errors and pass on
 
   const badStep4 = validatePaymentReferenceStep({
     transactionId: '12',
-    paymentDate: '',
+    paymentDate: 'not-a-date',
     amount: 501,
   });
   assert.equal(badStep4.valid, false);
   assert.ok(badStep4.errors.transactionId);
   assert.ok(badStep4.errors.paymentDate);
+
+  const okEmptyOptionalStep4 = validatePaymentReferenceStep({
+    transactionId: '',
+    paymentDate: '',
+    amount: 501,
+  });
+  assert.equal(okEmptyOptionalStep4.valid, true);
 
   const okStep4 = validatePaymentReferenceStep({
     transactionId: '433219847102',
@@ -154,6 +176,9 @@ test('Contact, volunteer, newsletter validation, reference ID, and carousel help
   assert.equal(validateNewsletterEmail('invalid', 'hi').valid, false);
   assert.equal(validateNewsletterEmail('donor@nashik.in', 'en').valid, true);
 
+  assert.equal(validateContactForm({ name: 'Anita Kulkarni' }).valid, true);
+  assert.equal(validateContactForm({ name: 'A' }).valid, false);
+
   assert.equal(
     validateContactForm({
       name: 'Anita Kulkarni',
@@ -164,6 +189,9 @@ test('Contact, volunteer, newsletter validation, reference ID, and carousel help
     }).valid,
     true,
   );
+
+  assert.equal(validateVolunteerForm({ fullName: 'Prakash Deshmukh' }).valid, true);
+  assert.equal(validateVolunteerForm({ fullName: '' }).valid, false);
 
   assert.equal(
     validateVolunteerForm({
@@ -176,6 +204,12 @@ test('Contact, volunteer, newsletter validation, reference ID, and carousel help
     }).valid,
     true,
   );
+
+  assert.equal(validateDonationLookupInput({ ref: 'JBNK-20261203-ABCDE' }).valid, true);
+  assert.equal(validateDonationLookupInput({ ref: 'JBNK-20261203-ABCDE', mobile: '' }).valid, true);
+  assert.equal(validateDonationLookupInput({ ref: 'JBNK-20261203-ABCDE', mobile: '9322963607' }).valid, true);
+  assert.equal(validateDonationLookupInput({ ref: '', mobile: '9322963607' }).valid, false);
+  assert.equal(validateDonationLookupInput({ ref: 'JBNK-20261203-ABCDE', mobile: '123' }).valid, false);
 
   const ref = generateDonationReference(Date.UTC(2026, 10, 30), 'A1B2C');
   assert.equal(ref, 'JBNK-20261130-A1B2C');

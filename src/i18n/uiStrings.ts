@@ -9,8 +9,8 @@ export const UI = {
     },
     fullName: {
       en: 'Janiv Beghar Nivara Kendra',
-      hi: 'जाणीव बेघर निवारा केंद्र, नाशिक',
-      mr: 'जाणीव बेघर निवारा केंद्र, नाशिक',
+      hi: 'जाणीव बेघर निवारा केंद्र',
+      mr: 'जाणीव बेघर निवारा केंद्र',
     },
     operatingOrg: {
       en: 'Janabandhilki Bahuuddeshiya Sevabhavi Sanstha',
@@ -52,46 +52,58 @@ export const UI = {
   },
   hero: {
     badge: {
-      en: 'NASHIK, MAHARASHTRA · SAFE SHELTER & CARE',
-      hi: 'नाशिक, महाराष्ट्र · सुरक्षित आश्रय और देखभाल',
-      mr: 'नाशिक, महाराष्ट्र · सुरक्षित निवारा आणि आधार',
+      en: 'SAFE SHELTER & CARE',
+      hi: 'सुरक्षित आश्रय और देखभाल',
+      mr: 'सुरक्षित निवारा आणि आधार',
     },
     headline: {
       en: 'A Safe Place. A New Beginning. A Life with Dignity.',
-      hi: 'हर व्यक्ति को सुरक्षित आश्रय, सम्मान और नई शुरुआत का अधिकार है।',
-      mr: 'प्रत्येकाला सुरक्षित निवारा, सन्मान आणि नव्या आयुष्याची संधी.',
+      hi: 'एक सुरक्षित स्थान। एक नई शुरुआत। सम्मानपूर्ण जीवन।',
+      mr: 'एक सुरक्षित जागा. एक नवी सुरुवात. सन्मानाचे जीवन.',
     },
     subheadline: {
       en: 'At Janiv Beghar Nivara Kendra, we believe everyone deserves safety, care and respect. We support homeless, abandoned and vulnerable people, especially women, with shelter, food, clothing, medical assistance and rehabilitation.',
-      hi: 'जाणीव बेघर निवारा केंद्र में हम मानते हैं कि हर व्यक्ति सुरक्षा, देखभाल और सम्मान का हकदार है। हम बेघर, परित्यक्त और असहाय लोगों—विशेषकर महिलाओं—को सुरक्षित आश्रय, भोजन, वस्त्र, चिकित्सा सहायता और पुनर्वास में सहयोग प्रदान करते हैं।',
-      mr: 'जाणीव बेघर निवारा केंद्रामध्ये प्रत्येक व्यक्तीला सुरक्षितता, काळजी आणि सन्मान मिळालाच पाहिजे, अशी आमची धारणा आहे. आम्ही बेघर, निराधार आणि असुरक्षित व्यक्तींना—विशेषतः महिलांना—सुरक्षित निवारा, भोजन, वस्त्रे, वैद्यकीय मदत आणि पुनर्वसनाचा आधार देतो.',
+      hi: 'जाणीव बेघर निवारा केंद्र में हम मानते हैं कि हर व्यक्ति सुरक्षा, देखभाल और सम्मान का हकदार है। हम बेघर, परित्यक्त और असहाय लोगों—विशेषकर महिलाओं—को सुरक्षित आश्रय, भोजन, वस्त्र, चिकित्सा सहायता और पुनर्वास प्रदान करते हैं।',
+      mr: 'जाणीव बेघर निवारा केंद्रामध्ये आमचा विश्वास आहे की प्रत्येक व्यक्ती सुरक्षा, काळजी आणि सन्मानास पात्र आहे. आम्ही बेघर, निराधार आणि असुरक्षित व्यक्तींना—विशेषतः महिलांना—निवारा, भोजन, वस्त्रे, वैद्यकीय मदत आणि पुनर्वसनाद्वारे आधार देतो.',
     },
     cardTitle: {
       en: 'Your kindness can offer safety and dignity.',
-      hi: 'आपका सहयोग किसी को सुरक्षित आश्रय दे सकता है।',
-      mr: 'तुमची मदत एखाद्याला सुरक्षित निवारा देऊ शकते.',
+      hi: 'आपकी करुणा सुरक्षा और सम्मान दे सकती है।',
+      mr: 'तुमची करुणा सुरक्षितता आणि सन्मान देऊ शकते.',
     },
     cardBody: {
-      en: 'Support shelter, nutritious food, clothing, and medical assistance in Nashik.',
-      hi: 'नाशिक में आश्रय, पौष्टिक भोजन, वस्त्र और चिकित्सा सहायता में सहयोग करें।',
-      mr: 'नाशिकमधील निवारा, पौष्टिक भोजन, वस्त्रे आणि वैद्यकीय सेवेसाठी हातभार लावा.',
+      en: 'Support shelter, nutritious food, clothing, and medical assistance.',
+      hi: 'आश्रय, पौष्टिक भोजन, वस्त्र और चिकित्सा सहायता में सहयोग करें।',
+      mr: 'निवारा, पौष्टिक भोजन, वस्त्रे आणि वैद्यकीय सेवेसाठी हातभार लावा.',
     },
+    highlightBadges: [
+      {
+        en: '100% transparent donations',
+        hi: '100% पारदर्शी दान',
+        mr: '१००% पारदर्शक देणग्या',
+      },
+      {
+        en: 'Fast, effective distribution',
+        hi: 'त्वरित एवं प्रभावी वितरण',
+        mr: 'जलद आणि प्रभावी वितरण',
+      },
+    ],
   },
   home: {
     impactKicker: {
-      en: 'CARE WITH DIGNITY · NASHIK',
-      hi: 'सम्मान के साथ सेवा · नाशिक',
-      mr: 'सन्मानाने सेवा · नाशिक',
+      en: 'CARE WITH DIGNITY',
+      hi: 'सम्मान के साथ सेवा',
+      mr: 'सन्मानाने सेवा',
     },
     impactStatement: {
-      en: 'Janiv Beghar Nivara Kendra works in Nashik, Maharashtra to offer a safe, supportive shelter for homeless, destitute, abandoned and vulnerable individuals—with particular care for women who have no safe place to stay.',
-      hi: 'जाणीव बेघर निवारा केंद्र, नाशिक (महाराष्ट्र) में बेघर, निराश्रित, परित्यक्त और असहाय व्यक्तियों—विशेष रूप से उन महिलाओं जिनके पास रहने का कोई सुरक्षित स्थान नहीं है—को सुरक्षित और सहयोगात्मक आश्रय प्रदान करने के लिए कार्यरत है।',
-      mr: 'जाणीव बेघर निवारा केंद्र, नाशिक (महाराष्ट्र) येथे बेघर, निराधार, परित्यक्त आणि असुरक्षित व्यक्तींसाठी—विशेषतः ज्या महिलांना राहण्यासाठी सुरक्षित जागा नाही—त्यांच्यासाठी सुरक्षित व आधार देणारे निवारा केंद्र चालवते.',
+      en: 'Janiv Beghar Nivara Kendra works to offer a safe, supportive shelter for homeless, destitute, abandoned and vulnerable individuals—with particular care for women who have no safe place to stay.',
+      hi: 'जाणीव बेघर निवारा केंद्र बेघर, निराश्रित, परित्यक्त और असहाय व्यक्तियों—विशेष रूप से उन महिलाओं जिनके पास रहने का कोई सुरक्षित स्थान नहीं है—को सुरक्षित और सहयोगात्मक आश्रय प्रदान करने के लिए कार्यरत है।',
+      mr: 'जाणीव बेघर निवारा केंद्र बेघर, निराधार, परित्यक्त आणि असुरक्षित व्यक्तींसाठी—विशेषतः ज्या महिलांना राहण्यासाठी सुरक्षित जागा नाही—त्यांच्यासाठी सुरक्षित व आधार देणारा निवारा उपलब्ध करून देते.',
     },
     impactPendingBadge: {
       en: 'Verified records published upon audit',
-      hi: 'सत्यापित आंकड़े समय-समय पर प्रकाशित',
-      mr: 'पडताळणी केलेली आकडेवारी नियमित अद्यतनित',
+      hi: 'ऑडिट के बाद सत्यापित आंकड़े प्रकाशित किए जाते हैं',
+      mr: 'लेखापरीक्षणानंतर पडताळलेली आकडेवारी प्रसिद्ध केली जाते',
     },
     ourStoryKicker: {
       en: 'ABOUT JANIV BEGHAR NIVARA KENDRA',
@@ -104,14 +116,14 @@ export const UI = {
       mr: 'बेघर आणि निराधार महिलांच्या पाठीशी आधार आणि सन्मानाने उभे आहोत',
     },
     ourStoryP1: {
-      en: 'When someone is left without a safe roof—especially an abandoned, elderly, or vulnerable woman—basic safety, regular meals, clean clothing, and timely medical care become urgent needs. Operated by Janabandhilki Bahuuddeshiya Sevabhavi Sanstha in Nashik, Janiv Beghar Nivara Kendra provides a calm and protective environment rooted in human dignity.',
-      hi: 'जब किसी के पास सुरक्षित छत नहीं होती—विशेष रूप से किसी परित्यक्त, बुजुर्ग या असहाय महिला के पास—तो सुरक्षा, नियमित भोजन, स्वच्छ वस्त्र और समय पर चिकित्सा सहायता सबसे ज़रूरी हो जाती है। जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था द्वारा संचालित जाणीव बेघर निवारा केंद्र, नाशिक में मानवीय गरिमा के साथ सुरक्षित आश्रय प्रदान करता है।',
-      mr: 'जेव्हा एखाद्या व्यक्तीकडे—विशेषतः निराधार, ज्येष्ठ किंवा असुरक्षित महिलेकडे—सुरक्षित छत नसते, तेव्हा सुरक्षितता, नियमित जेवण, स्वच्छ कपडे आणि वेळेवर वैद्यकीय उपचार अत्यंत आवश्यक ठरतात. जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था संचलित जाणीव बेघर निवारा केंद्र, नाशिक येथे माणुसकी व सन्मानावर आधारित सुरक्षित वातावरण उपलब्ध करून देते.',
+      en: 'When someone is left without a safe roof—especially an abandoned, elderly, or vulnerable woman—basic safety, regular meals, clean clothing, and timely medical care become urgent needs. Operated by Janabandhilki Bahuuddeshiya Sevabhavi Sanstha, Janiv Beghar Nivara Kendra provides a calm and protective environment rooted in human dignity.',
+      hi: 'जब किसी के पास सुरक्षित छत नहीं होती—विशेष रूप से किसी परित्यक्त, बुजुर्ग या असहाय महिला के पास—तो सुरक्षा, नियमित भोजन, स्वच्छ वस्त्र और समय पर चिकित्सा सहायता सबसे ज़रूरी हो जाती है। जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था द्वारा संचालित जाणीव बेघर निवारा केंद्र मानवीय गरिमा के साथ सुरक्षित आश्रय प्रदान करता है।',
+      mr: 'जेव्हा एखाद्या व्यक्तीकडे—विशेषतः निराधार, ज्येष्ठ किंवा असुरक्षित महिलेकडे—सुरक्षित छत नसते, तेव्हा सुरक्षितता, नियमित जेवण, स्वच्छ कपडे आणि वेळेवर वैद्यकीय उपचार अत्यंत आवश्यक ठरतात. जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था संचलित जाणीव बेघर निवारा केंद्र माणुसकी व सन्मानावर आधारित सुरक्षित वातावरण उपलब्ध करून देते.',
     },
     ourStoryP2: {
       en: 'Beyond immediate shelter and daily meals, our team offers emotional care, medical coordination, support towards independent living, and—where safe, appropriate, and consented—assistance in identifying and reconnecting individuals with their families.',
-      hi: 'तात्कालिक आश्रय और दैनिक भोजन के साथ-साथ हमारी टीम भावनात्मक संबल, चिकित्सा समन्वय, आत्मनिर्भर जीवन की दिशा में मार्गदर्शन तथा सुरक्षित व उचित स्थिति में परिवार से पहचान और पुनर्मिलन में सहायता करती है।',
-      mr: 'तातडीचा निवारा आणि दैनंदिन भोजनाबरोबरच आमची टीम भावनिक आधार, वैद्यकीय उपचारांसाठी समन्वय, स्वावलंबी जीवनासाठी मार्गदर्शन आणि सुरक्षित व योग्य परिस्थितीत कुटुंबीयांचा शोध घेऊन पुनर्मिलनासाठी मदत करते.',
+      hi: 'तात्कालिक आश्रय और दैनिक भोजन के साथ-साथ हमारी टीम भावनात्मक संबल, चिकित्सा समन्वय, आत्मनिर्भर जीवन की दिशा में मार्गदर्शन तथा सुरक्षित, उचित और सहमतिपूर्ण स्थिति में परिवार की पहचान व पुनर्मिलन में सहायता करती है।',
+      mr: 'तातडीचा निवारा आणि दैनंदिन भोजनाबरोबरच आमची टीम भावनिक आधार, वैद्यकीय उपचारांसाठी समन्वय, स्वावलंबी जीवनासाठी मार्गदर्शन आणि सुरक्षित, योग्य व संमतीपूर्ण परिस्थितीत कुटुंबीयांचा शोध घेऊन पुनर्मिलनासाठी मदत करते.',
     },
     programsKicker: {
       en: 'OUR SERVICES & PROGRAMS',
@@ -134,18 +146,18 @@ export const UI = {
       mr: 'बदलाचा भाग व्हा',
     },
     differenceIntro: {
-      en: 'Every contribution—whether through a verified UPI donation, essential supplies, or your time as a volunteer in Nashik—helps sustain safe shelter and respectful care.',
-      hi: 'आपका प्रत्येक सहयोग—चाहे सत्यापित यूपीआई दान हो, आवश्यक सामग्री हो या नाशिक में स्वयंसेवा—सुरक्षित आश्रय और सम्मानजनक देखभाल को निरंतर बनाए रखने में मदद करता है।',
-      mr: 'तुमचा प्रत्येक सहभाग—मग तो पडताळणीकृत यूपीआय देणगी असो, आवश्यक वस्तू असोत किंवा नाशिकमधील स्वयंसेवा—सुरक्षित निवारा आणि सन्मानजनक सेवा अखंड सुरू ठेवण्यास मदत करतो.',
+      en: 'Every contribution—whether through a verified UPI donation, essential supplies, or your time as a volunteer—helps sustain safe shelter and respectful care.',
+      hi: 'आपका प्रत्येक सहयोग—चाहे सत्यापित यूपीआई दान हो, आवश्यक सामग्री हो या स्वयंसेवा—सुरक्षित आश्रय और सम्मानजनक देखभाल को निरंतर बनाए रखने में मदद करता है।',
+      mr: 'तुमचा प्रत्येक सहभाग—मग तो पडताळणीकृत यूपीआय देणगी असो, आवश्यक वस्तू असोत किंवा स्वयंसेवा—सुरक्षित निवारा आणि सन्मानजनक सेवा अखंड सुरू ठेवण्यास मदत करतो.',
     },
     steps: [
       {
         num: '1',
         title: { en: 'Your Contribution', hi: 'आपका सहयोग', mr: 'तुमची मदत' },
         description: {
-          en: 'Donate securely via UPI or reach out to contribute food grains, clean clothing, or volunteer time in Nashik. Every UPI donation is manually verified against organization records.',
-          hi: 'यूपीआई के माध्यम से सुरक्षित सहयोग करें या नाशिक में अनाज, स्वच्छ वस्त्र या स्वयंसेवा हेतु संपर्क करें। प्रत्येक यूपीआई दान का संस्था के रिकॉर्ड से सत्यापन किया जाता है।',
-          mr: 'यूपीआयद्वारे सुरक्षित देणगी द्या किंवा नाशिकमध्ये धान्य, स्वच्छ कपडे अथवा स्वयंसेवेसाठी संपर्क साधा. प्रत्येक यूपीआय देणगीची संस्थेच्या नोंदींशी पडताळणी केली जाते.',
+          en: 'Donate securely via UPI or reach out to contribute food grains, clean clothing, or volunteer time. Every UPI donation is manually verified against organization records.',
+          hi: 'यूपीआई के माध्यम से सुरक्षित सहयोग करें या अनाज, स्वच्छ वस्त्र या स्वयंसेवा हेतु संपर्क करें। प्रत्येक यूपीआई दान का संस्था के रिकॉर्ड से सत्यापन किया जाता है।',
+          mr: 'यूपीआयद्वारे सुरक्षित देणगी द्या किंवा धान्य, स्वच्छ कपडे अथवा स्वयंसेवेसाठी संपर्क साधा. प्रत्येक यूपीआय देणगीची संस्थेच्या नोंदींशी पडताळणी केली जाते.',
         },
       },
       {
@@ -169,8 +181,8 @@ export const UI = {
     ],
     storiesKicker: {
       en: 'PRIVACY-FIRST STORIES',
-      hi: 'गोपनीयता के साथ कहानियाँ',
-      mr: 'गोपनीयतेचा सन्मान करणाऱ्या कथा',
+      hi: 'गोपनीयता-प्रथम कहानियाँ',
+      mr: 'गोपनीयतेस प्राधान्य देणाऱ्या कथा',
     },
     storiesHeading: {
       en: 'Stories of Hope & Dignity',
@@ -183,19 +195,19 @@ export const UI = {
       mr: 'निराधार व असुरक्षित व्यक्तींची प्रतिष्ठा आणि गोपनीयता जपण्यासाठी आम्ही स्पष्ट संमती व तपशील पडताळणीनंतरच खऱ्या कथा प्रकाशित करतो.',
     },
     bannerHighlight: {
-      en: 'Nashik',
-      hi: 'नाशिक',
-      mr: 'नाशिक',
+      en: 'Safe Shelter',
+      hi: 'सुरक्षित आश्रय',
+      mr: 'सुरक्षित निवारा',
     },
     bannerHeading: {
-      en: 'Safe Shelter & Care',
-      hi: 'सुरक्षित आश्रय और सेवा',
-      mr: 'सुरक्षित निवारा व सेवा',
+      en: '& Dignified Care',
+      hi: 'और सम्मानजनक देखभाल',
+      mr: 'व सन्मानजनक काळजी',
     },
     bannerBody: {
-      en: 'Dedicated to supporting homeless, abandoned and vulnerable people—especially women—across Nashik and Maharashtra with shelter, meals, medical care, and rehabilitation.',
-      hi: 'नाशिक और महाराष्ट्र में बेघर, परित्यक्त और असहाय व्यक्तियों—विशेषकर महिलाओं—को सुरक्षित आश्रय, भोजन, चिकित्सा सहायता और पुनर्वास प्रदान करने हेतु समर्पित।',
-      mr: 'नाशिक आणि महाराष्ट्रातील बेघर, परित्यक्त व असुरक्षित व्यक्तींना—विशेषतः महिलांना—सुरक्षित निवारा, भोजन, वैद्यकीय मदत आणि पुनर्वसनासाठी समर्पित.',
+      en: 'Dedicated to supporting homeless, abandoned and vulnerable people—especially women—with shelter, meals, medical care, and rehabilitation.',
+      hi: 'बेघर, परित्यक्त और असहाय व्यक्तियों—विशेषकर महिलाओं—को सुरक्षित आश्रय, भोजन, चिकित्सा सहायता और पुनर्वास प्रदान करने हेतु समर्पित।',
+      mr: 'बेघर, परित्यक्त व असुरक्षित व्यक्तींना—विशेषतः महिलांना—सुरक्षित निवारा, भोजन, वैद्यकीय मदत आणि पुनर्वसनासाठी समर्पित.',
     },
     donationKicker: {
       en: 'SUPPORT THE SHELTER',
@@ -214,13 +226,13 @@ export const UI = {
     },
     suggestedNote: {
       en: 'Suggested selectable contribution amounts (not claims about specific service costs).',
-      hi: 'सुझाई गई दान राशियाँ (ये किसी विशिष्ट सेवा लागत का दावा नहीं हैं)।',
-      mr: 'सुचविलेल्या देणगी रकमा (या कोणत्याही विशिष्ट सेवा खर्चाचा दावा नाहीत).',
+      hi: 'सुझाई गई चयन योग्य दान राशियाँ (ये किसी विशिष्ट सेवा लागत का दावा नहीं हैं)।',
+      mr: 'निवडण्यासाठी सुचविलेल्या देणगी रकमा (या कोणत्याही विशिष्ट सेवा खर्चाचा दावा नाहीत).',
     },
     volunteerKicker: {
-      en: 'VOLUNTEER IN NASHIK',
-      hi: 'नाशिक में स्वयंसेवा करें',
-      mr: 'नाशिकमध्ये स्वयंसेवा करा',
+      en: 'VOLUNTEER WITH US',
+      hi: 'हमारे साथ स्वयंसेवा करें',
+      mr: 'आमच्यासोबत स्वयंसेवा करा',
     },
     volunteerHeading: {
       en: 'Join Hands. Make a Difference.',
@@ -228,9 +240,9 @@ export const UI = {
       mr: 'हातभार लावा. सकारात्मक बदल घडवा.',
     },
     volunteerBody: {
-      en: 'Residents, students, doctors, social workers, and civic groups in Nashik and surrounding areas can participate in food distribution, clothing collection, medical coordination, awareness, and daily shelter support.',
-      hi: 'नाशिक और आसपास के क्षेत्रों के नागरिक, विद्यार्थी, चिकित्सक, सामाजिक कार्यकर्ता और संस्थाएँ भोजन वितरण, वस्त्र संग्रह, चिकित्सा समन्वय, जागरूकता और आश्रय सेवा में जुड़ सकते हैं।',
-      mr: 'नाशिक आणि परिसरातील नागरिक, विद्यार्थी, डॉक्टर, सामाजिक कार्यकर्ते आणि संस्था अन्नदान, वस्त्र संकलन, वैद्यकीय समन्वय, जनजागृती आणि निवारा सेवेत सहभागी होऊ शकतात.',
+      en: 'Residents, students, doctors, social workers, and civic groups can participate in food distribution, clothing collection, medical coordination, awareness, and daily shelter support.',
+      hi: 'नागरिक, विद्यार्थी, चिकित्सक, सामाजिक कार्यकर्ता और संस्थाएँ भोजन वितरण, वस्त्र संग्रह, चिकित्सा समन्वय, जागरूकता और आश्रय सेवा में जुड़ सकते हैं।',
+      mr: 'नागरिक, विद्यार्थी, डॉक्टर, सामाजिक कार्यकर्ते आणि संस्था अन्नदान, वस्त्र संकलन, वैद्यकीय समन्वय, जनजागृती आणि निवारा सेवेत सहभागी होऊ शकतात.',
     },
     blogKicker: {
       en: 'COMMUNITY AWARENESS & UPDATES',
@@ -253,14 +265,14 @@ export const UI = {
       mr: 'इन्स्टाग्रामवर आमचे उपक्रम पहा',
     },
     instagramSub: {
-      en: 'Visit @janiv_nivara_kendra for official shelter announcements, community drives, and Nashik updates.',
-      hi: 'आधिकारिक आश्रय सूचनाओं और नाशिक की गतिविधियों के लिए @janiv_nivara_kendra पर जुड़ें।',
-      mr: 'अधिकृत निवारा उपक्रम व नाशिकमधील घडामोडींसाठी @janiv_nivara_kendra ला भेट द्या.',
+      en: 'Visit @janiv_nivara_kendra for official shelter announcements, community drives, and updates.',
+      hi: 'आधिकारिक आश्रय सूचनाओं और सामुदायिक गतिविधियों के लिए @janiv_nivara_kendra पर जुड़ें।',
+      mr: 'अधिकृत निवारा उपक्रम व सामाजिक घडामोडींसाठी @janiv_nivara_kendra ला भेट द्या.',
     },
     illustrativeCaption: {
       en: 'Illustrative Indian shelter care visual — replace with official NGO photo in Media Library',
-      hi: 'सांकेतिक भारतीय सेवा दृश्य — आधिकारिक संस्था फ़ोटो से आसानी से बदला जा सकता है',
-      mr: 'प्रातिनिधिक भारतीय सेवा दृश्य — संस्थेच्या अधिकृत छायाचित्राने सहज बदलता येते',
+      hi: 'सांकेतिक भारतीय सेवा दृश्य — मीडिया लाइब्रेरी में आधिकारिक संस्था फ़ोटो से बदला जा सकता है',
+      mr: 'प्रातिनिधिक भारतीय सेवा दृश्य — मीडिया लायब्ररीमध्ये संस्थेच्या अधिकृत छायाचित्राने बदलता येते',
     },
   },
   forms: {
@@ -367,15 +379,15 @@ export const UI = {
       mr: 'तुमचा संदेश लिहा',
     },
     submit: { en: 'Submit', hi: 'सबमिट करें', mr: 'सबमिट करा' },
-    sending: { en: 'Submitting...', hi: 'भेजा जा रहा है...', mr: 'पाठवले जात आहे...' },
+    sending: { en: 'Submitting...', hi: 'सबमिट हो रहा है...', mr: 'सबमिट होत आहे...' },
   },
   footer: {
     newsletterTitle: {
-      en: 'Stay updated with our Nashik shelter initiatives',
-      hi: 'नाशिक आश्रय केंद्र की सूचनाएँ प्राप्त करें',
-      mr: 'नाशिक निवारा केंद्राच्या उपक्रमांची माहिती मिळवा',
+      en: 'Stay updated with our shelter initiatives',
+      hi: 'हमारे आश्रय केंद्र की सूचनाएँ प्राप्त करें',
+      mr: 'आमच्या निवारा केंद्राच्या उपक्रमांची माहिती मिळवा',
     },
-    subscribe: { en: 'Subscribe', hi: 'जुड़ें', mr: 'सदस्य व्हा' },
+    subscribe: { en: 'Subscribe', hi: 'सदस्य बनें', mr: 'सदस्य व्हा' },
     subscribedMsg: {
       en: 'Thank you for subscribing to updates from Janiv Beghar Nivara Kendra.',
       hi: 'जाणीव बेघर निवारा केंद्र की सूचनाओं से जुड़ने के लिए धन्यवाद।',
@@ -389,9 +401,9 @@ export const UI = {
     programsHeading: { en: 'Programs', hi: 'कार्यक्रम', mr: 'उपक्रम' },
     generalHeading: { en: 'General Pages', hi: 'अन्य पृष्ठ', mr: 'सामान्य पृष्ठे' },
     copyright: {
-      en: '© Janiv Beghar Nivara Kendra, Nashik (Janabandhilki Bahuuddeshiya Sevabhavi Sanstha). All Rights Reserved.',
-      hi: '© जाणीव बेघर निवारा केंद्र, नाशिक (जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था)। सर्वाधिकार सुरक्षित।',
-      mr: '© जाणीव बेघर निवारा केंद्र, नाशिक (जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था). सर्व हक्क राखीव.',
+      en: '© Janiv Beghar Nivara Kendra (Janabandhilki Bahuuddeshiya Sevabhavi Sanstha). All Rights Reserved.',
+      hi: '© जाणीव बेघर निवारा केंद्र (जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था)। सर्वाधिकार सुरक्षित।',
+      mr: '© जाणीव बेघर निवारा केंद्र (जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था). सर्व हक्क राखीव.',
     },
     marqueeText: {
       en: 'Safe Shelter. Dignity Today. Hope Tomorrow.',

@@ -22,6 +22,7 @@ import {
   formatInr,
   INDIAN_STATES,
   SUGGESTED_DONATION_AMOUNTS_INR,
+  validateDonationLookupInput,
   validateDonationStep1,
   validatePaymentReferenceStep,
   validateScreenshotFile,
@@ -73,7 +74,7 @@ export function DonatePage() {
   const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
   const [city, setCity] = useState('');
-  const [state, setState] = useState('Maharashtra');
+  const [state, setState] = useState('');
   const [pinCode, setPinCode] = useState('');
   const [pan, setPan] = useState('');
   const [message, setMessage] = useState('');
@@ -210,9 +211,20 @@ export function DonatePage() {
           screenshotDataUrl: screenshotDataUrl || undefined,
         }),
       });
-      const data = (await response.json()) as SubmittedSummary & { error?: string };
+      const data = (await response.json()) as SubmittedSummary & {
+        error?: string;
+        errors?: Record<string, string>;
+      };
       if (!response.ok) {
-        setSubmitError(data.error || 'Unable to submit payment details. Please try again.');
+        const fieldMessages = data.errors ? Object.values(data.errors).filter(Boolean).join(' ') : '';
+        setSubmitError(
+          [data.error, fieldMessages].filter(Boolean).join(' ') ||
+            (lang === 'hi'
+              ? 'भुगतान विवरण जमा नहीं हो सका। कृपया पुनः प्रयास करें।'
+              : lang === 'mr'
+                ? 'पेमेंट तपशील सबमिट होऊ शकला नाही. कृपया पुन्हा प्रयत्न करा.'
+                : 'Unable to submit payment details. Please try again.'),
+        );
         return;
       }
       setSubmitted(data);
@@ -237,31 +249,50 @@ export function DonatePage() {
     e.preventDefault();
     setLookupError('');
     setLookupResult(null);
-    if (!lookupRef.trim() || !lookupMobile.trim()) {
+    const check = validateDonationLookupInput(
+      { ref: lookupRef, mobile: lookupMobile },
+      lang,
+    );
+    if (!check.valid) {
       setLookupError(
-        lang === 'hi'
-          ? 'कृपया दान संदर्भ संख्या और 10 अंकों का मोबाइल नंबर दोनों दर्ज करें।'
-          : lang === 'mr'
-            ? 'कृपया देणगी संदर्भ क्रमांक आणि १० अंकी मोबाईल नंबर दोन्ही लिहा.'
-            : 'Please enter both your Donation Reference Number and 10-digit Mobile Number.',
+        check.errors.ref ||
+          check.errors.mobile ||
+          (lang === 'hi'
+            ? 'कृपया अपनी जानकारी जाँचें।'
+            : lang === 'mr'
+              ? 'कृपया तुमची माहिती तपासा.'
+              : 'Please check your input.'),
       );
       return;
     }
     setLookupLoading(true);
     try {
-      const params = new URLSearchParams({
-        ref: lookupRef.trim(),
-        mobile: lookupMobile.trim(),
-      });
+      const params = new URLSearchParams({ ref: lookupRef.trim() });
+      if (lookupMobile.trim()) {
+        params.set('mobile', lookupMobile.trim());
+      }
       const res = await fetch(`/api/donations/lookup?${params.toString()}`);
       const data = (await res.json()) as LookupResult & { error?: string };
       if (!res.ok) {
-        setLookupError(data.error || 'No matching record found.');
+        setLookupError(
+          data.error ||
+            (lang === 'hi'
+              ? 'कोई मिलता-जुलता दान अभिलेख नहीं मिला।'
+              : lang === 'mr'
+                ? 'या संदर्भ क्रमांकाशी जुळणारी देणगी नोंद आढळली नाही.'
+                : 'No matching record found.'),
+        );
         return;
       }
       setLookupResult(data);
     } catch {
-      setLookupError('Unable to check donation status right now.');
+      setLookupError(
+        lang === 'hi'
+          ? 'इस समय दान स्थिति की जाँच नहीं हो सकी।'
+          : lang === 'mr'
+            ? 'सध्या देणगी स्थिती तपासता आली नाही.'
+            : 'Unable to check donation status right now.',
+      );
     } finally {
       setLookupLoading(false);
     }
@@ -368,7 +399,7 @@ export function DonatePage() {
                   {/* Suggested Amounts: ₹101, ₹251, ₹501, ₹1,001, ₹2,501, ₹5,001 + Custom */}
                   <div>
                     <p className="text-[14px] font-semibold text-[#1f1f1f] mb-2.5">
-                      {t(UI.forms.donationAmountLabel, lang)} *
+                      {t(UI.forms.donationAmountLabel, lang)}
                     </p>
                     <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
                       {SUGGESTED_DONATION_AMOUNTS_INR.map((val) => {
@@ -419,7 +450,7 @@ export function DonatePage() {
                   {/* Donation Purpose */}
                   <div>
                     <label htmlFor="donate-purpose" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                      {t(UI.forms.donationPurposeLabel, lang)} *
+                      {t(UI.forms.donationPurposeLabel, lang)}
                     </label>
                     <select
                       id="donate-purpose"
@@ -469,7 +500,7 @@ export function DonatePage() {
 
                     <div>
                       <label htmlFor="donor-mobile" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                        {t(UI.forms.mobileLabel, lang)} *
+                        {t(UI.forms.mobileLabel, lang)}
                       </label>
                       <input
                         id="donor-mobile"
@@ -491,7 +522,7 @@ export function DonatePage() {
 
                     <div>
                       <label htmlFor="donor-email" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                        {t(UI.forms.emailLabel, lang)} *
+                        {t(UI.forms.emailLabel, lang)}
                       </label>
                       <input
                         id="donor-email"
@@ -513,7 +544,7 @@ export function DonatePage() {
 
                     <div className="sm:col-span-2">
                       <label htmlFor="donor-address" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                        {t(UI.forms.addressLabel, lang)} *
+                        {t(UI.forms.addressLabel, lang)}
                       </label>
                       <input
                         id="donor-address"
@@ -535,7 +566,7 @@ export function DonatePage() {
 
                     <div>
                       <label htmlFor="donor-city" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                        {t(UI.forms.cityLabel, lang)} *
+                        {t(UI.forms.cityLabel, lang)}
                       </label>
                       <input
                         id="donor-city"
@@ -557,7 +588,7 @@ export function DonatePage() {
 
                     <div>
                       <label htmlFor="donor-state" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                        {t(UI.forms.stateLabel, lang)} *
+                        {t(UI.forms.stateLabel, lang)}
                       </label>
                       <select
                         id="donor-state"
@@ -857,7 +888,7 @@ export function DonatePage() {
 
                   <div>
                     <label htmlFor="ref-utr" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                      {t(UI.forms.transactionIdLabel, lang)} *
+                      {t(UI.forms.transactionIdLabel, lang)}
                     </label>
                     <input
                       id="ref-utr"
@@ -880,7 +911,7 @@ export function DonatePage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="ref-date" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                        {t(UI.forms.paymentDateLabel, lang)} *
+                        {t(UI.forms.paymentDateLabel, lang)}
                       </label>
                       <input
                         id="ref-date"
@@ -901,7 +932,7 @@ export function DonatePage() {
 
                     <div>
                       <label htmlFor="ref-amount" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                        {t(UI.forms.donationAmountLabel, lang)} *
+                        {t(UI.forms.donationAmountLabel, lang)}
                       </label>
                       <input
                         id="ref-amount"
@@ -911,9 +942,15 @@ export function DonatePage() {
                         onChange={(e) => {
                           setAmount(Number(e.target.value) || 0);
                           setCustomAmount(e.target.value);
+                          if (errors.amount) setErrors((prev) => ({ ...prev, amount: '' }));
                         }}
                         className="w-full px-4 py-3 rounded-[4px] border border-black/15 text-[15px] font-semibold tabular-nums focus:outline-none focus:border-[#00344e]"
                       />
+                      {errors.amount && (
+                        <p role="alert" className="mt-1 text-[13px] text-[#c85a38]">
+                          {errors.amount}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -1041,7 +1078,7 @@ export function DonatePage() {
                     <div>
                       <dt className="text-[#666666]">{t(UI.forms.transactionIdLabel, lang)}</dt>
                       <dd className="font-semibold text-[#1f1f1f] mt-0.5 tabular-nums break-all">
-                        {submitted.transactionId}
+                        {submitted.transactionId || '—'}
                       </dd>
                     </div>
                   </dl>
@@ -1067,7 +1104,7 @@ export function DonatePage() {
             <div className="lg:col-span-5 space-y-6">
               <div className="p-7 sm:p-8 rounded-[8px] bg-[#00344e] text-white">
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#f1c777]">
-                  {VERIFIED_ORG.marathiName}
+                  {t(UI.brand.fullName, lang)}
                 </p>
                 <h2 className="mt-2.5 text-[24px] font-bold leading-[1.2]">
                   {lang === 'hi'
@@ -1106,16 +1143,16 @@ export function DonatePage() {
                 </div>
                 <p className="mt-2 text-[14px] leading-[1.55] text-[#555555]">
                   {lang === 'hi'
-                    ? 'अपना दान संदर्भ संख्या और मोबाइल नंबर दर्ज करके सत्यापन स्थिति देखें। सत्यापित होने पर आधिकारिक रसीद यहाँ प्रिंट करें।'
+                    ? 'सत्यापन स्थिति देखने के लिए अपनी दान संदर्भ संख्या दर्ज करें (मोबाइल नंबर वैकल्पिक)। सत्यापित होने पर आधिकारिक रसीद यहाँ प्रिंट करें।'
                     : lang === 'mr'
-                      ? 'तुमचा देणगी संदर्भ क्रमांक व मोबाईल नंबर टाकून पडताळणी स्थिती पहा. पडताळणी पूर्ण झाल्यावर अधिकृत पावती येथे प्रिंट करा.'
-                      : 'Enter your Donation Reference Number and Mobile Number to check verification status. Official receipts unlock only after verification.'}
+                      ? 'पडताळणी स्थिती पाहण्यासाठी तुमचा देणगी संदर्भ क्रमांक लिहा (मोबाईल नंबर ऐच्छिक). पडताळणी पूर्ण झाल्यावर अधिकृत पावती येथे प्रिंट करा.'
+                      : 'Enter your Donation Reference Number (Mobile Number optional) to check verification status. Official receipts unlock only after verification.'}
                 </p>
 
                 <form onSubmit={handleLookup} className="mt-4 space-y-3" noValidate>
                   <div>
                     <label htmlFor="lookup-ref" className="block text-[12px] font-medium text-[#444444] mb-1">
-                      {lang === 'hi' ? 'दान संदर्भ संख्या' : lang === 'mr' ? 'देणगी संदर्भ क्रमांक' : 'Donation Reference Number'}
+                      {lang === 'hi' ? 'दान संदर्भ संख्या' : lang === 'mr' ? 'देणगी संदर्भ क्रमांक' : 'Donation Reference Number'} *
                     </label>
                     <input
                       id="lookup-ref"
@@ -1128,7 +1165,7 @@ export function DonatePage() {
                   </div>
                   <div>
                     <label htmlFor="lookup-mobile" className="block text-[12px] font-medium text-[#444444] mb-1">
-                      {t(UI.forms.mobileLabel, lang)}
+                      {t(UI.forms.mobileLabel, lang)} ({lang === 'hi' ? 'वैकल्पिक' : lang === 'mr' ? 'ऐच्छिक' : 'Optional'})
                     </label>
                     <input
                       id="lookup-mobile"
@@ -1186,27 +1223,35 @@ export function DonatePage() {
                               : 'OFFICIAL DONATION RECEIPT'}
                         </p>
                         <p className="font-bold text-[15px] text-[#1f1f1f]">
-                          {VERIFIED_ORG.englishName} ({VERIFIED_ORG.marathiName})
+                          {t(UI.brand.fullName, lang)}
                         </p>
                         <p className="text-[12px] text-[#555555]">
-                          {VERIFIED_ORG.operatingOrgEnglish} · {VERIFIED_ORG.fullAddress} · {VERIFIED_ORG.phoneDisplay}
+                          {t(UI.brand.operatingOrg, lang)} · {VERIFIED_ORG.fullAddress} · {VERIFIED_ORG.phoneDisplay}
                         </p>
                         <div className="pt-2 grid grid-cols-2 gap-2 text-[13px]">
                           <div>
-                            <span className="text-[#666666] block">Donor</span>
+                            <span className="text-[#666666] block">
+                              {lang === 'hi' ? 'दाता' : lang === 'mr' ? 'देणगीदार' : 'Donor'}
+                            </span>
                             <strong>{lookupResult.donorName}</strong>
                           </div>
                           <div>
-                            <span className="text-[#666666] block">Amount</span>
+                            <span className="text-[#666666] block">
+                              {lang === 'hi' ? 'राशि' : lang === 'mr' ? 'रक्कम' : 'Amount'}
+                            </span>
                             <strong className="tabular-nums">{formatInr(lookupResult.amount)}</strong>
                           </div>
                           <div>
-                            <span className="text-[#666666] block">UTR / Txn Ref</span>
-                            <strong className="tabular-nums break-all">{lookupResult.transactionId}</strong>
+                            <span className="text-[#666666] block">
+                              {lang === 'hi' ? 'UTR / लेनदेन संदर्भ' : lang === 'mr' ? 'UTR / व्यवहार संदर्भ' : 'UTR / Txn Ref'}
+                            </span>
+                            <strong className="tabular-nums break-all">{lookupResult.transactionId || '—'}</strong>
                           </div>
                           <div>
-                            <span className="text-[#666666] block">Date / Method</span>
-                            <strong>{lookupResult.paymentDate} · {lookupResult.paymentMethod}</strong>
+                            <span className="text-[#666666] block">
+                              {lang === 'hi' ? 'तारीख / माध्यम' : lang === 'mr' ? 'तारीख / पद्धत' : 'Date / Method'}
+                            </span>
+                            <strong>{[lookupResult.paymentDate, lookupResult.paymentMethod].filter(Boolean).join(' · ')}</strong>
                           </div>
                         </div>
                         <button

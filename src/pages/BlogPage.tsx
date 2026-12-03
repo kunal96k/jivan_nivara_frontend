@@ -11,7 +11,7 @@ const BLOG_CATS: { key: string; label: LocalizedText }[] = [
   { key: 'all', label: { en: 'All', hi: 'सभी', mr: 'सर्व' } },
   { key: 'shelter', label: { en: 'Shelter & Safety', hi: 'आश्रय और सुरक्षा', mr: 'निवारा व सुरक्षितता' } },
   { key: 'health', label: { en: 'Health & Nutrition', hi: 'स्वास्थ्य व पोषण', mr: 'आरोग्य व पोषण' } },
-  { key: 'community', label: { en: 'Nashik Community', hi: 'नाशिक समुदाय', mr: 'नाशिक समुदाय' } },
+  { key: 'community', label: { en: 'Community', hi: 'समुदाय', mr: 'समुदाय' } },
 ];
 
 export function BlogPage() {
@@ -26,10 +26,10 @@ export function BlogPage() {
         title={t(UI.home.blogHeading, lang)}
         subtitle={
           lang === 'hi'
-            ? 'नाशिक और महाराष्ट्र में बेघर व असहाय महिलाओं के सम्मान, सुरक्षा, पोषण और सामुदायिक सहयोग पर जागरूकता लेख।'
+            ? 'बेघर व असहाय महिलाओं के सम्मान, सुरक्षा, पोषण और सामुदायिक सहयोग पर जागरूकता लेख।'
             : lang === 'mr'
-              ? 'नाशिक आणि महाराष्ट्रातील बेघर व निराधार महिलांचा सन्मान, सुरक्षितता, पोषण आणि सामाजिक सहभागावरील जनजागृती लेख.'
-              : 'Awareness guides and reflections on safe shelter, nutrition, medical support, and citizen participation in Nashik and Maharashtra.'
+              ? 'बेघर व निराधार महिलांचा सन्मान, सुरक्षितता, पोषण आणि सामाजिक सहभागावरील जनजागृती लेख.'
+              : 'Awareness guides and reflections on safe shelter, nutrition, medical support, and citizen participation.'
         }
         image={MEDIA_LIBRARY.clothingEssentials.src}
         imageAlt={t(MEDIA_LIBRARY.clothingEssentials.alt, lang)}

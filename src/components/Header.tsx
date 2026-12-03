@@ -76,14 +76,14 @@ export function Header() {
   };
 
   const navLinkClass = (active: boolean) =>
-    `karuna-nav-link text-[13.5px] xl:text-[14px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
+    `karuna-nav-link font-brand text-[13px] xl:text-[14px] 2xl:text-[14.5px] font-medium tracking-[-0.01em] transition-colors duration-200 whitespace-nowrap shrink-0 ${
       isLightHeader
         ? active
           ? 'text-[#1f1f1f] font-semibold'
           : 'text-[#1f1f1f]/75 hover:text-[#1f1f1f]'
         : active
-          ? 'text-white font-semibold'
-          : 'text-white/85 hover:text-white'
+          ? 'text-[#f1c777] font-semibold'
+          : 'text-white/88 hover:text-white'
     }`;
 
   const renderLanguageSelector = (variant: 'header' | 'compact' | 'drawer' = 'header') => {
@@ -92,7 +92,7 @@ export function Header() {
       <div
         role="group"
         aria-label="Language selector"
-        className={`inline-flex items-center rounded-[4px] border font-medium shrink-0 overflow-hidden ${
+        className={`font-brand inline-flex items-center rounded-[5px] border font-semibold shrink-0 overflow-hidden ${
           isDark
             ? 'border-white/30 bg-black/25 text-white backdrop-blur-xs'
             : 'border-black/15 bg-black/[0.03] text-[#1f1f1f]'
@@ -109,9 +109,9 @@ export function Header() {
               lang={item.code}
               className={`${
                 variant === 'compact'
-                  ? 'px-1.5 py-1 text-[10.5px]'
+                  ? 'px-1.5 min-[380px]:px-2 py-1 text-[10.5px] min-[380px]:text-[11px]'
                   : variant === 'drawer'
-                    ? 'px-3 py-1.5 text-[12px]'
+                    ? 'px-3.5 py-1.5 text-[12.5px]'
                     : 'px-2 xl:px-2.5 py-1.5 text-[11.5px] xl:text-[12px]'
               } transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                 idx > 0 ? (isDark ? 'border-l border-white/25' : 'border-l border-black/15') : ''
@@ -160,13 +160,13 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isLightHeader
             ? 'bg-white/95 backdrop-blur-md border-b border-black/[0.08] shadow-[0_1px_12px_rgba(0,0,0,0.04)]'
-            : 'bg-transparent border-b border-transparent'
+            : 'bg-transparent border-b-0 shadow-none'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 h-[74px] sm:h-[82px] flex items-center justify-between gap-2 sm:gap-4 xl:gap-6">
+        <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-7 xl:px-10 h-[68px] sm:h-[76px] lg:h-[82px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-4 xl:gap-6">
           {/* Zone 1: Circular Official NGO Logo + Wrapped Organization Name */}
           <Link
             to="/"
@@ -179,7 +179,7 @@ export function Header() {
           {/* Zone 2: Center Desktop Navigation */}
           <nav
             aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-8 shrink-0"
+            className="hidden lg:flex items-center gap-4 xl:gap-7 2xl:gap-8 shrink-0"
           >
             <Link to="/" data-active={basePath === '/'} className={navLinkClass(basePath === '/')}>
               {t(UI.nav.home, lang)}
@@ -291,7 +291,7 @@ export function Header() {
 
             <Link
               to="/donate-now"
-              className={`group hidden lg:inline-flex items-center justify-center min-w-[126px] xl:min-w-[142px] h-[44px] xl:h-[46px] px-5 xl:px-[26px] text-[13.5px] xl:text-[14px] font-medium rounded-[4px] border transition-all duration-200 whitespace-nowrap shrink-0 ${
+              className={`font-brand group hidden lg:inline-flex items-center justify-center min-w-[114px] xl:min-w-[138px] h-[42px] xl:h-[46px] px-4 xl:px-6 text-[13px] xl:text-[14px] font-semibold tracking-[-0.01em] rounded-[4px] border transition-all duration-200 whitespace-nowrap shrink-0 ${
                 isLightHeader
                   ? 'border-[#1f1f1f]/80 text-[#1f1f1f] hover:bg-[#1f1f1f] hover:text-white'
                   : 'border-white/80 text-white bg-black/15 backdrop-blur-xs hover:bg-white hover:text-[#1f1f1f]'
@@ -339,15 +339,18 @@ export function Header() {
               transition={{ duration: 0.38, ease: KARUNA_EASE }}
               className="relative z-10 h-full w-[86%] max-w-[340px] bg-[#1f1f1f] text-white shadow-[12px_0_48px_rgba(0,0,0,0.45)] flex flex-col"
             >
-              {/* Top Close Bar (Karuna crisp top-right × icon) */}
-              <div className="flex items-center justify-end px-6 pt-6 pb-2 shrink-0">
+              {/* Top Brand & Close Bar */}
+              <div className="flex items-center justify-between gap-3 px-5 pt-5 pb-4 border-b border-white/[0.08] shrink-0">
+                <Link to="/" className="min-w-0 flex-1" aria-label={t(UI.brand.operatingOrg, lang)}>
+                  <BrandLogo inverted size="sm" />
+                </Link>
                 <button
                   type="button"
                   aria-label="Close navigation menu"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200 cursor-pointer"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200 cursor-pointer shrink-0"
                 >
-                  <X className="w-6 h-6" strokeWidth={1.75} />
+                  <X className="w-5 h-5" strokeWidth={1.75} />
                 </button>
               </div>
 
@@ -371,10 +374,10 @@ export function Header() {
                           <div className="relative inline-flex items-center justify-center">
                             <Link
                               to={item.to}
-                              className={`py-3 px-4 text-[16px] leading-[1.3] transition-colors ${
+                              className={`font-brand py-3 px-4 text-[17px] sm:text-[18px] leading-[1.3] tracking-[-0.015em] transition-colors ${
                                 item.active
-                                  ? 'text-[#f1c777] font-medium'
-                                  : 'text-white/90 hover:text-white font-normal'
+                                  ? 'text-[#f1c777] font-semibold'
+                                  : 'text-white/90 hover:text-white font-medium'
                               }`}
                             >
                               {item.label}
@@ -439,10 +442,10 @@ export function Header() {
                       >
                         <Link
                           to={item.to}
-                          className={`inline-block py-3 px-4 text-[16px] leading-[1.3] transition-colors ${
+                          className={`font-brand inline-block py-3 px-4 text-[17px] sm:text-[18px] leading-[1.3] tracking-[-0.015em] transition-colors ${
                             item.active
-                              ? 'text-[#f1c777] font-medium'
-                              : 'text-white/90 hover:text-white font-normal'
+                              ? 'text-[#f1c777] font-semibold'
+                              : 'text-white/90 hover:text-white font-medium'
                           }`}
                         >
                           {item.label}

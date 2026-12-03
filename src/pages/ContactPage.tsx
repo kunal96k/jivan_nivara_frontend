@@ -20,11 +20,13 @@ export function ContactPage() {
     message: '',
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
     const res = validateContactForm(form, lang);
     if (!res.valid) {
       setErrors(res.errors);
@@ -42,7 +44,25 @@ export function ContactPage() {
       if (response.ok) {
         setSent(true);
         setForm({ name: '', mobile: '', email: '', subject: '', message: '' });
+      } else {
+        const data = (await response.json().catch(() => ({}))) as { error?: string };
+        setSubmitError(
+          data.error ||
+            (lang === 'hi'
+              ? 'पूछताछ जमा नहीं हो सकी। कृपया पुनः प्रयास करें।'
+              : lang === 'mr'
+                ? 'चौकशी सबमिट होऊ शकली नाही. कृपया पुन्हा प्रयत्न करा.'
+                : 'Unable to submit enquiry. Please try again.'),
+        );
       }
+    } catch {
+      setSubmitError(
+        lang === 'hi'
+          ? 'सर्वर से संपर्क नहीं हो सका। कृपया पुनः प्रयास करें।'
+          : lang === 'mr'
+            ? 'सर्व्हरशी संपर्क होऊ शकला नाही. कृपया पुन्हा प्रयत्न करा.'
+            : 'Could not reach the server. Please try again.',
+      );
     } finally {
       setSubmitting(false);
     }
@@ -69,17 +89,17 @@ export function ContactPage() {
                 </p>
                 <h2 className="mt-2.5 text-[32px] sm:text-[40px] font-bold leading-[1.1]">
                   {lang === 'hi'
-                    ? 'नाशिक में हमसे जुड़ें'
+                    ? 'हमसे जुड़ें'
                     : lang === 'mr'
-                      ? 'नाशिकमध्ये आमच्याशी संपर्क साधा'
-                      : 'Reach us in Nashik'}
+                      ? 'आमच्याशी संपर्क साधा'
+                      : 'Reach us'}
                 </h2>
                 <p className="mt-3 text-[15px] leading-[1.65] text-[#555555]">
                   {lang === 'hi'
                     ? 'आश्रय सहायता, भोजन या वस्त्र दान, स्वयंसेवा या किसी भी पूछताछ के लिए नीचे दिए गए माध्यमों से संपर्क करें।'
                     : lang === 'mr'
                       ? 'निवारा मदत, अन्न किंवा कपड्यांचे दान, स्वयंसेवा अथवा कोणत्याही चौकशीसाठी खालील माध्यमांद्वारे संपर्क साधा.'
-                      : 'Connect with Janiv Beghar Nivara Kendra for shelter enquiries, food or clothing contributions, donation verification, or volunteering in Nashik.'}
+                      : 'Connect with Janiv Beghar Nivara Kendra for shelter enquiries, food or clothing contributions, donation verification, or volunteering.'}
                 </p>
               </div>
 
@@ -210,7 +230,7 @@ export function ContactPage() {
                         ? 'जाणीव बेघर निवारा केंद्र को संदेश भेजने के लिए धन्यवाद। हमारी टीम शीघ्र ही आपसे संपर्क करेगी।'
                         : lang === 'mr'
                           ? 'जाणीव बेघर निवारा केंद्राशी संपर्क साधल्याबद्दल धन्यवाद. आमची टीम लवकरच तुमच्याशी संपर्क साधेल.'
-                          : 'Thank you for contacting Janiv Beghar Nivara Kendra, Nashik. Our team has received your enquiry.'}
+                          : 'Thank you for contacting Janiv Beghar Nivara Kendra. Our team has received your enquiry.'}
                     </p>
                   </div>
                 )}
@@ -238,7 +258,7 @@ export function ContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="contact-mobile" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                        {t(UI.forms.mobileLabel, lang)} *
+                        {t(UI.forms.mobileLabel, lang)}
                       </label>
                       <input
                         id="contact-mobile"
@@ -257,7 +277,7 @@ export function ContactPage() {
 
                     <div>
                       <label htmlFor="contact-email" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                        {t(UI.forms.emailLabel, lang)} *
+                        {t(UI.forms.emailLabel, lang)}
                       </label>
                       <input
                         id="contact-email"
@@ -277,7 +297,7 @@ export function ContactPage() {
 
                   <div>
                     <label htmlFor="contact-subject" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                      {t(UI.forms.subjectLabel, lang)} *
+                      {t(UI.forms.subjectLabel, lang)}
                     </label>
                     <input
                       id="contact-subject"
@@ -296,7 +316,7 @@ export function ContactPage() {
 
                   <div>
                     <label htmlFor="contact-message" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                      {t(UI.forms.messageLabel, lang)} *
+                      {t(UI.forms.messageLabel, lang)}
                     </label>
                     <textarea
                       id="contact-message"
@@ -312,6 +332,12 @@ export function ContactPage() {
                       </p>
                     )}
                   </div>
+
+                  {submitError && (
+                    <p role="alert" className="p-3.5 rounded-[6px] bg-[#fdf2ee] text-[#c85a38] text-[13px] font-medium">
+                      {submitError}
+                    </p>
+                  )}
 
                   <button
                     type="submit"

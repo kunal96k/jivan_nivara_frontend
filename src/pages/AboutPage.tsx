@@ -40,9 +40,9 @@ const CARE_PILLARS: { num: string; title: LocalizedText; desc: LocalizedText }[]
       mr: 'वैद्यकीय उपचार मदत',
     },
     desc: {
-      en: 'Coordinating medical examinations, medicines, and hospital referrals in Nashik so health needs are cared for promptly.',
-      hi: 'नाशिक में स्वास्थ्य जाँच, आवश्यक दवाओं और अस्पताल उपचार के लिए समय पर चिकित्सा समन्वय सहायता।',
-      mr: 'नाशिकमध्ये वैद्यकीय तपासणी, औषधे आणि रुग्णालयातील उपचारांसाठी वेळेवर समन्वय व मदत.',
+      en: 'Coordinating medical examinations, medicines, and hospital referrals so health needs are cared for promptly.',
+      hi: 'स्वास्थ्य जाँच, आवश्यक दवाओं और अस्पताल उपचार के लिए समय पर चिकित्सा समन्वय सहायता।',
+      mr: 'वैद्यकीय तपासणी, औषधे आणि रुग्णालयातील उपचारांसाठी वेळेवर समन्वय व मदत.',
     },
   },
   {
@@ -81,7 +81,7 @@ const PHASES: { num: string; title: LocalizedText; desc: LocalizedText }[] = [
   },
   {
     num: '3',
-    title: { en: 'Dignified Next Steps', hi: 'सम्मानजनक नई शुरुआत', mr: 'सन्मानजनक नवी सुरुवात' },
+    title: { en: 'Dignified Next Steps', hi: 'सम्मानजनक अगले कदम', mr: 'सन्मानजनक पुढील पावले' },
     desc: {
       en: 'Supporting rehabilitation, self-reliance, or safe, verified family reunification with complete respect for consent.',
       hi: 'पुनर्वास, आत्मनिर्भरता या पूर्ण सहमति और सुरक्षा के साथ परिवार से पुनर्मिलन की दिशा में मार्गदर्शन।',
@@ -116,7 +116,7 @@ export function AboutPage() {
               ? 'जाणीव बेघर निवारा केंद्राबद्दल'
               : 'About Janiv Beghar Nivara Kendra'
         }
-        subtitle={t(UI.brand.operatedByLabel, lang) + ' · ' + VERIFIED_ORG.fullAddress}
+        subtitle={t(UI.brand.operatedByLabel, lang)}
         image={MEDIA_LIBRARY.heroShelter.src}
         imageAlt={t(MEDIA_LIBRARY.heroShelter.alt, lang)}
       />
@@ -145,9 +145,9 @@ export function AboutPage() {
               </p>
               <h2 className="mt-3 text-[26px] sm:text-[30px] font-bold leading-[1.2] text-[#1f1f1f]">
                 {lang === 'hi'
-                  ? 'हर व्यक्ति के लिए सुरक्षित और आत्मनिर्भर जीवन'
+                  ? 'सभी के लिए सुरक्षित और सम्मानजनक समाज'
                   : lang === 'mr'
-                    ? 'प्रत्येकासाठी सुरक्षित व स्वावलंबी समाज'
+                    ? 'सर्वांसाठी सुरक्षित आणि सन्मानजनक समाज'
                     : 'A safe and dignified society for all'}
               </h2>
               <p className="mt-4 text-[16px] leading-[1.75] text-[#3a3a3a]">{t(visionText, lang)}</p>
@@ -203,9 +203,9 @@ export function AboutPage() {
               </p>
               <h2 className="mt-3 text-[32px] sm:text-[42px] font-bold leading-[1.08] tracking-[-0.025em]">
                 {lang === 'hi'
-                  ? 'आश्रय से आत्मसम्मान तक का सफर'
+                  ? 'तात्कालिक सुरक्षा से सम्मानजनक स्थिरता तक।'
                   : lang === 'mr'
-                    ? 'निवाऱ्यापासून स्वावलंबनापर्यंतचा प्रवास'
+                    ? 'तात्काळ सुरक्षिततेपासून सन्मानजनक स्थैर्यापर्यंत.'
                     : 'From immediate safety to dignified stability.'}
               </h2>
               <div className="mt-8 rounded-[8px] overflow-hidden aspect-[4/3] bg-[#2a2a2a]">
@@ -245,12 +245,12 @@ export function AboutPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-[680px]">
             <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#f1c777]">
-              {VERIFIED_ORG.marathiName}
+              {t(UI.brand.fullName, lang)}
             </p>
             <h2 className="mt-3 text-[30px] sm:text-[40px] font-bold leading-[1.1]">
               {t(UI.home.donationHeading, lang)}
             </h2>
-            <p className="mt-3 text-[15px] text-white/80">{VERIFIED_ORG.fullAddress}</p>
+            <p className="mt-3 text-[15px] text-white/80">{t(UI.brand.operatedByLabel, lang)}</p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link

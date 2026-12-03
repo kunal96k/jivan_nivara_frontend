@@ -14,7 +14,7 @@ export function GetInvolvedPage() {
     fullName: '',
     mobile: '',
     email: '',
-    city: 'Nashik',
+    city: '',
     pinCode: '',
     areaOfSupport: VOLUNTEER_AREAS[0].key,
     availability: 'Weekends',
@@ -22,11 +22,13 @@ export function GetInvolvedPage() {
     message: '',
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submittedName, setSubmittedName] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
     const res = validateVolunteerForm(form, lang);
     if (!res.valid) {
       setErrors(res.errors);
@@ -46,14 +48,32 @@ export function GetInvolvedPage() {
           fullName: '',
           mobile: '',
           email: '',
-          city: 'Nashik',
+          city: '',
           pinCode: '',
           areaOfSupport: VOLUNTEER_AREAS[0].key,
           availability: 'Weekends',
           preferredLanguage: lang,
           message: '',
         });
+      } else {
+        const data = (await response.json().catch(() => ({}))) as { error?: string };
+        setSubmitError(
+          data.error ||
+            (lang === 'hi'
+              ? 'पंजीकरण जमा नहीं हो सका। कृपया पुनः प्रयास करें।'
+              : lang === 'mr'
+                ? 'नोंदणी सबमिट होऊ शकली नाही. कृपया पुन्हा प्रयत्न करा.'
+                : 'Unable to submit registration. Please try again.'),
+        );
       }
+    } catch {
+      setSubmitError(
+        lang === 'hi'
+          ? 'सर्वर से संपर्क नहीं हो सका। कृपया पुनः प्रयास करें।'
+          : lang === 'mr'
+            ? 'सर्व्हरशी संपर्क होऊ शकला नाही. कृपया पुन्हा प्रयत्न करा.'
+            : 'Could not reach the server. Please try again.',
+      );
     } finally {
       setSubmitting(false);
     }
@@ -73,11 +93,11 @@ export function GetInvolvedPage() {
       <section className="py-[88px] lg:py-[128px]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left Engagement Paths (All 7 Nashik volunteer tracks) */}
+            {/* Left Engagement Paths (All 7 volunteer tracks) */}
             <div className="lg:col-span-5 space-y-4">
               <div className="mb-6">
                 <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#c85a38]">
-                  {lang === 'hi' ? 'सहयोग के क्षेत्र' : lang === 'mr' ? 'सहभागाची क्षेत्रे' : 'WAYS TO VOLUNTEER IN NASHIK'}
+                  {lang === 'hi' ? 'सहयोग के क्षेत्र' : lang === 'mr' ? 'सहभागाची क्षेत्रे' : 'WAYS TO VOLUNTEER'}
                 </p>
                 <h2 className="mt-3 text-[30px] sm:text-[38px] font-bold leading-[1.1]">
                   {t(UI.home.volunteerHeading, lang)}
@@ -128,10 +148,10 @@ export function GetInvolvedPage() {
                         </h4>
                         <p className="mt-1.5 text-[14px] leading-[1.65] text-[#444444]">
                           {lang === 'hi'
-                            ? 'आपका स्वयंसेवक पंजीकरण प्राप्त हो गया है। जाणीव बेघर निवारा केंद्र, नाशिक की टीम शीघ्र ही आपसे संपर्क करेगी।'
+                            ? 'आपका स्वयंसेवक पंजीकरण प्राप्त हो गया है। जाणीव बेघर निवारा केंद्र की टीम शीघ्र ही आपसे संपर्क करेगी।'
                             : lang === 'mr'
-                              ? 'तुमचा स्वयंसेवक अर्ज प्राप्त झाला आहे. जाणीव बेघर निवारा केंद्र, नाशिकची टीम लवकरच तुमच्याशी संपर्क साधेल.'
-                              : 'Your volunteer registration has been received by Janiv Beghar Nivara Kendra, Nashik. Our coordinator will connect with you shortly.'}
+                              ? 'तुमचा स्वयंसेवक अर्ज प्राप्त झाला आहे. जाणीव बेघर निवारा केंद्राची टीम लवकरच तुमच्याशी संपर्क साधेल.'
+                              : 'Your volunteer registration has been received by Janiv Beghar Nivara Kendra. Our coordinator will connect with you shortly.'}
                         </p>
                         <button
                           type="button"
@@ -171,7 +191,7 @@ export function GetInvolvedPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="vol-mobile" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                          {t(UI.forms.mobileLabel, lang)} *
+                          {t(UI.forms.mobileLabel, lang)}
                         </label>
                         <input
                           id="vol-mobile"
@@ -190,7 +210,7 @@ export function GetInvolvedPage() {
 
                       <div>
                         <label htmlFor="vol-email" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                          {t(UI.forms.emailLabel, lang)} *
+                          {t(UI.forms.emailLabel, lang)}
                         </label>
                         <input
                           id="vol-email"
@@ -211,7 +231,7 @@ export function GetInvolvedPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="vol-city" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                          {t(UI.forms.cityLabel, lang)} *
+                          {t(UI.forms.cityLabel, lang)}
                         </label>
                         <input
                           id="vol-city"
@@ -252,7 +272,7 @@ export function GetInvolvedPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="vol-area" className="block text-[13px] font-medium text-[#444444] mb-1.5">
-                          {lang === 'hi' ? 'सेवा का क्षेत्र' : lang === 'mr' ? 'स्वयंसेवेचे क्षेत्र' : 'Area of Support'} *
+                          {lang === 'hi' ? 'सेवा का क्षेत्र' : lang === 'mr' ? 'स्वयंसेवेचे क्षेत्र' : 'Area of Support'}
                         </label>
                         <select
                           id="vol-area"
@@ -302,6 +322,12 @@ export function GetInvolvedPage() {
                         className="w-full px-4 py-3 rounded-[4px] border border-black/15 text-[15px] focus:outline-none focus:border-[#00344e]"
                       />
                     </div>
+
+                    {submitError && (
+                      <p role="alert" className="p-3.5 rounded-[6px] bg-[#fdf2ee] text-[#c85a38] text-[13px] font-medium">
+                        {submitError}
+                      </p>
+                    )}
 
                     <button
                       type="submit"

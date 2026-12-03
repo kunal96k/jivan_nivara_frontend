@@ -38,9 +38,9 @@ export function FaqPage() {
         )}
         subtitle={t(
           {
-            en: 'Learn how Janiv Beghar Nivara Kendra in Nashik supports homeless women and vulnerable individuals, how UPI payment verification works, and how you can help.',
-            hi: 'जानें कि नाशिक स्थित जाणीव बेघर निवारा केंद्र बेघर महिलाओं व असहाय लोगों की सहायता कैसे करता है और यूपीआई भुगतान सत्यापन प्रक्रिया कैसे चलती है।',
-            mr: 'नाशिक येथील जाणीव बेघर निवारा केंद्र बेघर महिला व निराधार व्यक्तींना कसा आधार देते आणि यूपीआय पडताळणी प्रक्रिया कशी कार्य करते हे जाणून घ्या.',
+            en: 'Learn how Janiv Beghar Nivara Kendra supports homeless women and vulnerable individuals, how UPI payment verification works, and how you can help.',
+            hi: 'जानें कि जाणीव बेघर निवारा केंद्र बेघर महिलाओं व असहाय लोगों की सहायता कैसे करता है और यूपीआई भुगतान सत्यापन प्रक्रिया कैसे चलती है।',
+            mr: 'जाणीव बेघर निवारा केंद्र बेघर महिला व निराधार व्यक्तींना कसा आधार देते आणि यूपीआय पडताळणी प्रक्रिया कशी कार्य करते हे जाणून घ्या.',
           },
           lang,
         )}
@@ -113,9 +113,9 @@ export function FaqPage() {
               <p className="mt-1.5 text-[15px] text-[#555555]">
                 {t(
                   {
-                    en: `Call our Nashik centre directly on ${VERIFIED_ORG.phoneDisplay} or send us a message.`,
-                    hi: `हमारे नाशिक केंद्र पर ${VERIFIED_ORG.phoneDisplay} पर सीधे कॉल करें या संदेश भेजें।`,
-                    mr: `आमच्या नाशिक केंद्रावर ${VERIFIED_ORG.phoneDisplay} वर थेट फोन करा किंवा संदेश पाठवा.`,
+                    en: `Call our centre directly on ${VERIFIED_ORG.phoneDisplay} or send us a message.`,
+                    hi: `हमारे केंद्र पर ${VERIFIED_ORG.phoneDisplay} पर सीधे कॉल करें या संदेश भेजें।`,
+                    mr: `आमच्या केंद्रावर ${VERIFIED_ORG.phoneDisplay} वर थेट फोन करा किंवा संदेश पाठवा.`,
                   },
                   lang,
                 )}

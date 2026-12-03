@@ -24,9 +24,9 @@ export function NotFoundPage() {
         <p className="mt-5 text-[16px] sm:text-[18px] leading-[1.6] text-[#555555]">
           {t(
             {
-              en: 'The page you are looking for may have moved or does not exist. You can explore our shelter services in Nashik or return to the Janiv Beghar Nivara Kendra homepage.',
-              hi: 'आप जिस पृष्ठ को खोज रहे हैं वह शायद हटा दिया गया है या उपलब्ध नहीं है। आप नाशिक स्थित जाणीव बेघर निवारा केंद्र की सेवाएँ देख सकते हैं या मुख्य पृष्ठ पर लौट सकते हैं।',
-              mr: 'तुम्ही शोधत असलेले पृष्ठ उपलब्ध नाही किंवा बदलले गेले आहे. तुम्ही नाशिक येथील जाणीव बेघर निवारा केंद्राच्या सेवा पाहू शकता किंवा मुख्य पृष्ठावर परत जाऊ शकता.',
+              en: 'The page you are looking for may have moved or does not exist. You can explore our shelter services or return to the Janiv Beghar Nivara Kendra homepage.',
+              hi: 'आप जिस पृष्ठ को खोज रहे हैं वह शायद हटा दिया गया है या उपलब्ध नहीं है। आप जाणीव बेघर निवारा केंद्र की सेवाएँ देख सकते हैं या मुख्य पृष्ठ पर लौट सकते हैं।',
+              mr: 'तुम्ही शोधत असलेले पृष्ठ उपलब्ध नाही किंवा बदलले गेले आहे. तुम्ही जाणीव बेघर निवारा केंद्राच्या सेवा पाहू शकता किंवा मुख्य पृष्ठावर परत जाऊ शकता.',
             },
             lang,
           )}

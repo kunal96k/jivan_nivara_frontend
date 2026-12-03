@@ -125,163 +125,117 @@ export function validateNewsletterEmail(email: string, lang: LangCode = 'en'): V
   return { valid: true, errors: {} };
 }
 
+function validateFullNameError(raw: string, lang: LangCode): string | null {
+  if (raw.trim().length >= 2) return null;
+  return lang === 'hi'
+    ? 'कृपया अपना पूरा नाम दर्ज करें।'
+    : lang === 'mr'
+      ? 'कृपया तुमचे पूर्ण नाव लिहा.'
+      : 'Please enter your full name.';
+}
+
+function validateOptionalMobileError(raw: string, lang: LangCode): string | null {
+  if (!raw.trim() || isValidIndianMobile(raw)) return null;
+  return lang === 'hi'
+    ? 'कृपया मान्य 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें (+91 समर्थित)।'
+    : lang === 'mr'
+      ? 'कृपया वैध १० अंकी भारतीय मोबाईल नंबर लिहा (+91 समर्थित).'
+      : 'Please enter a valid 10-digit Indian mobile number (+91 supported).';
+}
+
+function validateOptionalEmailError(raw: string, lang: LangCode): string | null {
+  if (!raw.trim() || isValidEmail(raw)) return null;
+  return lang === 'hi'
+    ? 'कृपया मान्य ईमेल पता दर्ज करें।'
+    : lang === 'mr'
+      ? 'कृपया वैध ईमेल पत्ता लिहा.'
+      : 'Please enter a valid email address.';
+}
+
+function validateOptionalPinError(raw: string | undefined, lang: LangCode): string | null {
+  if (!raw || isValidIndianPinCode(raw)) return null;
+  return lang === 'hi'
+    ? 'कृपया मान्य 6 अंकों का पिन कोड दर्ज करें।'
+    : lang === 'mr'
+      ? 'कृपया वैध ६ अंकी पिन कोड लिहा.'
+      : 'Please enter a valid 6-digit PIN code.';
+}
+
 export function validateContactForm(
   input: {
     name: string;
-    mobile: string;
-    email: string;
-    subject: string;
-    message: string;
+    mobile?: string;
+    email?: string;
+    subject?: string;
+    message?: string;
   },
   lang: LangCode = 'en',
 ): ValidationResult {
   const errors: Record<string, string> = {};
-  if (input.name.trim().length < 2) {
-    errors.name =
-      lang === 'hi'
-        ? 'कृपया अपना पूरा नाम दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया तुमचे पूर्ण नाव लिहा.'
-          : 'Please enter your full name.';
-  }
-  if (!isValidIndianMobile(input.mobile)) {
-    errors.mobile =
-      lang === 'hi'
-        ? 'कृपया मान्य 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें (+91 समर्थित)।'
-        : lang === 'mr'
-          ? 'कृपया वैध १० अंकी भारतीय मोबाईल नंबर लिहा (+91 समर्थित).'
-          : 'Please enter a valid 10-digit Indian mobile number (+91 supported).';
-  }
-  if (!isValidEmail(input.email)) {
-    errors.email =
-      lang === 'hi'
-        ? 'कृपया मान्य ईमेल पता दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया वैध ईमेल पत्ता लिहा.'
-          : 'Please enter a valid email address.';
-  }
-  if (input.subject.trim().length < 3) {
-    errors.subject =
-      lang === 'hi'
-        ? 'कृपया विषय लिखें।'
-        : lang === 'mr'
-          ? 'कृपया विषय लिहा.'
-          : 'Please enter a subject.';
-  }
-  if (input.message.trim().length < 10) {
-    errors.message =
-      lang === 'hi'
-        ? 'कृपया कम से कम 10 अक्षरों का संदेश लिखें।'
-        : lang === 'mr'
-          ? 'कृपया किमान १० अक्षरांचा संदेश लिहा.'
-          : 'Please enter a message of at least 10 characters.';
-  }
+  const nameErr = validateFullNameError(input.name, lang);
+  if (nameErr) errors.name = nameErr;
+
+  const mobileErr = validateOptionalMobileError(input.mobile || '', lang);
+  if (mobileErr) errors.mobile = mobileErr;
+
+  const emailErr = validateOptionalEmailError(input.email || '', lang);
+  if (emailErr) errors.email = emailErr;
+
   return { valid: Object.keys(errors).length === 0, errors };
 }
 
 export function validateVolunteerForm(
   input: {
     fullName: string;
-    mobile: string;
-    email: string;
-    city: string;
+    mobile?: string;
+    email?: string;
+    city?: string;
     pinCode?: string;
-    areaOfSupport: string;
+    areaOfSupport?: string;
   },
   lang: LangCode = 'en',
 ): ValidationResult {
   const errors: Record<string, string> = {};
-  if (input.fullName.trim().length < 2) {
-    errors.fullName =
-      lang === 'hi'
-        ? 'कृपया अपना पूरा नाम दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया तुमचे पूर्ण नाव लिहा.'
-          : 'Please enter your full name.';
-  }
-  if (!isValidIndianMobile(input.mobile)) {
-    errors.mobile =
-      lang === 'hi'
-        ? 'कृपया मान्य 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें (+91 समर्थित)।'
-        : lang === 'mr'
-          ? 'कृपया वैध १० अंकी भारतीय मोबाईल नंबर लिहा (+91 समर्थित).'
-          : 'Please enter a valid 10-digit Indian mobile number (+91 supported).';
-  }
-  if (!isValidEmail(input.email)) {
-    errors.email =
-      lang === 'hi'
-        ? 'कृपया मान्य ईमेल पता दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया वैध ईमेल पत्ता लिहा.'
-          : 'Please enter a valid email address.';
-  }
-  if (input.city.trim().length < 2) {
-    errors.city =
-      lang === 'hi'
-        ? 'कृपया अपना शहर दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया तुमचे शहर लिहा.'
-          : 'Please enter your city.';
-  }
-  if (input.pinCode && !isValidIndianPinCode(input.pinCode)) {
-    errors.pinCode =
-      lang === 'hi'
-        ? 'कृपया मान्य 6 अंकों का पिन कोड दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया वैध ६ अंकी पिन कोड लिहा.'
-          : 'Please enter a valid 6-digit PIN code.';
-  }
-  if (!input.areaOfSupport.trim()) {
-    errors.areaOfSupport =
-      lang === 'hi'
-        ? 'कृपया सेवा का क्षेत्र चुनें।'
-        : lang === 'mr'
-          ? 'कृपया स्वयंसेवेचे क्षेत्र निवडा.'
-          : 'Please select an area of support.';
-  }
+  const nameErr = validateFullNameError(input.fullName, lang);
+  if (nameErr) errors.fullName = nameErr;
+
+  const mobileErr = validateOptionalMobileError(input.mobile || '', lang);
+  if (mobileErr) errors.mobile = mobileErr;
+
+  const emailErr = validateOptionalEmailError(input.email || '', lang);
+  if (emailErr) errors.email = emailErr;
+
+  const pinErr = validateOptionalPinError(input.pinCode, lang);
+  if (pinErr) errors.pinCode = pinErr;
+
   return { valid: Object.keys(errors).length === 0, errors };
 }
 
 export function validateDonationStep1(
   input: {
     fullName: string;
-    mobile: string;
-    email: string;
+    mobile?: string;
+    email?: string;
     amount: number;
-    purpose: string;
-    address: string;
-    city: string;
-    state: string;
+    purpose?: string;
+    address?: string;
+    city?: string;
+    state?: string;
     pinCode?: string;
     pan?: string;
   },
   lang: LangCode = 'en',
 ): ValidationResult {
   const errors: Record<string, string> = {};
-  if (input.fullName.trim().length < 2) {
-    errors.fullName =
-      lang === 'hi'
-        ? 'कृपया अपना पूरा नाम दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया तुमचे पूर्ण नाव लिहा.'
-          : 'Please enter your full name.';
-  }
-  if (!isValidIndianMobile(input.mobile)) {
-    errors.mobile =
-      lang === 'hi'
-        ? 'कृपया मान्य 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें (+91 समर्थित)।'
-        : lang === 'mr'
-          ? 'कृपया वैध १० अंकी भारतीय मोबाईल नंबर लिहा (+91 समर्थित).'
-          : 'Please enter a valid 10-digit Indian mobile number (+91 supported).';
-  }
-  if (!isValidEmail(input.email)) {
-    errors.email =
-      lang === 'hi'
-        ? 'कृपया मान्य ईमेल पता दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया वैध ईमेल पत्ता लिहा.'
-          : 'Please enter a valid email address.';
-  }
+  const nameErr = validateFullNameError(input.fullName, lang);
+  if (nameErr) errors.fullName = nameErr;
+
+  const mobileErr = validateOptionalMobileError(input.mobile || '', lang);
+  if (mobileErr) errors.mobile = mobileErr;
+
+  const emailErr = validateOptionalEmailError(input.email || '', lang);
+  if (emailErr) errors.email = emailErr;
+
   if (!Number.isFinite(input.amount) || input.amount < 10) {
     errors.amount =
       lang === 'hi'
@@ -290,46 +244,10 @@ export function validateDonationStep1(
           ? 'कृपया वैध देणगी रक्कम लिहा (किमान ₹१०).'
           : 'Please enter a valid donation amount (minimum ₹10).';
   }
-  if (!input.purpose.trim()) {
-    errors.purpose =
-      lang === 'hi'
-        ? 'कृपया दान का उद्देश्य चुनें।'
-        : lang === 'mr'
-          ? 'कृपया देणगीचा उद्देश निवडा.'
-          : 'Please select your donation purpose.';
-  }
-  if (input.address.trim().length < 5) {
-    errors.address =
-      lang === 'hi'
-        ? 'कृपया अपना पूरा पता दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया तुमचा पूर्ण पत्ता लिहा.'
-          : 'Please enter your full address.';
-  }
-  if (input.city.trim().length < 2) {
-    errors.city =
-      lang === 'hi'
-        ? 'कृपया अपना शहर दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया तुमचे शहर लिहा.'
-          : 'Please enter your city.';
-  }
-  if (!input.state.trim()) {
-    errors.state =
-      lang === 'hi'
-        ? 'कृपया अपना राज्य चुनें।'
-        : lang === 'mr'
-          ? 'कृपया तुमचे राज्य निवडा.'
-          : 'Please select your state.';
-  }
-  if (input.pinCode && !isValidIndianPinCode(input.pinCode)) {
-    errors.pinCode =
-      lang === 'hi'
-        ? 'कृपया मान्य 6 अंकों का पिन कोड दर्ज करें।'
-        : lang === 'mr'
-          ? 'कृपया वैध ६ अंकी पिन कोड लिहा.'
-          : 'Please enter a valid 6-digit PIN code.';
-  }
+
+  const pinErr = validateOptionalPinError(input.pinCode, lang);
+  if (pinErr) errors.pinCode = pinErr;
+
   if (input.pan && !isValidOptionalPan(input.pan)) {
     errors.pan =
       lang === 'hi'
@@ -343,15 +261,15 @@ export function validateDonationStep1(
 
 export function validatePaymentReferenceStep(
   input: {
-    transactionId: string;
-    paymentDate: string;
+    transactionId?: string;
+    paymentDate?: string;
     amount: number;
   },
   lang: LangCode = 'en',
 ): ValidationResult {
   const errors: Record<string, string> = {};
-  const cleanedUtr = input.transactionId.trim();
-  if (!/^[A-Za-z0-9\-_]{6,40}$/.test(cleanedUtr)) {
+  const cleanedUtr = (input.transactionId || '').trim();
+  if (cleanedUtr && !/^[A-Za-z0-9\-_]{6,40}$/.test(cleanedUtr)) {
     errors.transactionId =
       lang === 'hi'
         ? 'कृपया मान्य ट्रांज़ैक्शन आईडी / यूटीआर नंबर दर्ज करें (6–40 अक्षर या अंक)।'
@@ -359,13 +277,14 @@ export function validatePaymentReferenceStep(
           ? 'कृपया वैध ट्रान्झॅक्शन आयडी / यूटीआर क्रमांक लिहा (६ ते ४० अक्षरे किंवा अंक).'
           : 'Please enter a valid Transaction ID / UTR Number (6–40 letters or digits).';
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.paymentDate.trim())) {
+  const cleanedDate = (input.paymentDate || '').trim();
+  if (cleanedDate && !/^\d{4}-\d{2}-\d{2}$/.test(cleanedDate)) {
     errors.paymentDate =
       lang === 'hi'
-        ? 'कृपया भुगतान की तारीख चुनें।'
+        ? 'कृपया भुगतान की मान्य तारीख चुनें।'
         : lang === 'mr'
-          ? 'कृपया पेमेंटची तारीख निवडा.'
-          : 'Please select the payment date.';
+          ? 'कृपया पेमेंटची वैध तारीख निवडा.'
+          : 'Please select a valid payment date.';
   }
   if (!Number.isFinite(input.amount) || input.amount < 10) {
     errors.amount =
@@ -375,6 +294,24 @@ export function validatePaymentReferenceStep(
           ? 'कृपया वैध देणगी रक्कम लिहा.'
           : 'Please enter a valid donation amount.';
   }
+  return { valid: Object.keys(errors).length === 0, errors };
+}
+
+export function validateDonationLookupInput(
+  input: { ref: string; mobile?: string },
+  lang: LangCode = 'en',
+): ValidationResult {
+  const errors: Record<string, string> = {};
+  if (!input.ref.trim()) {
+    errors.ref =
+      lang === 'hi'
+        ? 'कृपया अपनी दान संदर्भ संख्या दर्ज करें।'
+        : lang === 'mr'
+          ? 'कृपया तुमचा देणगी संदर्भ क्रमांक लिहा.'
+          : 'Please enter your Donation Reference Number.';
+  }
+  const mobileErr = validateOptionalMobileError(input.mobile || '', lang);
+  if (mobileErr) errors.mobile = mobileErr;
   return { valid: Object.keys(errors).length === 0, errors };
 }
 

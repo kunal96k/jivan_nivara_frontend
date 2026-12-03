@@ -78,10 +78,10 @@ export function StoriesCarousel() {
               : 'COMMUNITY UPDATES',
         title:
           lang === 'hi'
-            ? 'नाशिक से नियमित सेवा गतिविधियाँ'
+            ? 'नियमित सेवा गतिविधियाँ'
             : lang === 'mr'
-              ? 'नाशिकमधील नियमित सेवा उपक्रम'
-              : 'Follow Official Nashik Updates',
+              ? 'नियमित सेवा उपक्रम'
+              : 'Follow Official Updates',
         body:
           lang === 'hi'
             ? 'आश्रय केंद्र की सार्वजनिक गतिविधियों और सामुदायिक अभियानों के लिए हमारे आधिकारिक इंस्टाग्राम @janiv_nivara_kendra या संपर्क पृष्ठ से जुड़ें।'
