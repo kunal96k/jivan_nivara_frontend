@@ -82,7 +82,7 @@ function HeroSupportCard({
     <div
       className={`w-full bg-white rounded-[8px] text-[#1f1f1f] ${
         floating
-          ? 'p-5 xl:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.32)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1'
+          ? 'p-5 xl:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.32)]'
           : 'p-6 border border-black/10 shadow-sm'
       }`}
     >
