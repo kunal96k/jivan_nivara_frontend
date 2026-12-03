@@ -9,53 +9,53 @@ const CARE_PILLARS: { num: string; title: LocalizedText; desc: LocalizedText }[]
   {
     num: '01',
     title: {
-      en: 'Safe Shelter & Accommodation',
-      hi: 'सुरक्षित आश्रय एवं आवास',
-      mr: 'सुरक्षित निवारा व निवास',
+      en: 'Protect Those Left Without Shelter',
+      hi: 'बेसहारा लोगों को तत्काल सुरक्षा देना',
+      mr: 'निराधार व्यक्तींना तात्काळ सुरक्षा देणे',
     },
     desc: {
-      en: 'Offering a protected, respectful residential space for homeless, destitute, and abandoned individuals—with special focus on vulnerable women.',
-      hi: 'बेघर, निराश्रित और परित्यक्त व्यक्तियों—विशेषकर असहाय महिलाओं—के लिए सुरक्षित और सम्मानजनक आवासीय स्थान प्रदान करना।',
-      mr: 'बेघर, निराधार आणि परित्यक्त व्यक्तींसाठी—विशेषतः असुरक्षित महिलांसाठी—सुरक्षित व सन्मानजनक निवासस्थान उपलब्ध करून देणे.',
+      en: 'Our core motive is simple: when homeless, elderly, or abandoned women are stranded without family or shelter, we provide a safe, respectful roof immediately.',
+      hi: 'हमारा मुख्य उद्देश्य स्पष्ट है: जब बेघर, बुजुर्ग या परित्यक्त महिलाओं के पास कोई सहारा न हो, तब उन्हें बिना देरी सुरक्षित और सम्मानजनक आश्रय देना।',
+      mr: 'आमचा मुख्य हेतू स्पष्ट आहे: बेघर, ज्येष्ठ किंवा परित्यक्त महिलांकडे कोणताही आधार नसताना त्यांना तात्काळ सुरक्षित व सन्मानजनक निवारा उपलब्ध करून देणे.',
     },
   },
   {
     num: '02',
     title: {
-      en: 'Nutritious Meals & Clothing',
-      hi: 'पौष्टिक भोजन एवं स्वच्छ वस्त्र',
-      mr: 'पौष्टिक भोजन व स्वच्छ वस्त्रे',
+      en: 'Serve Daily Meals & Essential Comfort',
+      hi: 'दैनिक भोजन व आवश्यक सुविधाएँ उपलब्ध कराना',
+      mr: 'दैनंदिन भोजन व जीवनावश्यक गरजा पूर्ण करणे',
     },
     desc: {
-      en: 'Serving free freshly prepared daily meals along with clean garments, seasonal bedding, and personal essentials.',
-      hi: 'प्रतिदिन निःशुल्क ताज़ा भोजन के साथ स्वच्छ वस्त्र, मौसम के अनुकूल कंबल और आवश्यक दैनिक सामग्री उपलब्ध कराना।',
-      mr: 'दररोज मोफत ताजे जेवण, स्वच्छ कपडे, ऋतूनुसार अंथरूण-पांघरूण आणि दैनंदिन जीवनावश्यक वस्तू देणे.',
+      en: 'Nobody under our roof worries about hunger or weather—residents receive warm home-cooked meals daily, clean clothes, seasonal blankets, and hygiene essentials.',
+      hi: 'आश्रय में रहने वाले प्रत्येक व्यक्ति को प्रतिदिन ताज़ा पौष्टिक भोजन, स्वच्छ वस्त्र, मौसम के अनुकूल कंबल और व्यक्तिगत स्वच्छता की सुविधा मिलती है।',
+      mr: 'केंद्रातील प्रत्येक रहिवाशाला दररोज ताजे पौष्टिक जेवण, स्वच्छ कपडे, ऋतूनुसार चादरी आणि वैयक्तिक स्वच्छतेची पूर्ण काळजी मिळते.',
     },
   },
   {
     num: '03',
     title: {
-      en: 'Medical Treatment Assistance',
-      hi: 'चिकित्सा उपचार सहायता',
-      mr: 'वैद्यकीय उपचार मदत',
+      en: 'Restore Health Through Medical Care',
+      hi: 'चिकित्सा देखभाल से स्वास्थ्य लौटाना',
+      mr: 'वैद्यकीय सेवेतून आरोग्य पूर्ववत करणे',
     },
     desc: {
-      en: 'Coordinating medical examinations, medicines, and hospital referrals so health needs are cared for promptly.',
-      hi: 'स्वास्थ्य जाँच, आवश्यक दवाओं और अस्पताल उपचार के लिए समय पर चिकित्सा समन्वय सहायता।',
-      mr: 'वैद्यकीय तपासणी, औषधे आणि रुग्णालयातील उपचारांसाठी वेळेवर समन्वय व मदत.',
+      en: 'We prioritize physical and emotional recovery by arranging doctor checkups, prescribed medicines, hospital referrals, and calm rest for every resident.',
+      hi: 'हम नियमित स्वास्थ्य जाँच, आवश्यक दवाओं, अस्पताल उपचार समन्वय और विश्राम के माध्यम से शारीरिक व मानसिक स्वास्थ्य सुधार को प्राथमिकता देते हैं।',
+      mr: 'नियमित वैद्यकीय तपासणी, आवश्यक औषधे, रुग्णालयीन उपचार समन्वय आणि शांत विश्रांतीद्वारे शारीरिक व मानसिक आरोग्य सुधारण्याला आम्ही प्राधान्य देतो.',
     },
   },
   {
     num: '04',
     title: {
-      en: 'Rehabilitation & Family Reconnection',
-      hi: 'पुनर्वास एवं परिवार पुनर्मिलन',
-      mr: 'पुनर्वसन व कौटुंबिक पुनर्मिलन',
+      en: 'Guide Toward Family or Self-Reliance',
+      hi: 'परिवार पुनर्मिलन या आत्मनिर्भरता की राह',
+      mr: 'कौटुंबिक पुनर्मिलन किंवा स्वावलंबनाची दिशा',
     },
     desc: {
-      en: 'Providing emotional care, support toward independent living, and safe, consented family identification where appropriate.',
-      hi: 'भावनात्मक संबल, आत्मनिर्भर जीवन हेतु सहयोग और उचित व सहमतिपूर्ण स्थिति में सुरक्षित परिवार पुनर्मिलन में सहायता।',
-      mr: 'भावनिक आधार, स्वावलंबी जीवनासाठी मार्गदर्शन आणि योग्य व संमतीपूर्ण परिस्थितीत सुरक्षित कुटुंब पुनर्मिलन मदत.',
+      en: 'Our long-term agenda is dignified stability: offering emotional support, everyday life skills, and—where safe and welcomed—careful help to reconnect with families.',
+      hi: 'हमारा दीर्घकालिक लक्ष्य स्थायी सम्मान है: भावनात्मक संबल, उपयोगी कौशल मार्गदर्शन तथा सुरक्षित व सहमतिपूर्ण स्थिति में परिवार से पुनर्मिलन का प्रयास।',
+      mr: 'आमचा दीर्घकालीन अजेंडा म्हणजे सन्मानजनक स्थैर्य: भावनिक आधार, जीवनकौशल्यांचे मार्गदर्शन आणि सुरक्षित व संमतीपूर्ण परिस्थितीत कुटुंबीयांशी पुनर्मिलनाचे प्रयत्न.',
     },
   },
 ];
@@ -63,29 +63,29 @@ const CARE_PILLARS: { num: string; title: LocalizedText; desc: LocalizedText }[]
 const PHASES: { num: string; title: LocalizedText; desc: LocalizedText }[] = [
   {
     num: '1',
-    title: { en: 'Immediate Protection', hi: 'तत्काल सुरक्षा', mr: 'तात्काळ सुरक्षितता' },
+    title: { en: 'Welcome & Immediate Relief', hi: 'संवेदनशील स्वागत और तात्कालिक राहत', mr: 'आपुलकीचे स्वागत व तात्काळ आधार' },
     desc: {
-      en: 'Welcoming vulnerable individuals off the street into a calm shelter with safe rest, water, food, and clean clothes.',
-      hi: 'सड़कों पर असहाय व्यक्तियों को शांत आश्रय में लाकर सुरक्षित विश्राम, पानी, भोजन और स्वच्छ वस्त्र उपलब्ध कराना।',
-      mr: 'रस्त्यावरील निराधार व्यक्तींना सुरक्षित निवाऱ्यात आणून विश्रांती, पाणी, जेवण आणि स्वच्छ कपडे देणे.',
+      en: 'Bringing vulnerable individuals off unsafe streets into a peaceful shelter with safe rest, clean drinking water, a warm meal, and fresh clothing.',
+      hi: 'सड़कों पर असुरक्षित व्यक्तियों को शांत आश्रय में लाकर सुरक्षित विश्राम, स्वच्छ पानी, ताज़ा भोजन और स्वच्छ वस्त्र प्रदान करना।',
+      mr: 'रस्त्यावरील असुरक्षित व्यक्तींना शांत निवाऱ्यात आणून सुरक्षित विश्रांती, स्वच्छ पाणी, गरम जेवण आणि स्वच्छ कपडे देणे.',
     },
   },
   {
     num: '2',
-    title: { en: 'Health & Emotional Care', hi: 'स्वास्थ्य एवं भावनात्मक देखभाल', mr: 'आरोग्य व भावनिक काळजी' },
+    title: { en: 'Medical Recovery & Emotional Support', hi: 'स्वास्थ्य उपचार और भावनात्मक संबल', mr: 'आरोग्य उपचार व भावनिक आधार' },
     desc: {
-      en: 'Arranging medical examinations, steady nutrition, and respectful daily routines that help restore trust and strength.',
-      hi: 'स्वास्थ्य जाँच, नियमित पोषण और सम्मानजनक दिनचर्या के माध्यम से विश्वास और स्वास्थ्य को पुनः सुदृढ़ करना।',
-      mr: 'वैद्यकीय तपासणी, नियमित पोषण आणि सन्मानजनक दिनचर्येद्वारे विश्वास व आरोग्य बळकट करणे.',
+      en: 'Arranging timely health examinations, steady nutrition, and patient listening so residents overcome fear and regain physical and mental strength.',
+      hi: 'समय पर स्वास्थ्य जाँच, नियमित पोषण और धैर्यपूर्ण संवाद द्वारा निवासियों का भय दूर कर उनका शारीरिक व मानसिक स्वास्थ्य सुदृढ़ करना।',
+      mr: 'वेळेवर वैद्यकीय तपासणी, नियमित पोषण आणि संयमी संवादाद्वारे रहिवाशांची भीती दूर करून त्यांचे शारीरिक व मानसिक बळ वाढवणे.',
     },
   },
   {
     num: '3',
-    title: { en: 'Dignified Next Steps', hi: 'सम्मानजनक अगले कदम', mr: 'सन्मानजनक पुढील पावले' },
+    title: { en: 'Rebuilding Life With Dignity', hi: 'सम्मान के साथ नए जीवन की शुरुआत', mr: 'सन्मानाने नव्या आयुष्याची उभारणी' },
     desc: {
-      en: 'Supporting rehabilitation, self-reliance, or safe, verified family reunification with complete respect for consent.',
-      hi: 'पुनर्वास, आत्मनिर्भरता या पूर्ण सहमति और सुरक्षा के साथ परिवार से पुनर्मिलन की दिशा में मार्गदर्शन।',
-      mr: 'पुनर्वसन, स्वावलंबन किंवा पूर्ण संमती व सुरक्षिततेसह कुटुंबीयांशी पुनर्मिलनासाठी मदत.',
+      en: 'Supporting practical independence, welfare awareness, or safe family reconnection—always respecting each person’s wishes, comfort, and safety.',
+      hi: 'व्यावहारिक आत्मनिर्भरता, कल्याणकारी योजनाओं की जानकारी या सुरक्षित परिवार पुनर्मिलन में सहयोग—हमेशा व्यक्ति की सुरक्षा व इच्छा को प्राथमिकता देते हुए।',
+      mr: 'व्यावहारिक स्वावलंबन, शासकीय योजनांची माहिती किंवा सुरक्षित कौटुंबिक पुनर्मिलनासाठी मदत—प्रत्येक व्यक्तीची सुरक्षितता व इच्छा सर्वोच्च मानून.',
     },
   },
 ];
@@ -116,7 +116,13 @@ export function AboutPage() {
               ? 'जाणीव बेघर निवारा केंद्राबद्दल'
               : 'About Janiv Beghar Nivara Kendra'
         }
-        subtitle={t(UI.brand.operatedByLabel, lang)}
+        subtitle={
+          lang === 'hi'
+            ? 'हम क्यों कार्य करते हैं, हमारा उद्देश्य क्या है और हम किस प्रकार बेघर महिलाओं व असहाय लोगों को सुरक्षित जीवन देते हैं—यह सब जानें।'
+            : lang === 'mr'
+              ? 'आम्ही का कार्य करतो, आमचा उद्देश काय आहे आणि बेघर महिला व निराधार व्यक्तींना सन्मानाचे जीवन कसे देतो ते जाणून घ्या.'
+              : 'Discover our motive, our purpose, and our daily agenda to give homeless and abandoned individuals—especially women—safety, care, and a dignified future.'
+        }
         image={MEDIA_LIBRARY.heroShelter.src}
         imageAlt={t(MEDIA_LIBRARY.heroShelter.alt, lang)}
       />
@@ -127,7 +133,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
             <div className="p-8 sm:p-10 rounded-[10px] bg-[#fbf1dc] border border-[#f1c777]/45">
               <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#c85a38]">
-                {lang === 'hi' ? 'हमारा उद्देश्य (MISSION)' : lang === 'mr' ? 'आमचे ध्येय (MISSION)' : 'OUR MISSION'}
+                {lang === 'hi' ? 'हमारा उद्देश्य' : lang === 'mr' ? 'आमचे ध्येय' : 'OUR PURPOSE & MISSION'}
               </p>
               <h2 className="mt-3 text-[26px] sm:text-[30px] font-bold leading-[1.2] text-[#1f1f1f]">
                 {lang === 'hi'
@@ -141,7 +147,7 @@ export function AboutPage() {
 
             <div className="p-8 sm:p-10 rounded-[10px] bg-[#e0f0ef]/75 border border-[#0f6d66]/20">
               <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0f6d66]">
-                {lang === 'hi' ? 'हमारी दृष्टि (VISION)' : lang === 'mr' ? 'आमची दृष्टी (VISION)' : 'OUR VISION'}
+                {lang === 'hi' ? 'हमारी दृष्टि' : lang === 'mr' ? 'आमची दृष्टी' : 'OUR LONG-TERM VISION'}
               </p>
               <h2 className="mt-3 text-[26px] sm:text-[30px] font-bold leading-[1.2] text-[#1f1f1f]">
                 {lang === 'hi'
@@ -154,11 +160,11 @@ export function AboutPage() {
             </div>
           </div>
 
-          {/* Operating Organization & Core Services Explanation */}
+          {/* Operating Organization & Motive Explanation */}
           <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
               <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#c85a38]">
-                {lang === 'hi' ? 'संचालक संस्था' : lang === 'mr' ? 'संचालक संस्था' : 'OPERATING ORGANIZATION'}
+                {lang === 'hi' ? 'हमारा संकल्प एवं संचालक संस्था' : lang === 'mr' ? 'आमचा हेतू व संचालक संस्था' : 'OUR MOTIVE & OPERATING TRUST'}
               </p>
               <h2 className="mt-3 text-[30px] sm:text-[38px] font-bold leading-[1.12] tracking-[-0.02em]">
                 {VERIFIED_ORG.operatingOrgDevanagari}
@@ -173,8 +179,22 @@ export function AboutPage() {
             </div>
           </div>
 
+          {/* Our 4-Point Agenda Heading */}
+          <div className="mt-16 max-w-[740px]">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#c85a38]">
+              {lang === 'hi' ? 'हमारी 4-सूत्री कार्ययोजना' : lang === 'mr' ? 'आमचा ४-कलमी अजेंडा' : 'OUR 4-POINT AGENDA'}
+            </p>
+            <h2 className="mt-2.5 text-[28px] sm:text-[34px] font-bold leading-[1.15] text-[#1f1f1f]">
+              {lang === 'hi'
+                ? 'तात्कालिक मदद से स्थायी सम्मान तक हमारी प्राथमिकताएँ'
+                : lang === 'mr'
+                  ? 'तात्काळ मदतीपासून कायमस्वरूपी सन्मानापर्यंत आमची कार्यदिशा'
+                  : 'Clear priorities turning urgent care into lasting stability'}
+            </h2>
+          </div>
+
           {/* Four Care Pillars */}
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {CARE_PILLARS.map((item) => (
               <div
                 key={item.num}

@@ -96,10 +96,10 @@ export function ContactPage() {
                 </h2>
                 <p className="mt-3 text-[15px] leading-[1.65] text-[#555555]">
                   {lang === 'hi'
-                    ? 'आश्रय सहायता, भोजन या वस्त्र दान, स्वयंसेवा या किसी भी पूछताछ के लिए नीचे दिए गए माध्यमों से संपर्क करें।'
+                    ? 'यदि आपको सड़क पर किसी बेघर या असहाय महिला के लिए सहायता चाहिए, या आप भोजन, वस्त्र दान, स्वयंसेवा अथवा अपनी दान रसीद के बारे में पूछना चाहते हैं—तो सीधे कॉल करें या संदेश भेजें।'
                     : lang === 'mr'
-                      ? 'निवारा मदत, अन्न किंवा कपड्यांचे दान, स्वयंसेवा अथवा कोणत्याही चौकशीसाठी खालील माध्यमांद्वारे संपर्क साधा.'
-                      : 'Connect with Janiv Beghar Nivara Kendra for shelter enquiries, food or clothing contributions, donation verification, or volunteering.'}
+                      ? 'रस्त्यावर कोणी बेघर किंवा निराधार महिला अडचणीत दिसल्यास, किंवा अन्नधान्य, कपडे, स्वयंसेवा अथवा देणगी पावतीबाबत चौकशी करायची असल्यास आमच्याशी थेट संपर्क साधा.'
+                      : 'Reach out anytime if someone needs urgent shelter support, if you would like to donate food grains or clean clothing, join as a volunteer, or ask about a donation receipt.'}
                 </p>
               </div>
 

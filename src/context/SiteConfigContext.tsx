@@ -70,8 +70,15 @@ export function SiteConfigProvider({ children }: { children: React.ReactNode }) 
   const [loaded, setLoaded] = useState(false);
 
   const refreshConfig = useCallback(async () => {
+    const apiBase = String(import.meta.env.VITE_API_BASE ?? '').trim().replace(/\/+$/, '');
+    const isGitHubPages =
+      typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io');
+    if (isGitHubPages && !apiBase) {
+      setLoaded(true);
+      return;
+    }
     try {
-      const res = await fetch('/api/config', { cache: 'no-store' });
+      const res = await fetch(`${apiBase}/api/config`, { cache: 'no-store' });
       if (res.ok) {
         const data = (await res.json()) as PublicSiteConfig;
         setConfig({

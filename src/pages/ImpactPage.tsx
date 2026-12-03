@@ -20,14 +20,20 @@ export function ImpactPage() {
   return (
     <div className="bg-white text-[#1f1f1f]">
       <PageHero
-        kicker={lang === 'hi' ? 'पारदर्शिता एवं प्रभाव' : lang === 'mr' ? 'पारदर्शकता व प्रभाव' : 'OUR IMPACT & ACCOUNTABILITY'}
-        title={lang === 'hi' ? 'हमारा प्रभाव' : lang === 'mr' ? 'आमचा प्रभाव' : 'Our Impact'}
+        kicker={lang === 'hi' ? 'हमारा प्रभाव एवं प्रतिबद्धता' : lang === 'mr' ? 'आमचा प्रभाव व बांधिलकी' : 'OUR IMPACT & AGENDA'}
+        title={
+          lang === 'hi'
+            ? 'सच्ची सेवा। स्पष्ट उद्देश्य। स्थायी बदलाव।'
+            : lang === 'mr'
+              ? 'खरी सेवा. स्पष्ट उद्देश. सकारात्मक बदल.'
+              : 'Real Care. Clear Purpose. Lasting Change.'
+        }
         subtitle={
           lang === 'hi'
-            ? 'हम कभी भी काल्पनिक आँकड़े नहीं दर्शाते। संस्था के सत्यापित अभिलेख उपलब्ध होने पर यहाँ पारदर्शी रूप से प्रकाशित किए जाते हैं।'
+            ? 'जानिए जाणीव बेघर निवारा केंद्र किस प्रकार आपकी करुणा को सुरक्षित आश्रय, दैनिक भोजन, चिकित्सा सहायता और सम्मानजनक पुनर्वास में बदलता है।'
             : lang === 'mr'
-              ? 'आम्ही कधीही काल्पनिक आकडेवारी दाखवत नाही. संस्थेच्या पडताळणी केलेल्या नोंदी उपलब्ध झाल्यावर येथे पारदर्शकपणे प्रसिद्ध केल्या जातात.'
-              : 'We never fabricate statistics. Official records for Janiv Beghar Nivara Kendra are published here only when verified by the organization.'
+              ? 'जाणीव बेघर निवारा केंद्र तुमची मदत सुरक्षित निवारा, दैनंदिन भोजन, वैद्यकीय सेवा आणि सन्मानजनक पुनर्वसनामध्ये कशी रूपांतरित करते ते पहा.'
+              : 'See how Janiv Beghar Nivara Kendra turns community kindness into safe shelter, warm daily meals, medical relief, and dignified rehabilitation.'
         }
         image={MEDIA_LIBRARY.medicalCare.src}
         imageAlt={t(MEDIA_LIBRARY.medicalCare.alt, lang)}
@@ -38,28 +44,28 @@ export function ImpactPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-[740px]">
             <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#c85a38]">
-              {lang === 'hi' ? 'मुख्य सेवा संकेतक' : lang === 'mr' ? 'मुख्य सेवा निर्देशक' : 'KEY IMPACT AREAS'}
+              {lang === 'hi' ? 'कार्यशील सेवा क्षेत्र' : lang === 'mr' ? 'प्रत्यक्ष सेवाकार्य' : 'OUR WORK IN ACTION'}
             </p>
             <h2 className="mt-3 text-[32px] sm:text-[42px] font-bold leading-[1.1] tracking-[-0.02em]">
               {lang === 'hi'
-                ? 'ईमानदार रिपोर्टिंग। शून्य काल्पनिक आँकड़े।'
+                ? 'पाँच सेवा क्षेत्र जो जीवन को सम्मान से संवारते हैं।'
                 : lang === 'mr'
-                  ? 'प्रामाणिक नोंदी. शून्य काल्पनिक आकडे.'
-                  : 'Honest reporting. Zero invented numbers.'}
+                  ? 'आयुष्य सन्मानाने उभारणारे पाच सेवा स्तंभ.'
+                  : 'Five everyday commitments that rebuild lives with dignity.'}
             </h2>
             <p className="mt-4 text-[16px] leading-[1.7] text-[#555555]">
               {hasAnyPublished
                 ? config.impactMetrics.lastUpdatedNote ||
                   (lang === 'hi'
-                    ? 'नीचे दिए गए आँकड़े संस्था के एडमिन द्वारा सत्यापित अभिलेखों से अद्यतन किए गए हैं।'
+                    ? 'नीचे दिए गए विवरण हमारे केंद्र में प्रतिदिन चल रहे सेवा कार्यों और उपलब्धियों को दर्शाते हैं।'
                     : lang === 'mr'
-                      ? 'खालील आकडेवारी संस्थेच्या प्रशासनाने पडताळणी केलेल्या नोंदींमधून अद्यतनित केली आहे.'
-                      : 'The figures below reflect records published through the organization’s verification portal.')
+                      ? 'खालील माहिती आमच्या केंद्रात दररोज चालणाऱ्या सेवाकार्याचे चित्र मांडते.'
+                      : 'These figures reflect ongoing shelter care and verified community support.')
                 : lang === 'hi'
-                  ? 'आधिकारिक संख्यात्मक अभिलेख तैयार होने पर यहाँ प्रदर्शित किए जाएँगे। तब तक हम नीचे वे पाँच प्रमुख क्षेत्र दर्शा रहे हैं जहाँ हमारा केंद्र प्रतिदिन सेवा करता है।'
+                  ? 'चाहे संकट की रात में किसी महिला को सुरक्षित छत देना हो या स्वास्थ्य व आत्मविश्वास लौटाकर परिवार से मिलाना हो—हमारा दैनिक कार्य इन पाँच प्रमुख स्तंभों पर केंद्रित है।'
                   : lang === 'mr'
-                    ? 'अधिकृत संख्यात्मक नोंदी संस्थेकडून अद्यतनित केल्यावर येथे दिसतील. तोपर्यंत खालील पाच प्रमुख सेवा क्षेत्रे दर्शविली आहेत ज्यामध्ये आमचे केंद्र कार्यरत आहे.'
-                    : 'Official numerical totals will appear once entered and verified by the organization. Until records are published, unavailable figures remain hidden and we highlight the five core areas of care below.'}
+                    ? 'संकटातील महिलेला सुरक्षित छत देणे असो किंवा आरोग्य व आत्मविश्वास परत मिळवून देऊन कुटुंबाशी जोडणे असो—आमचे दैनंदिन कार्य या पाच प्रमुख स्तंभांवर आधारित आहे.'
+                    : 'Whether giving one vulnerable woman safety on a difficult night or helping a resident recover health and confidence, our daily work focuses on these five pillars.'}
             </p>
           </div>
 
@@ -101,45 +107,45 @@ export function ImpactPage() {
             ))}
           </div>
 
-          {/* Transparency & Verification Standards */}
+          {/* Donor Transparency & Commitment */}
           <div className="mt-16 p-8 sm:p-10 rounded-[10px] bg-[#fbf1dc] border border-[#f1c777]/50 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
               <div className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#c85a38]">
                 <ShieldCheck className="w-4 h-4" />
                 <span>
                   {lang === 'hi'
-                    ? 'दान एवं अभिलेख पारदर्शिता'
+                    ? 'समर्थकों के प्रति हमारा विश्वास और वादा'
                     : lang === 'mr'
-                      ? 'देणगी व नोंद पारदर्शकता'
-                      : 'DONATION & RECORD ACCOUNTABILITY'}
+                      ? 'देणगीदार व रहिवाशांप्रती आमची बांधिलकी'
+                      : 'OUR PROMISE TO SUPPORTERS'}
                 </span>
               </div>
               <h3 className="mt-2.5 text-[24px] sm:text-[28px] font-bold text-[#1f1f1f]">
                 {lang === 'hi'
-                  ? 'प्रत्येक यूपीआई दान का मैनुअल सत्यापन'
+                  ? 'सरल, पारदर्शी और सीधे सेवा तक पहुँचने वाला सहयोग'
                   : lang === 'mr'
-                    ? 'प्रत्येक यूपीआय देणगीची काटेकोर पडताळणी'
-                    : 'Every UPI donation is manually reconciled before a receipt is issued'}
+                    ? 'सोपी, पारदर्शक आणि थेट गरजूंपर्यंत पोहोचणारी मदत'
+                    : 'Transparent contributions that reach shelter residents directly'}
               </h3>
               <ul className="mt-4 space-y-2.5 text-[15px] text-[#3a3a3a]">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#0f6d66] shrink-0 mt-1" />
                   <span>
                     {lang === 'hi'
-                      ? 'आधिकारिक रसीद केवल बैंक/यूपीआई रिकॉर्ड से भुगतान सत्यापित होने के बाद जारी की जाती है।'
+                      ? 'प्रत्येक यूपीआई सहयोग की पुष्टि के बाद आपको अपनी दान संदर्भ संख्या के साथ आधिकारिक रसीद ऑनलाइन प्राप्त होती है।'
                       : lang === 'mr'
-                        ? 'अधिकृत पावती केवळ बँक/यूपीआय नोंदींशी पेमेंट पडताळणी झाल्यानंतरच दिली जाते.'
-                        : 'Official receipts are generated strictly after bank/UPI reconciliation.'}
+                        ? 'प्रत्येक यूपीआय देणगीची पडताळणी झाल्यानंतर तुम्ही संदर्भ क्रमांकाद्वारे अधिकृत पावती ऑनलाईन मिळवू शकता.'
+                        : 'Every UPI donation receives a tracking reference so you can check verification status and print your official receipt online.'}
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#0f6d66] shrink-0 mt-1" />
                   <span>
                     {lang === 'hi'
-                      ? 'बिना पुष्टि किए कोई कर छूट (80G) दावा या असत्यापित पंजीकरण संख्या नहीं दिखाई जाती।'
+                      ? 'दान के उपयोग, आश्रय भेंट, स्वयंसेवा या पंजीकरण से जुड़े किसी भी प्रश्न के लिए आप 093229 63607 पर सीधे बात कर सकते हैं।'
                       : lang === 'mr'
-                        ? 'पुष्टीशिवाय कोणताही कर सवलत (80G) दावा किंवा अपडताळित नोंदणी क्रमांक दाखवला जात नाही.'
-                        : 'No unverified tax exemption (80G) claims or invented registration numbers are shown.'}
+                        ? 'देणगीचा वापर, केंद्रास भेट, स्वयंसेवा किंवा नोंदणी तपशीलाबाबत माहितीसाठी तुम्ही 093229 63607 वर थेट संपर्क साधू शकता.'
+                        : 'For questions about how support is used, visiting the shelter, or registration documents, call us directly on 093229 63607 anytime.'}
                   </span>
                 </li>
               </ul>

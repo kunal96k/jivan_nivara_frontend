@@ -2,7 +2,7 @@ import { useRouter } from '../context/RouterContext';
 import { t } from '../i18n/types';
 import { UI } from '../i18n/uiStrings';
 
-const NGO_LOGO_SRC = '/assets/aistudio/NGO_LOGO_987de8a4.jpg';
+const NGO_LOGO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/NGO_LOGO_987de8a4.jpg`;
 
 export function BrandMark({
   className = 'w-9 h-9',

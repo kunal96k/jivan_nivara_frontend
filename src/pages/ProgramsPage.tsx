@@ -45,15 +45,22 @@ export function ProgramsPage() {
 
       <section className="py-[88px] lg:py-[128px]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-wrap items-center justify-between gap-6 pb-10 border-b border-black/10">
-            <div>
+          <div className="flex flex-wrap items-end justify-between gap-6 pb-10 border-b border-black/10">
+            <div className="max-w-[600px]">
               <h2 className="text-[26px] sm:text-[32px] font-bold tracking-[-0.02em]">
                 {lang === 'hi'
-                  ? `सक्रिय सेवा कार्यक्रम (${filteredPrograms.length})`
+                  ? `हमारी सक्रिय सेवाएँ (${filteredPrograms.length})`
                   : lang === 'mr'
-                    ? `सक्रिय सेवा उपक्रम (${filteredPrograms.length})`
+                    ? `आमचे सक्रिय सेवा उपक्रम (${filteredPrograms.length})`
                     : `Explore our services (${filteredPrograms.length})`}
               </h2>
+              <p className="mt-2 text-[15px] leading-[1.6] text-[#555555]">
+                {lang === 'hi'
+                  ? 'प्रत्येक सेवा एक-दूसरे से जुड़ी है—संकट की रात में सुरक्षित आश्रय और भोजन से लेकर चिकित्सा उपचार, पुनर्वास और आत्मनिर्भर भविष्य तक।'
+                  : lang === 'mr'
+                    ? 'प्रत्येक उपक्रम एकमेकांशी जोडलेला आहे—संकटकाळात सुरक्षित निवारा आणि अन्नापासून वैद्यकीय उपचार, पुनर्वसन आणि स्वावलंबी भविष्यापर्यंत.'
+                    : 'Each service works together as one complete path—from an urgent safe bed and warm meals today to healthcare, emotional care, and self-reliance tomorrow.'}
+              </p>
             </div>
             <div
               className="flex flex-wrap items-center gap-2"

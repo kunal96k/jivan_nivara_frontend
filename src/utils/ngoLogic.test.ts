@@ -13,6 +13,7 @@ import {
   normalizeIndianMobile,
   parseLocalizedPath,
   stepCarouselIndex,
+  stripBasePath,
   validateContactForm,
   validateDonationLookupInput,
   validateDonationStep1,
@@ -20,6 +21,7 @@ import {
   validatePaymentReferenceStep,
   validateScreenshotFile,
   validateVolunteerForm,
+  withBasePath,
 } from './ngoLogic';
 
 test('Indian mobile validation supports +91, 0 prefix, spaces, and rejects invalid numbers', () => {
@@ -83,6 +85,14 @@ test('Localized path parsing and building preserve routes across EN, HI, MR', ()
   assert.equal(buildLocalizedPath('/about', 'en'), '/about');
   assert.equal(buildLocalizedPath('/about', 'hi'), '/hi/about');
   assert.equal(buildLocalizedPath('/', 'mr'), '/mr');
+
+  assert.equal(stripBasePath('/jivan_nivara_frontend/', '/jivan_nivara_frontend/'), '/');
+  assert.equal(stripBasePath('/jivan_nivara_frontend', '/jivan_nivara_frontend/'), '/');
+  assert.equal(stripBasePath('/jivan_nivara_frontend/hi/about', '/jivan_nivara_frontend/'), '/hi/about');
+  assert.equal(stripBasePath('/jivan_nivara_frontend_other', '/jivan_nivara_frontend/'), '/jivan_nivara_frontend_other');
+  assert.equal(withBasePath('/', '/jivan_nivara_frontend/'), '/jivan_nivara_frontend/');
+  assert.equal(withBasePath('/hi/about', '/jivan_nivara_frontend/'), '/jivan_nivara_frontend/hi/about');
+  assert.equal(withBasePath('/about', '/'), '/about');
 });
 
 test('Donation Step 1 and Step 4 validations return localized errors and pass on valid data', () => {

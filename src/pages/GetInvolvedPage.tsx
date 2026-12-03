@@ -102,6 +102,13 @@ export function GetInvolvedPage() {
                 <h2 className="mt-3 text-[30px] sm:text-[38px] font-bold leading-[1.1]">
                   {t(UI.home.volunteerHeading, lang)}
                 </h2>
+                <p className="mt-3 text-[15px] leading-[1.65] text-[#555555]">
+                  {lang === 'hi'
+                    ? 'आश्रय केंद्र केवल दीवारों से नहीं, समाज के स्नेह से चलता है। आप भोजन, वस्त्र संग्रह, स्वास्थ्य समन्वय या सप्ताह के कुछ घंटे देकर किसी के जीवन में बड़ा बदलाव ला सकते हैं।'
+                    : lang === 'mr'
+                      ? 'निवारा केंद्र समाजाच्या आपुलकीवर चालते. अन्नदान, वस्त्र संकलन, आरोग्य मदत समन्वय किंवा आठवड्यातील थोडा वेळ देऊन तुम्ही एखाद्याच्या आयुष्यात मोठा बदल घडवू शकता.'
+                      : 'A shelter stays strong through community care. Whether you have a few hours a week, dry rations or clean clothes to organize, medical skills to lend, or simply wish to spread awareness, there is a meaningful role for you here.'}
+                </p>
               </div>
 
               {VOLUNTEER_AREAS.map((area) => (

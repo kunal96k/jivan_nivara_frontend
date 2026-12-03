@@ -4,7 +4,9 @@ import { useSiteConfig } from '../context/SiteConfigContext';
 import { BLOG_POSTS, LEGAL_DOCS, PROGRAMS, VERIFIED_ORG } from '../data/siteData';
 import { t, type LocalizedText } from '../i18n/types';
 import { UI } from '../i18n/uiStrings';
-import { buildLocalizedPath } from '../utils/ngoLogic';
+import { buildLocalizedPath, withBasePath } from '../utils/ngoLogic';
+
+const APP_BASE_URL = typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
@@ -59,10 +61,11 @@ export function SeoHead() {
 
   useEffect(() => {
     const origin = window.location.origin;
-    const canonicalUrl = `${origin}${pathname}`;
-    const enUrl = `${origin}${buildLocalizedPath(basePath, 'en')}`;
-    const hiUrl = `${origin}${buildLocalizedPath(basePath, 'hi')}`;
-    const mrUrl = `${origin}${buildLocalizedPath(basePath, 'mr')}`;
+    const siteRootUrl = `${origin}${withBasePath('/', APP_BASE_URL)}`;
+    const canonicalUrl = `${origin}${withBasePath(pathname, APP_BASE_URL)}`;
+    const enUrl = `${origin}${withBasePath(buildLocalizedPath(basePath, 'en'), APP_BASE_URL)}`;
+    const hiUrl = `${origin}${withBasePath(buildLocalizedPath(basePath, 'hi'), APP_BASE_URL)}`;
+    const mrUrl = `${origin}${withBasePath(buildLocalizedPath(basePath, 'mr'), APP_BASE_URL)}`;
 
     const brandName = t(UI.brand.fullName, lang);
     let title = t(
@@ -89,9 +92,9 @@ export function SeoHead() {
       );
       description = t(
         {
-          en: 'Learn about Janiv Beghar Nivara Kendra (operated by Janabandhilki Bahuuddeshiya Sevabhavi Sanstha) and our mission to support homeless women and vulnerable individuals.',
-          hi: 'जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था द्वारा संचालित जाणीव बेघर निवारा केंद्र तथा बेघर महिलाओं व असहाय लोगों के सम्मानजनक पुनर्वास के हमारे उद्देश्य के बारे में जानें।',
-          mr: 'जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था संचालित जाणीव बेघर निवारा केंद्राची माहिती आणि बेघर महिला व निराधार व्यक्तींच्या पुनर्वसनाचे आमचे ध्येय जाणून घ्या.',
+          en: 'Learn about the motive, purpose, and four-point care agenda of Janiv Beghar Nivara Kendra (operated by Janabandhilki Bahuuddeshiya Sevabhavi Sanstha) in supporting homeless women and vulnerable individuals.',
+          hi: 'जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था द्वारा संचालित जाणीव बेघर निवारा केंद्र के उद्देश्य, संकल्प और बेघर महिलाओं व असहाय लोगों के सम्मानजनक पुनर्वास की कार्ययोजना जानें।',
+          mr: 'जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था संचलित जाणीव बेघर निवारा केंद्राचा हेतू, उद्देश आणि बेघर महिला व निराधार व्यक्तींच्या पुनर्वसनाचा ४-कलमी अजेंडा जाणून घ्या.',
         },
         lang,
       );
@@ -169,9 +172,9 @@ export function SeoHead() {
       );
       description = t(
         {
-          en: 'Honest, verification-backed reporting across shelter care, women supported, daily meals, medical aid, and rehabilitation at Janiv Beghar Nivara Kendra.',
-          hi: 'जाणीव बेघर निवारा केंद्र में आश्रय देखभाल, सहायता प्राप्त महिलाओं, दैनिक भोजन, चिकित्सा सहायता और पुनर्वास की पारदर्शी एवं सत्यापित जानकारी।',
-          mr: 'जाणीव बेघर निवारा केंद्रातील निवारा सेवा, महिला आधार, दैनंदिन भोजन, वैद्यकीय मदत आणि पुनर्वसनाची पारदर्शक व पडताळणीकृत माहिती.',
+          en: 'See how Janiv Beghar Nivara Kendra translates community support into safe shelter, daily nutritious meals, medical aid, and dignified rehabilitation.',
+          hi: 'जानिए जाणीव बेघर निवारा केंद्र किस प्रकार जनसहयोग को सुरक्षित आश्रय, दैनिक भोजन, चिकित्सा सहायता और सम्मानजनक पुनर्वास में बदलता है।',
+          mr: 'जाणीव बेघर निवारा केंद्र नागरिकांचे सहकार्य सुरक्षित निवारा, दैनंदिन जेवण, वैद्यकीय मदत आणि सन्मानजनक पुनर्वसनामध्ये कसे रूपांतरित करते ते पहा.',
         },
         lang,
       );
@@ -336,7 +339,7 @@ export function SeoHead() {
         VERIFIED_ORG.operatingOrgEnglish,
         VERIFIED_ORG.operatingOrgDevanagari,
       ],
-      url: origin,
+      url: siteRootUrl,
       telephone: '+91-9322963607',
       sameAs: [VERIFIED_ORG.instagramUrl],
       address: {
@@ -354,7 +357,7 @@ export function SeoHead() {
       description: t(DEFAULT_SEO_DESC, lang),
     });
 
-    const homeUrl = `${origin}${buildLocalizedPath('/', lang)}`;
+    const homeUrl = `${origin}${withBasePath(buildLocalizedPath('/', lang), APP_BASE_URL)}`;
     const breadcrumbItems = [
       { '@type': 'ListItem', position: 1, name: t(UI.nav.home, lang), item: homeUrl },
     ];

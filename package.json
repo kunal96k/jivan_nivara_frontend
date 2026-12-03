@@ -7,6 +7,7 @@
     "dev": "tsx server.ts --open",
     "start": "tsx server.ts",
     "build": "vite build",
+    "build:gh-pages": "vite build --base=/jivan_nivara_frontend/",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"

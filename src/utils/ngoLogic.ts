@@ -411,6 +411,31 @@ export function generateDonationReference(seedTimestamp: number, randomHex: stri
   return `JBNK-${yyyy}${mm}${dd}-${suffix}`;
 }
 
+export function normalizeBasePrefix(baseUrl = '/'): string {
+  const trimmed = baseUrl.trim();
+  if (!trimmed || trimmed === '/') return '';
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading.slice(0, -1) : withLeading;
+}
+
+export function stripBasePath(pathname: string, baseUrl = '/'): string {
+  const prefix = normalizeBasePrefix(baseUrl);
+  if (!prefix) return pathname || '/';
+  if (pathname === prefix || pathname === `${prefix}/`) return '/';
+  if (pathname.startsWith(`${prefix}/`)) {
+    return pathname.slice(prefix.length) || '/';
+  }
+  return pathname || '/';
+}
+
+export function withBasePath(appPath: string, baseUrl = '/'): string {
+  const prefix = normalizeBasePrefix(baseUrl);
+  const normalizedAppPath = appPath.startsWith('/') ? appPath : `/${appPath}`;
+  if (!prefix) return normalizedAppPath;
+  if (normalizedAppPath === '/') return `${prefix}/`;
+  return `${prefix}${normalizedAppPath}`;
+}
+
 export function parseLocalizedPath(rawPath: string): { lang: LangCode; basePath: string; explicitLang: boolean } {
   const cleaned = (rawPath || '/').replace(/\/+$/, '') || '/';
   const segments = cleaned.split('/').filter(Boolean);

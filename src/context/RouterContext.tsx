@@ -1,8 +1,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { LangCode } from '../i18n/types';
-import { buildLocalizedPath, parseLocalizedPath } from '../utils/ngoLogic';
+import {
+  buildLocalizedPath,
+  parseLocalizedPath,
+  stripBasePath,
+  withBasePath,
+} from '../utils/ngoLogic';
 
 const LANG_STORAGE_KEY = 'jbnk_preferred_lang';
+const APP_BASE_URL = typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
 
 interface RouterContextValue {
   pathname: string;
@@ -42,7 +48,7 @@ function writeStoredLang(lang: LangCode): void {
 
 export function RouterProvider({ children }: { children: React.ReactNode }) {
   const [locationState, setLocationState] = useState(() => {
-    const parsed = parseLocalizedPath(window.location.pathname);
+    const parsed = parseLocalizedPath(stripBasePath(window.location.pathname, APP_BASE_URL));
     // Default language is English unless URL explicitly specifies /hi or /mr
     const lang: LangCode = parsed.explicitLang ? parsed.lang : 'en';
     return {
@@ -55,7 +61,7 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const onPopState = () => {
-      const parsed = parseLocalizedPath(window.location.pathname);
+      const parsed = parseLocalizedPath(stripBasePath(window.location.pathname, APP_BASE_URL));
       const nextLang: LangCode = parsed.explicitLang ? parsed.lang : 'en';
       setLocationState({
         pathname: buildLocalizedPath(parsed.basePath, nextLang),
@@ -78,11 +84,11 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   const navigate = useCallback(
     (to: string, targetLang?: LangCode) => {
       const url = new URL(to, window.location.origin);
-      const parsed = parseLocalizedPath(url.pathname);
+      const parsed = parseLocalizedPath(stripBasePath(url.pathname, APP_BASE_URL));
       const effectiveLang = targetLang ?? (parsed.explicitLang ? parsed.lang : locationState.lang);
       const nextPathname = buildLocalizedPath(parsed.basePath, effectiveLang);
       const nextSearch = url.search;
-      window.history.pushState({}, '', `${nextPathname}${nextSearch}`);
+      window.history.pushState({}, '', `${withBasePath(nextPathname, APP_BASE_URL)}${nextSearch}${url.hash}`);
       writeStoredLang(effectiveLang);
       setLocationState({
         pathname: nextPathname,
@@ -98,7 +104,7 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   const setLang = useCallback(
     (nextLang: LangCode) => {
       const nextPathname = buildLocalizedPath(locationState.basePath, nextLang);
-      window.history.pushState({}, '', `${nextPathname}${locationState.search}`);
+      window.history.pushState({}, '', `${withBasePath(nextPathname, APP_BASE_URL)}${locationState.search}`);
       writeStoredLang(nextLang);
       setLocationState((prev) => ({
         ...prev,
@@ -137,9 +143,10 @@ export function Link({ to, targetLang, onClick, children, ...rest }: LinkProps) 
     ? to
     : (() => {
         const url = new URL(to, 'https://placeholder.local');
-        const parsed = parseLocalizedPath(url.pathname);
+        const parsed = parseLocalizedPath(stripBasePath(url.pathname, APP_BASE_URL));
         const effLang = targetLang ?? (parsed.explicitLang ? parsed.lang : lang);
-        return `${buildLocalizedPath(parsed.basePath, effLang)}${url.search}`;
+        const appPathname = buildLocalizedPath(parsed.basePath, effLang);
+        return `${withBasePath(appPathname, APP_BASE_URL)}${url.search}`;
       })();
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {

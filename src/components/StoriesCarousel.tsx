@@ -30,16 +30,16 @@ export function StoriesCarousel() {
               : 'DIGNITY & PRIVACY',
         title:
           lang === 'hi'
-            ? 'हर निवासी की गोपनीयता का सम्मान'
+            ? 'हर निवासी के आत्मसम्मान की रक्षा'
             : lang === 'mr'
-              ? 'प्रत्येक रहिवाशाच्या गोपनीयतेचा आदर'
-              : 'Respecting Every Resident’s Privacy',
+              ? 'प्रत्येक रहिवाशाच्या आत्मसन्मानाची जपणूक'
+              : 'Dignity Before Publicity',
         body:
           lang === 'hi'
             ? 'हमारे आश्रय केंद्र में सुरक्षा और सम्मान सर्वोपरि है। देखभाल और पुनर्वास की वास्तविक यात्राएँ केवल संबंधित व्यक्ति की इच्छा और सहमति से ही साझा की जाती हैं।'
             : lang === 'mr'
               ? 'आमच्या निवारा केंद्रात सुरक्षितता आणि सन्मान सर्वोच्च आहे. काळजी आणि पुनर्वसनाचे खरे प्रवास केवळ संबंधित व्यक्तीच्या संमतीनेच येथे मांडले जातात.'
-              : 'Our shelter puts personal safety and dignity first. Real journeys of care and recovery are shared here only when individuals wish to tell their story.',
+              : 'Our shelter places safety and respect first. Personal journeys of healing are shared here only when residents feel ready and wish to tell their story.',
       },
       {
         id: 'journeys',
@@ -48,22 +48,22 @@ export function StoriesCarousel() {
         imageAlt: MEDIA_LIBRARY.heroShelter.alt[lang],
         badge:
           lang === 'hi'
-            ? 'पुनर्वास की यात्राएँ'
+            ? 'संकट से नई शुरुआत'
             : lang === 'mr'
-              ? 'पुनर्वसनाचे प्रवास'
-              : 'JOURNEYS OF RECOVERY',
+              ? 'संकटातून नव्या सुरुवातीकडे'
+              : 'PATH TO RECOVERY',
         title:
           lang === 'hi'
-            ? 'सच्ची कहानियाँ शीघ्र जुड़ेंगी'
+            ? 'सड़क की असुरक्षा से आत्मविश्वास की ओर'
             : lang === 'mr'
-              ? 'खऱ्या कथा लवकरच प्रसिद्ध होतील'
-              : 'Real Stories Coming Soon',
+              ? 'रस्त्यावरील संकटातून नव्या आत्मविश्वासाकडे'
+              : 'From Crisis to Renewed Strength',
         body:
           lang === 'hi'
-            ? 'जैसे-जैसे महिलाएँ और असहाय निवासी स्वास्थ्य व आत्मविश्वास प्राप्त करते हैं, उनकी अनुमति से पुनर्वास और परिवार पुनर्मिलन की सच्ची कहानियाँ यहाँ साझा की जाती हैं।'
+            ? 'सुरक्षित छत, पौष्टिक भोजन, चिकित्सा सहायता और भावनात्मक संबल के सहारे बेघर महिलाएँ पुनः स्वास्थ्य और आत्मविश्वास पाती हैं तथा सुरक्षित परिवार पुनर्मिलन की ओर बढ़ती हैं।'
             : lang === 'mr'
-              ? 'महिला आणि निराधार व्यक्ती आरोग्य व आत्मविश्वास परत मिळवतात, तशा त्यांच्या संमतीने पुनर्वसन आणि कौटुंबिक पुनर्मिलनाच्या खऱ्या कथा येथे प्रसिद्ध केल्या जातात.'
-              : 'As women and vulnerable residents rebuild strength, health, and confidence, our team shares verified stories of healing and family reconnection with their permission.',
+              ? 'सुरक्षित निवारा, पौष्टिक अन्न, वैद्यकीय उपचार आणि भावनिक आधारातून बेघर महिला पुन्हा आरोग्य व आत्मविश्वास मिळवतात आणि सुरक्षित कुटुंब पुनर्मिलनाकडे वाटचाल करतात.'
+              : 'Through safe shelter, warm meals, timely medical care, and gentle encouragement, women rebuild health, confidence, and pathways back to family or independent living.',
       },
       {
         id: 'nashik-updates',
@@ -75,19 +75,19 @@ export function StoriesCarousel() {
             ? 'सामुदायिक गतिविधियाँ'
             : lang === 'mr'
               ? 'सामुदायिक उपक्रम'
-              : 'COMMUNITY UPDATES',
+              : 'COMMUNITY IN ACTION',
         title:
           lang === 'hi'
-            ? 'नियमित सेवा गतिविधियाँ'
+            ? 'हमारा दैनिक सेवा कार्य देखें'
             : lang === 'mr'
-              ? 'नियमित सेवा उपक्रम'
-              : 'Follow Official Updates',
+              ? 'आमचे दैनंदिन सेवाकार्य पहा'
+              : 'See Our Daily Shelter Work',
         body:
           lang === 'hi'
-            ? 'आश्रय केंद्र की सेवा गतिविधियों और सामुदायिक अभियानों के लिए हमारे आधिकारिक इंस्टाग्राम @janiv_nivara_kendra पर जुड़ें या कहानियाँ पृष्ठ देखें।'
+            ? 'आश्रय केंद्र की सेवा गतिविधियों, अन्नदान और वस्त्र सहयोग अभियानों के लिए कहानियाँ पृष्ठ देखें या @janiv_nivara_kendra इंस्टाग्राम पर जुड़ें।'
             : lang === 'mr'
-              ? 'निवारा केंद्राचे सेवा उपक्रम आणि जनजागृती मोहिमांची माहिती आमच्या अधिकृत इन्स्टाग्राम @janiv_nivara_kendra वर किंवा कथा पृष्ठावर पहा.'
-              : 'Explore shelter announcements, meal drives, and community support initiatives on our official Instagram @janiv_nivara_kendra or visit our Stories page.',
+              ? 'निवारा केंद्रातील उपक्रम, अन्नदान व वस्त्र संकलन मोहिमांची माहिती कथा पृष्ठावर किंवा @janiv_nivara_kendra इन्स्टाग्रामवर पहा.'
+              : 'Learn how community kindness sustains daily care on our Stories page or follow shelter announcements at @janiv_nivara_kendra on Instagram.',
       },
     ];
 

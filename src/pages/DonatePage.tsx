@@ -733,17 +733,17 @@ export function DonatePage() {
                           <QrCode className="w-12 h-12 text-[#888888]" />
                           <p className="mt-3 text-[13px] font-semibold text-[#1f1f1f]">
                             {lang === 'hi'
-                              ? 'आधिकारिक यूपीआई क्यूआर स्थान'
+                              ? 'आधिकारिक यूपीआई क्यूआर सहायता'
                               : lang === 'mr'
-                                ? 'अधिकृत यूपीआय क्यूआर जागा'
-                                : 'Official UPI QR Placeholder'}
+                                ? 'अधिकृत यूपीआय क्यूआर मदत'
+                                : 'Official UPI Payment Help'}
                           </p>
                           <p className="mt-1.5 text-[12px] leading-[1.45] text-[#666666]">
                             {lang === 'hi'
-                              ? 'संस्था का वास्तविक क्यूआर कोड एडमिन पैनल से अपलोड किया जा सकता है। सहायता हेतु कॉल करें: 093229 63607'
+                              ? 'यूपीआई भुगतान विवरण के लिए कृपया 093229 63607 पर संपर्क करें या दाईं ओर यूपीआई आईडी देखें।'
                               : lang === 'mr'
-                                ? 'संस्थेचा अधिकृत क्यूआर कोड अॅडमिन पॅनलमधून अपलोड करता येतो. मदतीसाठी कॉल करा: 093229 63607'
-                                : 'Upload the official NGO UPI QR code in the Admin Portal. For assistance call 093229 63607.'}
+                                ? 'यूपीआय पेमेंट तपशीलासाठी कृपया 093229 63607 वर संपर्क साधा किंवा उजवीकडील यूपीआय आयडी पहा.'
+                                : 'Call 093229 63607 for immediate UPI assistance or use the Official UPI ID beside this box.'}
                           </p>
                         </div>
                       )}
@@ -994,10 +994,10 @@ export function DonatePage() {
                     <AlertCircle className="w-4 h-4 text-[#c85a38] shrink-0 mt-0.5" />
                     <p>
                       {lang === 'hi'
-                        ? 'महत्वपूर्ण: स्क्रीनशॉट भुगतान की पुष्टि का प्रमाण नहीं है। आपका दान "सत्यापन लंबित" के रूप में दर्ज होगा और संस्था के बैंक/यूपीआई रिकॉर्ड से मिलान के बाद ही आधिकारिक रसीद जारी होगी।'
+                        ? 'आपका दान संदर्भ तुरंत "सत्यापन लंबित" स्थिति में दर्ज हो जाएगा। हमारी टीम द्वारा बैंक/यूपीआई रिकॉर्ड की पुष्टि होते ही आपकी आधिकारिक रसीद डाउनलोड के लिए तैयार हो जाएगी।'
                         : lang === 'mr'
-                          ? 'महत्त्वाचे: स्क्रीनशॉट हा यशस्वी पेमेंटचा पुरावा नाही. तुमची देणगी "पडताळणी प्रलंबित" म्हणून जतन होईल आणि संस्थेच्या बँक/यूपीआय नोंदींशी पडताळणी झाल्यानंतरच अधिकृत पावती जारी केली जाईल.'
-                          : 'Important: A screenshot is not proof of successful payment. Your submission will be saved as Pending Verification, and an official receipt will be generated only after payment verification against bank records.'}
+                          ? 'तुमचा देणगी संदर्भ तात्काळ "पडताळणी प्रलंबित" म्हणून जतन केला जाईल. आमच्या टीमकडून बँक/यूपीआय नोंदींची खात्री होताच तुमची अधिकृत पावती तयार होईल.'
+                          : 'Your submission is saved immediately as Pending Verification. As soon as our team confirms the transfer in bank/UPI records, your official donation receipt unlocks for printing.'}
                     </p>
                   </div>
 
