@@ -99,8 +99,10 @@ export function DonatePage() {
   const [lookupError, setLookupError] = useState('');
   const [lookupResult, setLookupResult] = useState<LookupResult | null>(null);
 
+  const activeUpiId = (config.upiId || VERIFIED_ORG.upiId).trim();
+
   const upiDeepLink = buildUpiDeepLink({
-    upiId: config.upiId,
+    upiId: activeUpiId,
     payeeName: VERIFIED_ORG.englishName,
     amount,
     note: `Donation - ${getPurposeLabel(purpose, 'en', PROGRAMS)}`,
@@ -139,9 +141,9 @@ export function DonatePage() {
   };
 
   const handleCopyUpi = async () => {
-    if (!config.upiId) return;
+    if (!activeUpiId) return;
     try {
-      await navigator.clipboard.writeText(config.upiId);
+      await navigator.clipboard.writeText(activeUpiId);
       setCopiedUpi(true);
       window.setTimeout(() => setCopiedUpi(false), 2200);
     } catch {
@@ -754,10 +756,10 @@ export function DonatePage() {
                         <p className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#666666]">
                           {lang === 'hi' ? 'आधिकारिक यूपीआई आईडी' : lang === 'mr' ? 'अधिकृत यूपीआय आयडी' : 'Official UPI ID'}
                         </p>
-                        {config.upiId ? (
+                        {activeUpiId ? (
                           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                             <code className="text-[16px] font-bold text-[#1f1f1f] break-all">
-                              {config.upiId}
+                              {activeUpiId}
                             </code>
                             <button
                               type="button"
@@ -1117,6 +1119,32 @@ export function DonatePage() {
                   {t(UI.brand.operatedByLabel, lang)}
                 </p>
                 <div className="mt-5 pt-5 border-t border-white/15 space-y-2.5 text-[14px] text-white/85">
+                  <p className="flex flex-wrap items-center gap-2">
+                    <strong>
+                      {lang === 'hi' ? 'यूपीआई आईडी:' : lang === 'mr' ? 'यूपीआय आयडी:' : 'Official UPI ID:'}
+                    </strong>{' '}
+                    <code className="px-2 py-0.5 rounded bg-white/10 text-[#f1c777] font-semibold break-all">
+                      {activeUpiId}
+                    </code>
+                    <button
+                      type="button"
+                      onClick={handleCopyUpi}
+                      className="inline-flex items-center gap-1 text-[12px] text-white/85 hover:text-[#f1c777] underline cursor-pointer"
+                    >
+                      <Copy className="w-3 h-3" />
+                      {copiedUpi
+                        ? lang === 'hi'
+                          ? 'कॉपी हुआ'
+                          : lang === 'mr'
+                            ? 'कॉपी झाले'
+                            : 'Copied'
+                        : lang === 'hi'
+                          ? 'कॉपी'
+                          : lang === 'mr'
+                            ? 'कॉपी'
+                            : 'Copy'}
+                    </button>
+                  </p>
                   <p>
                     <strong>{t(UI.footer.addressHeading, lang)}</strong> {VERIFIED_ORG.fullAddress}
                   </p>

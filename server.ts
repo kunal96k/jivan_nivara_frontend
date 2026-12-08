@@ -134,16 +134,16 @@ async function startServer() {
     ];
     const urlsXml = paths
       .map((p) => {
-        const enUrl = `${base}${p === '/' ? '' : p}`;
+        const mrUrl = `${base}${p === '/' ? '' : p}`;
+        const enUrl = `${base}/en${p === '/' ? '' : p}`;
         const hiUrl = `${base}/hi${p === '/' ? '' : p}`;
-        const mrUrl = `${base}/mr${p === '/' ? '' : p}`;
         const priority = p === '/' ? '1.0' : p === '/donate-now' ? '0.95' : '0.8';
         return `  <url>
-    <loc>${enUrl || base + '/'}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${enUrl || base + '/'}" />
+    <loc>${mrUrl || base + '/'}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />
     <xhtml:link rel="alternate" hreflang="hi" href="${hiUrl}" />
-    <xhtml:link rel="alternate" hreflang="mr" href="${mrUrl}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl || base + '/'}" />
+    <xhtml:link rel="alternate" hreflang="mr" href="${mrUrl || base + '/'}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${mrUrl || base + '/'}" />
     <priority>${priority}</priority>
   </url>`;
       })
@@ -346,7 +346,7 @@ async function startServer() {
       areaOfSupport: String(body.areaOfSupport || '').trim().slice(0, 120),
       availability: String(body.availability || 'Weekends').trim().slice(0, 60),
       message: String(body.message || '').trim().slice(0, 500),
-      preferredLanguage: String(body.preferredLanguage || 'en').slice(0, 10),
+      preferredLanguage: String(body.preferredLanguage || 'mr').slice(0, 10),
       createdAt: new Date().toISOString(),
     };
     store.volunteers.unshift(entry);

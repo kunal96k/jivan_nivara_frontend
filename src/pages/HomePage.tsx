@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, HeartHandshake } from 'lucide-react';
+import { CheckCircle2, ArrowUpRight, ChevronLeft, ChevronRight, HeartHandshake, Maximize2, X } from 'lucide-react';
 import { Link, useRouter } from '../context/RouterContext';
 import { useSiteConfig } from '../context/SiteConfigContext';
-import { MEDIA_LIBRARY } from '../data/mediaLibrary';
+import { MEDIA_LIBRARY, SHELTER_STORY_VIDEO } from '../data/mediaLibrary';
 import {
   BLOG_POSTS,
   IMPACT_METRIC_DEFINITIONS,
@@ -157,6 +157,27 @@ export function HomePage() {
   const [selectedTier, setSelectedTier] = useState<number>(501);
   const [desktopProgramStart, setDesktopProgramStart] = useState(0);
   const [mobileProgramPage, setMobileProgramPage] = useState(0);
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const inlineVideoRef = useRef<HTMLVideoElement | null>(null);
+  const modalVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (!videoModalOpen) {
+      inlineVideoRef.current?.play().catch(() => {});
+      return;
+    }
+    inlineVideoRef.current?.pause();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setVideoModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [videoModalOpen]);
 
   const visibleDesktopPrograms = [
     PROGRAMS[desktopProgramStart % PROGRAMS.length],
@@ -350,7 +371,7 @@ export function HomePage() {
       </section>
 
       {/* SECTION 4: OUR STORY / ABOUT SECTION (Exact Karuna dual rounded image hover zoom + 52px split copy) */}
-      <section className="pb-[116px] sm:pb-[156px] lg:pb-[190px] bg-white">
+      <section className="pb-[88px] sm:pb-[112px] lg:pb-[132px] bg-white">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <motion.div
@@ -364,7 +385,9 @@ export function HomePage() {
                 src={MEDIA_LIBRARY.safeShelter.src}
                 alt={t(MEDIA_LIBRARY.safeShelter.alt, lang)}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                className={`w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
+                  MEDIA_LIBRARY.safeShelter.objectPosition || 'object-center'
+                }`}
               />
               <div
                 className="absolute bottom-6 left-6 sm:bottom-8 sm:left-8 text-white drop-shadow-md"
@@ -441,6 +464,100 @@ export function HomePage() {
                   className="group inline-flex items-center justify-center h-[48px] px-6 rounded-[4px] border border-black/20 hover:bg-[#faecd2] hover:border-[#f1c777] text-[#1f1f1f] text-[14px] font-medium transition-colors duration-200"
                 >
                   <KarunaRollLabel>{t(UI.nav.viewPrograms, lang)}</KarunaRollLabel>
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4B: VIDEO STORY FEATURE (Real Shelter Moments & Care Ethos) */}
+      <section className="py-[84px] sm:py-[108px] lg:py-[132px] bg-[#fbf1dc]/45 border-y border-[#f1c777]/35">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.68, ease: KARUNA_EASE }}
+              className="lg:col-span-5 flex flex-col items-center lg:items-start"
+            >
+              <button
+                type="button"
+                onClick={() => setVideoModalOpen(true)}
+                aria-label={t(UI.home.shelterVideo.watchCaption, lang)}
+                className="group relative w-full max-w-[320px] sm:max-w-[350px] rounded-[16px] overflow-hidden bg-[#141413] border border-black/10 shadow-[0_22px_54px_rgba(0,0,0,0.16)] cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c85a38]"
+              >
+                <div className="aspect-[9/16] w-full bg-[#141413]">
+                  <video
+                    ref={inlineVideoRef}
+                    src={SHELTER_STORY_VIDEO.src}
+                    poster={SHELTER_STORY_VIDEO.poster}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={t(SHELTER_STORY_VIDEO.title, lang)}
+                    className="w-full h-full object-contain bg-[#141413]"
+                  />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/55 backdrop-blur-sm text-white border border-white/25 inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#c85a38]"
+                >
+                  <Maximize2 className="w-4 h-4" />
+                </span>
+              </button>
+              <p className="mt-3 text-[12.5px] font-medium text-[#555555] text-center lg:text-left">
+                {t(UI.home.shelterVideo.watchCaption, lang)}
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.65, delay: 0.08, ease: KARUNA_EASE }}
+              className="lg:col-span-7"
+            >
+              <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#c85a38]">
+                {t(UI.home.shelterVideo.kicker, lang)}
+              </p>
+              <h2 className="mt-3 text-[30px] sm:text-[40px] lg:text-[46px] font-bold leading-[1.08] tracking-[-0.025em] text-[#1f1f1f]">
+                {t(UI.home.shelterVideo.heading, lang)}
+              </h2>
+              <div className="mt-5 space-y-4 text-[15.5px] sm:text-[16px] leading-[1.75] text-[#3a3a3a]">
+                <p>{t(UI.home.shelterVideo.p1, lang)}</p>
+                <p>{t(UI.home.shelterVideo.p2, lang)}</p>
+              </div>
+
+              <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {UI.home.shelterVideo.highlights.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-2.5 p-3.5 rounded-[8px] bg-white border border-black/[0.08] shadow-2xs"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#0f6d66] shrink-0 mt-0.5" />
+                    <span className="text-[13.5px] font-semibold leading-[1.4] text-[#1f1f1f]">
+                      {t(item, lang)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/donate-now"
+                  className="group inline-flex items-center justify-center h-[48px] px-7 rounded-[4px] bg-[#c85a38] hover:bg-[#b04b2c] text-white text-[14px] font-semibold transition-colors duration-200"
+                >
+                  <KarunaRollLabel>{t(UI.nav.donateNow, lang)}</KarunaRollLabel>
+                </Link>
+                <Link
+                  to="/about"
+                  className="group inline-flex items-center justify-center h-[48px] px-6 rounded-[4px] border border-black/20 bg-white hover:bg-[#1f1f1f] hover:text-white text-[#1f1f1f] text-[14px] font-medium transition-colors duration-200"
+                >
+                  <KarunaRollLabel>{t(UI.nav.knowOurMission, lang)}</KarunaRollLabel>
                 </Link>
               </div>
             </motion.div>
@@ -986,6 +1103,52 @@ export function HomePage() {
 
       {/* SECTION 12: INSTAGRAM / SOCIAL MEDIA SECTION */}
       <InstagramStrip />
+
+      {/* FULLSCREEN VIDEO MODAL WITH SOUND & CONTROLS */}
+      <AnimatePresence>
+        {videoModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: KARUNA_EASE }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t(SHELTER_STORY_VIDEO.title, lang)}
+            onClick={() => setVideoModalOpen(false)}
+            className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          >
+            <button
+              type="button"
+              onClick={() => setVideoModalOpen(false)}
+              aria-label={lang === 'hi' ? 'वीडियो बंद करें' : lang === 'mr' ? 'व्हिडिओ बंद करा' : 'Close fullscreen video'}
+              className="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-[#c85a38] text-white border border-white/25 inline-flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.24, ease: KARUNA_EASE }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-[440px] h-[84vh] max-h-[820px] rounded-[16px] overflow-hidden bg-black border border-white/15 shadow-[0_28px_80px_rgba(0,0,0,0.6)] flex items-center justify-center"
+            >
+              <video
+                ref={modalVideoRef}
+                src={SHELTER_STORY_VIDEO.src}
+                controls
+                autoPlay
+                loop
+                playsInline
+                aria-label={t(SHELTER_STORY_VIDEO.title, lang)}
+                className="w-full h-full object-contain bg-black"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

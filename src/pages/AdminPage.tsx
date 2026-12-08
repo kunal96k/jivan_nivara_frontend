@@ -101,7 +101,7 @@ function setStoredToken(token: string): void {
 }
 
 export function AdminPage() {
-  const { refreshConfig } = useSiteConfig();
+  const { config, refreshConfig } = useSiteConfig();
 
   const [authLoading, setAuthLoading] = useState(true);
   const [needsSetup, setNeedsSetup] = useState(false);
@@ -131,7 +131,7 @@ export function AdminPage() {
   } | null>(null);
 
   // Config form state
-  const [upiId, setUpiId] = useState('');
+  const [upiId, setUpiId] = useState<string>(VERIFIED_ORG.upiId);
   const [officialEmail, setOfficialEmail] = useState('');
   const [maxScreenshotSizeMb, setMaxScreenshotSizeMb] = useState(5);
   const [monthlyRecurringEnabled, setMonthlyRecurringEnabled] = useState(false);
@@ -180,7 +180,7 @@ export function AdminPage() {
         if (!res.ok) throw new Error('Unable to load dashboard.');
         const data = (await res.json()) as DashboardPayload;
         setDashboard(data);
-        setUpiId(data.config.upiId || '');
+        setUpiId(data.config.upiId || VERIFIED_ORG.upiId);
         setOfficialEmail(data.config.officialEmail || '');
         setMaxScreenshotSizeMb(data.config.maxScreenshotSizeMb || 5);
         setMonthlyRecurringEnabled(Boolean(data.config.monthlyRecurringEnabled));
@@ -890,7 +890,7 @@ export function AdminPage() {
                   type="text"
                   value={upiId}
                   onChange={(e) => setUpiId(e.target.value)}
-                  placeholder="e.g. janivnivara@sbi"
+                  placeholder={`e.g. ${VERIFIED_ORG.upiId}`}
                   className="w-full h-[44px] px-3.5 rounded-[6px] border border-black/15 text-[14px]"
                 />
               </div>
@@ -900,9 +900,9 @@ export function AdminPage() {
                   Official UPI QR Code Image (JPG, PNG, WebP — max 5 MB)
                 </label>
                 <div className="flex flex-wrap items-center gap-4">
-                  {(upiQrDataUrl || (dashboard?.config.upiQrImageUrl && !removeUpiQr)) && (
+                  {(upiQrDataUrl || (!removeUpiQr && (dashboard?.config.upiQrImageUrl || config.upiQrImageUrl))) && (
                     <img
-                      src={upiQrDataUrl || dashboard?.config.upiQrImageUrl || ''}
+                      src={upiQrDataUrl || dashboard?.config.upiQrImageUrl || config.upiQrImageUrl || ''}
                       alt="Configured UPI QR"
                       className="w-28 h-28 object-contain rounded-[8px] border border-black/15 p-1 bg-white"
                     />

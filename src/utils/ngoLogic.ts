@@ -444,13 +444,13 @@ export function parseLocalizedPath(rawPath: string): { lang: LangCode; basePath:
     const rest = '/' + segments.slice(1).join('/');
     return { lang, basePath: rest === '/' ? '/' : rest, explicitLang: true };
   }
-  return { lang: 'en', basePath: cleaned, explicitLang: false };
+  return { lang: 'mr', basePath: cleaned, explicitLang: false };
 }
 
 export function buildLocalizedPath(basePath: string, lang: LangCode): string {
   const normalizedBase = (basePath || '/').startsWith('/') ? basePath : `/${basePath}`;
   const cleanedBase = normalizedBase.replace(/\/+$/, '') || '/';
-  if (lang === 'en') {
+  if (lang === 'mr') {
     return cleanedBase;
   }
   return cleanedBase === '/' ? `/${lang}` : `/${lang}${cleanedBase}`;

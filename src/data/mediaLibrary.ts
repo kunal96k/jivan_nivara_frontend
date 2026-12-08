@@ -33,7 +33,8 @@ export const MEDIA_LIBRARY: Record<
   | 'clothingEssentials'
   | 'medicalCare'
   | 'womenRehab'
-  | 'elderlyOutreach',
+  | 'elderlyOutreach'
+  | 'communityBanner',
   MediaAsset
 > = {
   heroShelter: {
@@ -50,26 +51,26 @@ export const MEDIA_LIBRARY: Record<
   },
   safeShelter: {
     id: 'safe-shelter',
-    src: assetUrl('src/assets/images/shelter_safe_home_1796102673155.jpg'),
-    sourceType: 'illustrative-temporary',
+    src: assetUrl('src/assets/images/org_safe_shelter_team.jpg'),
+    sourceType: 'official-ngo',
     aspectRatio: '4:3',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_38%]',
     alt: {
-      en: 'Illustrative scene of a caretaker offering water with care inside a clean residential shelter room',
-      hi: 'एक स्वच्छ आश्रय कक्ष में बुजुर्ग महिला की देखभाल करती सेविका (सांकेतिक चित्र)',
-      mr: 'स्वच्छ निवारा कक्षात ज्येष्ठ महिलेला प्रेमाने पाणी देणारी सेविका (प्रातिनिधिक छायाचित्र)',
+      en: 'Janiv Beghar Nivara Kendra team members and residents gathered beneath the official shelter banner',
+      hi: 'जाणीव बेघर निवारा केंद्र के आधिकारिक बैनर के समक्ष संस्था के सदस्य और निवासी',
+      mr: 'जाणीव बेघर निवारा केंद्राच्या अधिकृत फलकासमोर संस्थेचे सदस्य आणि रहिवासी',
     },
   },
   foodNutrition: {
     id: 'food-nutrition',
-    src: assetUrl('src/assets/images/shelter_food_nutrition_1796102674537.jpg'),
-    sourceType: 'illustrative-temporary',
+    src: assetUrl('src/assets/images/org_food_nutrition.jpg'),
+    sourceType: 'official-ngo',
     aspectRatio: '4:3',
-    objectPosition: 'object-center',
+    objectPosition: 'object-[50%_58%]',
     alt: {
-      en: 'Illustrative scene of volunteers serving fresh hot Indian meals onto stainless steel plates in a community dining hall',
-      hi: 'सामुदायिक भोजन कक्ष में ताज़ा और पौष्टिक भोजन परोसती भारतीय स्वयंसेविकाएँ (सांकेतिक चित्र)',
-      mr: 'सामुदायिक भोजन कक्षात गरम आणि पौष्टिक जेवण वाढणाऱ्या भारतीय स्वयंसेविका (प्रातिनिधिक छायाचित्र)',
+      en: 'Freshly prepared hot meals being served on stainless steel thalis to elderly women inside Janiv Beghar Nivara Kendra',
+      hi: 'जाणीव बेघर निवारा केंद्र में बुजुर्ग व आश्रित महिलाओं को स्टील की थालियों में गरम भोजन परोसते सेवक',
+      mr: 'जाणीव बेघर निवारा केंद्रात ज्येष्ठ व निराधार महिलांना गरम व पौष्टिक जेवण वाढणारे सेवक',
     },
   },
   clothingEssentials: {
@@ -119,5 +120,29 @@ export const MEDIA_LIBRARY: Record<
       hi: 'जाणीव बेघर निवारा केंद्र के माध्यम से आश्रय और देखभाल सहयोग पाती एक बुजुर्ग असहाय महिला',
       mr: 'जाणीव बेघर निवारा केंद्राच्या माध्यमातून उबदार शाल व निवारा आधार मिळणाऱ्या ज्येष्ठ निराधार महिला',
     },
+  },
+  communityBanner: {
+    id: 'community-banner',
+    src: assetUrl('src/assets/images/org_community_banner.jpg'),
+    sourceType: 'official-ngo',
+    aspectRatio: '4:3',
+    objectPosition: 'object-[50%_36%]',
+    alt: {
+      en: 'Shelter organizers, volunteers, and residents together in front of the Janabandhilki Bahuuddeshiya Sevabhavi Sanstha banner',
+      hi: 'जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था संचलित जाणीव बेघर निवारा केंद्र के बैनर के समक्ष आयोजक, स्वयंसेवक व निवासी',
+      mr: 'जनबांधिलकी बहुउद्देशीय सेवाभावी संस्था संचलित जाणीव बेघर निवारा केंद्राच्या फलकासमोर आयोजक, स्वयंसेवक व रहिवासी',
+    },
+  },
+};
+
+export const SHELTER_STORY_VIDEO = {
+  id: 'shelter-story-video',
+  src: assetUrl('src/assets/video-01.mp4'),
+  poster: assetUrl('src/assets/images/org_elderly_warmth.png'),
+  aspectRatio: '9:16' as const,
+  title: {
+    en: 'Inside Janiv Beghar Nivara Kendra — Food, Shelter & Humanity',
+    hi: 'जाणीव बेघर निवारा केंद्र की झलक — अन्न, आश्रय और मानवता',
+    mr: 'जाणीव बेघर निवारा केंद्र — अन्न, निवारा आणि माणुसकी',
   },
 };

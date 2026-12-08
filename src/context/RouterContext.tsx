@@ -23,7 +23,7 @@ const RouterContext = createContext<RouterContextValue>({
   pathname: '/',
   basePath: '/',
   search: '',
-  lang: 'en',
+  lang: 'mr',
   navigate: () => {},
   setLang: () => {},
 });
@@ -35,7 +35,7 @@ function readStoredLang(): LangCode {
   } catch {
     // Ignore storage errors in restricted environments
   }
-  return 'en';
+  return 'mr';
 }
 
 function writeStoredLang(lang: LangCode): void {
@@ -49,8 +49,8 @@ function writeStoredLang(lang: LangCode): void {
 export function RouterProvider({ children }: { children: React.ReactNode }) {
   const [locationState, setLocationState] = useState(() => {
     const parsed = parseLocalizedPath(stripBasePath(window.location.pathname, APP_BASE_URL));
-    // Default language is English unless URL explicitly specifies /hi or /mr
-    const lang: LangCode = parsed.explicitLang ? parsed.lang : 'en';
+    // Default language is Marathi unless URL explicitly specifies /en or /hi
+    const lang: LangCode = parsed.explicitLang ? parsed.lang : 'mr';
     return {
       pathname: buildLocalizedPath(parsed.basePath, lang),
       basePath: parsed.basePath,
@@ -62,7 +62,7 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const onPopState = () => {
       const parsed = parseLocalizedPath(stripBasePath(window.location.pathname, APP_BASE_URL));
-      const nextLang: LangCode = parsed.explicitLang ? parsed.lang : 'en';
+      const nextLang: LangCode = parsed.explicitLang ? parsed.lang : 'mr';
       setLocationState({
         pathname: buildLocalizedPath(parsed.basePath, nextLang),
         basePath: parsed.basePath,
@@ -115,7 +115,7 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
     [locationState.basePath, locationState.search],
   );
 
-  // Respect stored language only if user explicitly navigated using helper (default remains English on root)
+  // Respect stored language only if user explicitly navigated using helper (default remains Marathi on root)
   void readStoredLang;
 
   return (

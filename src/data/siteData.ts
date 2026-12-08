@@ -25,6 +25,8 @@ export const VERIFIED_ORG = {
     'https://www.google.com/maps/search/?api=1&query=Amardham+Road,+Multanpura,+Nashik,+Maharashtra+422001,+India',
   instagramUrl: 'https://www.instagram.com/janiv_nivara_kendra/',
   instagramHandle: '@janiv_nivara_kendra',
+  upiId: 'janbandhilakisanstha@sbi',
+  upiQrAssetPath: 'assets/aistudio/official-upi-qr.jpg',
   city: 'Nashik',
   state: 'Maharashtra',
   postalCode: '422001',
@@ -350,7 +352,7 @@ export const PROGRAMS: ProgramItem[] = [
         mr: 'दीर्घकालीन स्थैर्यासाठी संवेदनशील सामुदायिक मार्गदर्शन.',
       },
     ],
-    media: MEDIA_LIBRARY.womenRehab,
+    media: MEDIA_LIBRARY.communityBanner,
     suggestedAmountInr: 2501,
   },
 ];
@@ -673,9 +675,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       mr: 'यूपीआय देणगी आणि पेमेंट पडताळणीची प्रक्रिया कशी काम करते?',
     },
     answer: {
-      en: 'You enter your donor details, pay via the organization’s configured UPI QR code or UPI ID using any UPI app (Google Pay, PhonePe, Paytm, BHIM), and submit your Transaction ID / UTR Number along with an optional payment screenshot. Your submission is recorded as "Pending Verification". Once our administrator reconciles the transaction with official records and marks it "Verified", your official donation receipt becomes available.',
-      hi: 'आप पहले अपना विवरण भरते हैं, संस्था के आधिकारिक यूपीआई क्यूआर कोड या यूपीआई आईडी पर किसी भी यूपीआई ऐप (Google Pay, PhonePe, Paytm, BHIM) से भुगतान करते हैं और ट्रांज़ैक्शन आईडी / यूटीआर नंबर (तथा वैकल्पिक स्क्रीनशॉट) जमा करते हैं। यह "सत्यापन लंबित" स्थिति में दर्ज होता है। संस्था के रिकॉर्ड से मिलान व सत्यापन के बाद ही आधिकारिक रसीद जारी की जाती है।',
-      mr: 'प्रथम तुम्ही देणगीदार तपशील भरता, संस्थेच्या अधिकृत यूपीआय क्यूआर कोड किंवा यूपीआय आयडीवर कोणत्याही यूपीआय अॅपद्वारे (Google Pay, PhonePe, Paytm, BHIM) पेमेंट करता आणि ट्रान्झॅक्शन आयडी / यूटीआर क्रमांक (व ऐच्छिक स्क्रीनशॉट) सबमिट करता. ही नोंद "पडताळणी प्रलंबित" म्हणून जतन होते. संस्थेच्या नोंदींशी पडताळणी पूर्ण झाल्यानंतरच अधिकृत पावती दिली जाते.',
+      en: 'You enter your donor details, pay via our official UPI QR code or UPI ID (janbandhilakisanstha@sbi) using any UPI app (Google Pay, PhonePe, Paytm, BHIM), and submit your Transaction ID / UTR Number along with an optional payment screenshot. Your submission is recorded as "Pending Verification". Once our administrator reconciles the transaction with official records and marks it "Verified", your official donation receipt becomes available.',
+      hi: 'आप पहले अपना विवरण भरते हैं, संस्था के आधिकारिक यूपीआई क्यूआर कोड या यूपीआई आईडी (janbandhilakisanstha@sbi) पर किसी भी यूपीआई ऐप (Google Pay, PhonePe, Paytm, BHIM) से भुगतान करते हैं और ट्रांज़ैक्शन आईडी / यूटीआर नंबर (तथा वैकल्पिक स्क्रीनशॉट) जमा करते हैं। यह "सत्यापन लंबित" स्थिति में दर्ज होता है। संस्था के रिकॉर्ड से मिलान व सत्यापन के बाद ही आधिकारिक रसीद जारी की जाती है।',
+      mr: 'प्रथम तुम्ही देणगीदार तपशील भरता, संस्थेच्या अधिकृत यूपीआय क्यूआर कोड किंवा यूपीआय आयडीवर (janbandhilakisanstha@sbi) कोणत्याही यूपीआय अॅपद्वारे (Google Pay, PhonePe, Paytm, BHIM) पेमेंट करता आणि ट्रान्झॅक्शन आयडी / यूटीआर क्रमांक (व ऐच्छिक स्क्रीनशॉट) सबमिट करता. ही नोंद "पडताळणी प्रलंबित" म्हणून जतन होते. संस्थेच्या नोंदींशी पडताळणी पूर्ण झाल्यानंतरच अधिकृत पावती दिली जाते.',
     },
   },
   {

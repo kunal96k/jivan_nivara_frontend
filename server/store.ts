@@ -126,7 +126,7 @@ const STORE_PATH = path.resolve(DATA_DIR, 'store.json');
 const DEFAULT_STORE: StoreData = {
   adminCredential: null,
   config: {
-    upiId: '',
+    upiId: 'janbandhilakisanstha@sbi',
     upiQrFilename: null,
     upiQrMime: null,
     officialEmail: '',

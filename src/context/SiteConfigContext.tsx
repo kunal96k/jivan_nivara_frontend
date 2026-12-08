@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { VERIFIED_ORG } from '../data/siteData';
 
 export interface ImpactMetricsConfig {
   peopleSupported: string | null;
@@ -36,9 +37,13 @@ export interface PublicSiteConfig {
   consentedStories: ConsentedStoryRecord[];
 }
 
+const APP_BASE_URL =
+  typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.BASE_URL : '/';
+const DEFAULT_UPI_QR_URL = `${APP_BASE_URL}${VERIFIED_ORG.upiQrAssetPath}`;
+
 const DEFAULT_CONFIG: PublicSiteConfig = {
-  upiId: '',
-  upiQrImageUrl: null,
+  upiId: VERIFIED_ORG.upiId,
+  upiQrImageUrl: DEFAULT_UPI_QR_URL,
   officialEmail: '',
   maxScreenshotSizeMb: 5,
   monthlyRecurringEnabled: false,
@@ -84,6 +89,8 @@ export function SiteConfigProvider({ children }: { children: React.ReactNode }) 
         setConfig({
           ...DEFAULT_CONFIG,
           ...data,
+          upiId: typeof data.upiId === 'string' && data.upiId.trim() ? data.upiId.trim() : DEFAULT_CONFIG.upiId,
+          upiQrImageUrl: data.upiQrImageUrl || DEFAULT_CONFIG.upiQrImageUrl,
           impactMetrics: { ...DEFAULT_CONFIG.impactMetrics, ...(data.impactMetrics ?? {}) },
           consentedStories: Array.isArray(data.consentedStories) ? data.consentedStories : [],
         });

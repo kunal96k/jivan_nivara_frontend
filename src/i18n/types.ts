@@ -13,5 +13,5 @@ export const SUPPORTED_LANGUAGES: { code: LangCode; label: string; nativeName: s
 ];
 
 export function t(text: LocalizedText, lang: LangCode): string {
-  return text[lang] || text.en;
+  return text[lang] || text.mr || text.en;
 }

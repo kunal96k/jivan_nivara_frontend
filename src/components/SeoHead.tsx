@@ -327,7 +327,7 @@ export function SeoHead() {
     upsertLink('alternate', enUrl, 'en');
     upsertLink('alternate', hiUrl, 'hi');
     upsertLink('alternate', mrUrl, 'mr');
-    upsertLink('alternate', enUrl, 'x-default');
+    upsertLink('alternate', mrUrl, 'x-default');
 
     upsertJsonLd('organization', {
       '@context': 'https://schema.org',

@@ -60,31 +60,37 @@ test('UPI deep link is only built for valid configured UPI IDs', () => {
     null,
   );
   const link = buildUpiDeepLink({
-    upiId: 'janivnivara@sbi',
+    upiId: 'janbandhilakisanstha@sbi',
     payeeName: 'Janiv Beghar Nivara Kendra',
     amount: 501,
   });
   assert.ok(link?.startsWith('upi://pay?'));
-  assert.ok(link?.includes('pa=janivnivara%40sbi'));
+  assert.ok(link?.includes('pa=janbandhilakisanstha%40sbi'));
   assert.ok(link?.includes('am=501'));
   assert.ok(link?.includes('cu=INR'));
 });
 
 test('Localized path parsing and building preserve routes across EN, HI, MR', () => {
-  assert.deepEqual(parseLocalizedPath('/'), { lang: 'en', basePath: '/', explicitLang: false });
+  assert.deepEqual(parseLocalizedPath('/'), { lang: 'mr', basePath: '/', explicitLang: false });
   assert.deepEqual(parseLocalizedPath('/hi/donate-now'), {
     lang: 'hi',
     basePath: '/donate-now',
     explicitLang: true,
   });
-  assert.deepEqual(parseLocalizedPath('/mr/programs/safe-shelter/'), {
-    lang: 'mr',
+  assert.deepEqual(parseLocalizedPath('/en/programs/safe-shelter/'), {
+    lang: 'en',
     basePath: '/programs/safe-shelter',
     explicitLang: true,
   });
-  assert.equal(buildLocalizedPath('/about', 'en'), '/about');
+  assert.deepEqual(parseLocalizedPath('/mr/about'), {
+    lang: 'mr',
+    basePath: '/about',
+    explicitLang: true,
+  });
+  assert.equal(buildLocalizedPath('/about', 'mr'), '/about');
   assert.equal(buildLocalizedPath('/about', 'hi'), '/hi/about');
-  assert.equal(buildLocalizedPath('/', 'mr'), '/mr');
+  assert.equal(buildLocalizedPath('/about', 'en'), '/en/about');
+  assert.equal(buildLocalizedPath('/', 'en'), '/en');
 
   assert.equal(stripBasePath('/jivan_nivara_frontend/', '/jivan_nivara_frontend/'), '/');
   assert.equal(stripBasePath('/jivan_nivara_frontend', '/jivan_nivara_frontend/'), '/');

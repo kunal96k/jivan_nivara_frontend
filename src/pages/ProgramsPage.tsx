@@ -41,6 +41,7 @@ export function ProgramsPage() {
         }
         image={MEDIA_LIBRARY.foodNutrition.src}
         imageAlt={t(MEDIA_LIBRARY.foodNutrition.alt, lang)}
+        imagePosition={MEDIA_LIBRARY.foodNutrition.objectPosition}
       />
 
       <section className="py-[88px] lg:py-[128px]">

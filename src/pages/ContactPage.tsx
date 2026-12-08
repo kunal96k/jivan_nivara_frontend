@@ -74,8 +74,9 @@ export function ContactPage() {
         kicker={t(UI.nav.contact, lang)}
         title={t(UI.brand.fullName, lang)}
         subtitle={`${t(UI.brand.operatedByLabel, lang)} · ${VERIFIED_ORG.fullAddress}`}
-        image={MEDIA_LIBRARY.heroShelter.src}
-        imageAlt={t(MEDIA_LIBRARY.heroShelter.alt, lang)}
+        image={MEDIA_LIBRARY.communityBanner.src}
+        imageAlt={t(MEDIA_LIBRARY.communityBanner.alt, lang)}
+        imagePosition={MEDIA_LIBRARY.communityBanner.objectPosition}
       />
 
       <section className="py-[88px] lg:py-[128px]">
